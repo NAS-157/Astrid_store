@@ -1,0 +1,165 @@
+{
+  "title": "Elige el mundo visual de Store Astrid",
+  "question": "El sorteo asignó «Coser a la vista». ¿La mantienes, tomas una alternativa o vuelves a tirar?",
+  "buildPath": { "value": "code", "toggle": false },
+  "steer": true,
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canon": true,
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Coser a la vista",
+      "kicker": "THE ROLL",
+      "lineage": "Encuadernación cosida a mano: cuadernillos, hilo encerado, cabezada y tapas de tela",
+      "thesis": "La tienda es un cuaderno abierto: la costura del lomo divide la hoja y ordena el catálogo.",
+      "palette": ["#f4ecdf", "#e7b3bf", "#b3cdaf", "#2b2620"],
+      "materials": ["tela de encuadernación", "hilo encerado", "papel crema"],
+      "viewport": "Un cuaderno abierto a la vista: folio impreso arriba, tu nombre ya impreso en la línea, pedido por WhatsApp abajo y pestañas de categoría al canto.",
+      "risk": "Mal puesta, la costura es utilería: si no ordena el contenido, queda un fondo de cuaderno bonito.",
+      "raised": [
+        {
+          "from": "challenger-tipografia-variable",
+          "raise": "Tu nombre se compone en vivo sobre la hoja: se imprime en el objeto y en la página, no en una vista previa flotante."
+        },
+        {
+          "from": "challenger-mesa-de-corte",
+          "raise": "Cada estado se marca con una impresión —«por encargo», «en preparación»—, nunca con un color de semáforo."
+        },
+        {
+          "from": "challenger-ciclorama",
+          "raise": "Todo estado lleva su etiqueta escrita; el color acompaña y nunca informa solo."
+        }
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Compositor de sellos",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Componedores de imprenta y tipografía de goma para estampar nombres",
+      "thesis": "Tu nombre se compone letra por letra y se estampa sobre el objeto.",
+      "palette": ["#f6f0e4", "#2b2620", "#e7b3bf", "#b3cdaf"],
+      "materials": ["goma", "madera", "tampón de tinta"],
+      "viewport": "Caja de tipos como grilla de categorías, componedor con el nombre armado en el centro y el golpe del sello abajo.",
+      "risk": "Es un dispositivo conocido: si el componedor no se comporta como herramienta real, se lee como juguete.",
+      "html": ".impeccable/mocks/decision/model-pick.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "challenger-chaekgeori",
+      "kind": "challenger",
+      "catalogId": "graphic-worlds-publishing-chaekgeori-reverse-perspective",
+      "label": "Estantería que se abre",
+      "verdict": "competitive",
+      "lineage": "Chaekgeori: la pintura coreana de estanterías de libros en perspectiva inversa",
+      "thesis": "Una estantería que se abre hacia quien mira, con un estante por categoría.",
+      "palette": ["#efe7d5", "#8fae95", "#d9a3ac", "#3a3630"],
+      "materials": ["pigmento mineral sobre seda", "contorno sin sombra"],
+      "viewport": "Tres estantes en perspectiva inversa, cada caja más ancha al fondo, con los objetos de una categoría dentro.",
+      "case": "Fusiona bien: un estante por categoría y un mueble que se abre hacia ti; el truco óptico sostiene la identificación, pero no demuestra la personalización.",
+      "risk": "La perspectiva inversa puede leerse como error de dibujo en pantalla pequeña.",
+      "html": ".impeccable/mocks/decision/challenger-chaekgeori.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "challenger-kiosco",
+      "kind": "challenger",
+      "catalogId": "vernacular-ephemera-socialist-kiosk-print",
+      "label": "Kiosco de impresos",
+      "verdict": "competitive",
+      "lineage": "Kioscos estatales de impresos: etiquetas de fósforos, boletos y envases con tres tintas permitidas",
+      "thesis": "Los objetos como un kiosco de impresos: una grilla de casillas y una marca geométrica por producto.",
+      "palette": ["#d8d2c4", "#b4553f", "#3f5d4a", "#22201c"],
+      "materials": ["cartón reciclado", "tres tintas fuera de registro"],
+      "viewport": "Grilla de casillas a sangre, una marca geométrica por casilla y una casilla vacía impresa como caja de regla.",
+      "case": "Fusiona limpio: sin fotografía en ninguna parte y el estado vacío se imprime como casilla; el cartón gris pelea con la paleta pastel de la marca.",
+      "risk": "Si el cartón reemplaza al color de la marca, la tienda se ve ajena y gris.",
+      "html": ".impeccable/mocks/decision/challenger-kiosco.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "challenger-papel",
+      "kind": "challenger",
+      "catalogId": "craft-making-lowicz-layered-papercut",
+      "label": "Papel troquelado en capas",
+      "verdict": "competitive",
+      "lineage": "Wycinanki de Łowicz: papel cortado en capas planas pegadas una sobre otra",
+      "thesis": "La página es papel troquelado en capas: la personalización se ve como capas pegadas, sin sombra.",
+      "palette": ["#f6f0e4", "#e7b3bf", "#b3cdaf", "#8c6f5a"],
+      "materials": ["papel brillante", "capas caladas", "simetría de doblez"],
+      "viewport": "Un medallón simétrico armado por capas de papel pastel, con el nombre calado en la capa superior.",
+      "case": "Fusiona bien: las capas impresas son literalmente lo que hace la personalización; el medallón sirve de portada, no de catálogo.",
+      "risk": "Como catálogo completo, la simetría se agota antes de la tercera sección.",
+      "html": ".impeccable/mocks/decision/challenger-papel.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "challenger-tipografia-variable",
+      "kind": "challenger",
+      "catalogId": "variable-font-specimen",
+      "label": "Especimen tipográfico variable",
+      "verdict": "declined",
+      "lineage": "Especímenes de fundición tipográfica con ejes variables",
+      "thesis": "Una letra gigante que engorda bajo el dedo y arrastra toda la página.",
+      "palette": ["#f7f7f4", "#111111", "#c2452d"],
+      "materials": ["papel", "tinta plana", "retícula de línea base"],
+      "viewport": "Letra gigante a sangre, control de eje debajo y lectura de coordenadas en mono.",
+      "kept": "El nombre compuesto en vivo sobre la página.",
+      "case": "Fusiona mal: quien compra un regalo no identifica una fundición tipográfica.",
+      "risk": "Es una demostración de tipografía, no una tienda."
+    },
+    {
+      "id": "challenger-mesa-de-corte",
+      "kind": "challenger",
+      "catalogId": "operate-a-cutting-bench-select-rail",
+      "label": "Mesa de corte",
+      "verdict": "declined",
+      "lineage": "Mesa de montaje de cine: riel perforado, banderines de cinta y marcas de lápiz graso",
+      "thesis": "Un riel perforado cruza la página y cada sección cuelga como un fotograma.",
+      "palette": ["#141414", "#e8672a", "#f2f0e8"],
+      "materials": ["grano de película", "cinta engomada", "lápiz graso"],
+      "viewport": "Riel perforado a media pantalla, fotogramas colgando arriba y recortes descartados en alfileres abajo.",
+      "kept": "Estados como marcas impresas, no como colores.",
+      "case": "Fusiona mal: la mesa de montaje es del taller, no del comprador.",
+      "risk": "El naranja de banderín contradice la paleta de la marca."
+    },
+    {
+      "id": "challenger-ciclorama",
+      "kind": "challenger",
+      "catalogId": "stagecraft-theater-lighting-cyclorama-dawn",
+      "label": "Ciclorama al amanecer",
+      "verdict": "declined",
+      "lineage": "Iluminación teatral: ciclorama curvo del negro al día",
+      "thesis": "La página amanece por franjas de luz, del negro al blanco, sin un solo objeto.",
+      "palette": ["#07070a", "#1d3f8f", "#c98a9e", "#f4f1e8"],
+      "materials": ["luz de escenario", "fondo infinito", "gobos"],
+      "viewport": "Franja de horizonte cobalto y rosa sobre negro, con las secciones apiladas por fase de luz.",
+      "kept": "Cada estado con etiqueta escrita, no solo color.",
+      "case": "Fusiona mal: no hay objeto que mirar ni comprador que se reconozca.",
+      "risk": "Amanecer escénico es ya el fondo de medio rubro de bienestar."
+    }
+  ],
+  "canonCard": {
+    "kind": "canon",
+    "label": "Catálogo de regalo estándar",
+    "thesis": "Lo que este rubro ya envía, ejecutado con oficio.",
+    "palette": ["#faf7f2", "#1f1c19", "#e7b3bf"],
+    "materials": ["fotografía de producto", "tarjetas iguales"],
+    "viewport": "Título centrado, bajada corta, botón pastel y una fila de tarjetas de producto debajo.",
+    "risk": "Indistinguible de la competencia por diseño.",
+    "wireframe": {
+      "cols": 12,
+      "rows": 10,
+      "regions": [
+        { "label": "encabezado", "x": 0, "y": 0, "w": 12, "h": 1 },
+        { "label": "título centrado", "x": 1, "y": 2, "w": 10, "h": 2 },
+        { "label": "bajada", "x": 3, "y": 4, "w": 6, "h": 1 },
+        { "label": "botón", "x": 4, "y": 5, "w": 4, "h": 1, "accent": true },
+        { "label": "tarjetas iguales", "x": 0, "y": 7, "w": 12, "h": 3 }
+      ]
+    }
+  }
+}

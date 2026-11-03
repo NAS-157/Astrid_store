@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Estantería que se abre — primer viewport</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #ded6c8; display: grid; place-items: center; font-family: Georgia, serif; }
+  .stage { width: 390px; height: 844px; background: #efe7d5; position: relative; overflow: hidden; padding: 20px 18px; display: flex; flex-direction: column; }
+  .top { display: flex; justify-content: space-between; font: 500 8.5px/1 ui-monospace, monospace; letter-spacing: .18em; color: #6f6653; }
+  h1 { font-size: 26px; line-height: 1.15; color: #3a3630; font-weight: 400; margin-top: 14px; letter-spacing: .01em; }
+  h1 span { border-bottom: 2px solid #d9a3ac; }
+  .lede { font-size: 12px; line-height: 1.5; color: #6a604d; margin-top: 8px; max-width: 33ch; }
+  /* estantes en perspectiva inversa: el borde del fondo es más ancho */
+  .shelves { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .shelf { position: relative; padding: 0 0 12px; }
+  .shelf .cap { font: 500 8px/1 ui-monospace, monospace; letter-spacing: .16em; color: #7d7360; margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .box { position: relative; height: 118px; clip-path: polygon(0% 100%, 100% 100%, 94% 0%, 6% 0%); background: #e3d8bf; border: 1px solid #8fae95; }
+  .box::after { content: ""; position: absolute; inset: 12px 12px 10px; border: 1px solid #8fae95; opacity: .55; }
+  .obj { position: absolute; bottom: 10px; display: flex; gap: 4px; align-items: flex-end; left: 50%; transform: translateX(-50%); }
+  .obj i { display: block; width: 13px; border: 1px solid #3a3630; }
+  .obj i:nth-child(1) { height: 54px; background: #d9a3ac; }
+  .obj i:nth-child(2) { height: 64px; background: #8fae95; }
+  .obj i:nth-child(3) { height: 47px; background: #efe7d5; }
+  .obj i:nth-child(4) { height: 58px; background: #c9b7a2; }
+  .obj i:nth-child(5) { height: 40px; background: #d9a3ac; }
+  .shelf:nth-child(2) .box { clip-path: polygon(0% 100%, 100% 100%, 92% 0%, 8% 0%); background: #e7dcc4; }
+  .shelf:nth-child(3) .box { clip-path: polygon(0% 100%, 100% 100%, 90% 0%, 10% 0%); background: #ece1c9; }
+  .round { margin-top: auto; border-top: 1px solid #c9bda3; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .round p { font-size: 11px; line-height: 1.45; color: #6a604d; max-width: 22ch; }
+  .cta { background: #8fae95; color: #1e2a20; border: 1px solid #6f8c76; padding: 12px 14px; font: 500 10px/1.2 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; text-align: center; flex: 0 0 auto; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="top"><span>STORE ASTRID</span><span>ESTANTE 01</span></div>
+    <h1>Un estante por oficio, abierto <span>hacia ti</span>.</h1>
+    <p class="lede">Cada estante guarda una categoría. El mueble se abre a medida que bajas, nunca se aleja.</p>
+
+    <div class="shelves" aria-hidden="true">
+      <div class="shelf">
+        <div class="cap"><span>LIBRETAS Y CUADERNOS</span><span>12</span></div>
+        <div class="box"><div class="obj"><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="shelf">
+        <div class="cap"><span>AGENDAS</span><span>07</span></div>
+        <div class="box"><div class="obj"><i></i><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="shelf">
+        <div class="cap"><span>TAZAS Y BOTELLAS</span><span>09</span></div>
+        <div class="box"><div class="obj"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+    </div>
+
+    <div class="round">
+      <p>Nada de fotos inventadas: cada casilla vacía se pinta como el fondo del mueble.</p>
+      <div class="cta">Pedir<br>por WhatsApp</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f2e8">
+  <meta name="description" content="Objetos de papelería personalizables de Store Astrid.">
+  <title>Store Astrid — Diseñados especialmente para ti</title>
+  <link rel="preload" href="fonts/petrona-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#inicio">Saltar al contenido</a>
+  <header class="topbar">
+    <button class="catalog-trigger" id="open-menu" type="button" aria-expanded="false" aria-controls="drawer"><span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span><span>Catálogo</span></button>
+    <a class="brand" href="index.html">Store Astrid</a>
+  </header>
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Menú de catálogo" aria-hidden="true" inert>
+    <div class="drawer__head"><span>Explora la tienda</span><button class="close" id="close-menu" type="button" aria-label="Cerrar menú">×</button></div>
+    <nav class="menu" aria-label="Categorías">
+      <a class="menu__item" href="index.html">Inicio</a>
+      <div class="menu__group">
+        <button class="menu__item menu__parent" id="encuadernado-toggle" type="button" aria-expanded="false" aria-controls="subencuadernado"><span>Encuadernado</span><span class="chevron" aria-hidden="true">›</span></button>
+        <div class="submenu" id="subencuadernado" hidden>
+          <a href="catalogo.html?categoria=Cuadernos">Cuaderno</a>
+          <a href="catalogo.html?categoria=Mini%20cuadernos">Mini cuaderno</a>
+          <a href="catalogo.html?categoria=Libretas">Libreta</a>
+          <a href="catalogo.html?categoria=Agendas">Agenda</a>
+          <a class="submenu__all" href="catalogo.html?categoria=Encuadernado">Ver todo Encuadernado</a>
+        </div>
+      </div>
+      <a class="menu__item" href="catalogo.html?categoria=Lápices">Lápices</a>
+      <a class="menu__item" href="catalogo.html?categoria=Tazas">Tazas</a>
+      <a class="menu__item" href="catalogo.html?categoria=Botellas%20y%20vasos">Botellas y vasos</a>
+      <a class="menu__item" href="catalogo.html?categoria=Encendedores">Encendedores</a>
+      <a class="menu__item menu__all" href="catalogo.html">Ver todo</a>
+    </nav>
+    <p class="drawer__note">Objetos personalizados, hechos con cariño.</p>
+  </aside>
+  <main id="inicio">
+    <section class="custom-order custom-order--home" id="personaliza" aria-labelledby="custom-title">
+      <div><p class="eyebrow">A tu manera</p><h2 id="custom-title">Personaliza tu pedido</h2><p>Elige un objeto y cuéntanos cómo hacerlo especial para ti.</p></div>
+      <a class="button button--ink" href="https://wa.me/56900000000?text=Hola%20Astrid%2C%20quiero%20personalizar%20un%20pedido." target="_blank" rel="noopener">Empezar mi pedido <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__intro">
+        <p class="eyebrow">Papelería & pequeños tesoros</p>
+        <h1 id="hero-title">Diseñados<br><em>especialmente<br>para ti.</em></h1>
+        <p class="hero__copy">Objetos únicos que puedes personalizar con tu nombre, una frase o una imagen.</p>
+        <a class="button button--pink" href="catalogo.html">Ver catálogo completo <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="featured" aria-label="Productos recomendados">
+        <p class="featured__title">Recomendados para ti</p>
+        <div class="featured__grid">
+          <a class="featured-item" href="catalogo.html?categoria=Cuadernos"><span class="featured-item__image image--rose"><span class="flower flower--photo" aria-hidden="true">✿</span></span><span class="featured-item__name">Cuaderno personalizado</span><span class="featured-item__price">Precio por consultar</span></a>
+          <a class="featured-item" href="catalogo.html?categoria=Tazas"><span class="featured-item__image image--sage"><span class="flower flower--photo" aria-hidden="true">✿</span></span><span class="featured-item__name">Taza personalizada</span><span class="featured-item__price">Precio por consultar</span></a>
+          <a class="featured-item" href="catalogo.html?categoria=Agendas"><span class="featured-item__image image--lilac"><span class="flower flower--photo" aria-hidden="true">✿</span></span><span class="featured-item__name">Agenda personalizada</span><span class="featured-item__price">Precio por consultar</span></a>
+          <a class="featured-item" href="catalogo.html?categoria=Botellas%20y%20vasos"><span class="featured-item__image image--butter"><span class="flower flower--photo" aria-hidden="true">✿</span></span><span class="featured-item__name">Botellas y vasos</span><span class="featured-item__price">Precio por consultar</span></a>
+        </div>
+      </div>
+      <span class="hero__flower flower flower--one" aria-hidden="true">✿</span>
+    </section>
+  </main>
+  <footer class="footer"><a class="brand" href="index.html">Store Astrid</a><div class="footer__links"><button type="button">Sobre nosotros</button><button type="button">Contactos</button></div><p>Hecho con cariño, para ti <span aria-hidden="true">✿</span></p></footer>
+  <script src="app.js"></script>
+</body>
+</html>

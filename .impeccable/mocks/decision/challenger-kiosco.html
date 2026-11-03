@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Kiosco de impresos — primer viewport</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #ded6c8; display: grid; place-items: center; }
+  .stage { width: 390px; height: 844px; background: #d8d2c4; position: relative; overflow: hidden; display: flex; flex-direction: column; font-family: "Helvetica Neue", Arial, sans-serif; }
+  .masthead { padding: 16px 16px 12px; border-bottom: 2px solid #22201c; display: flex; justify-content: space-between; align-items: flex-start; }
+  .masthead h1 { font-size: 25px; line-height: .98; letter-spacing: -.03em; text-transform: uppercase; color: #22201c; font-weight: 700; max-width: 8ch; }
+  .stamp-mark { width: 46px; height: 46px; border: 2px solid #b4553f; border-radius: 50%; display: grid; place-items: center; position: relative; }
+  .stamp-mark::before { content: ""; width: 18px; height: 18px; background: #3f5d4a; position: absolute; left: 9px; top: 9px; }
+  .stamp-mark::after { content: ""; width: 14px; height: 14px; border: 2px solid #b4553f; position: absolute; right: 8px; bottom: 8px; }
+  .meta { display: flex; justify-content: space-between; padding: 6px 16px; font: 600 8px/1 ui-monospace, monospace; letter-spacing: .16em; color: #4a463d; border-bottom: 1px solid #22201c; }
+  .kiosk { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #22201c; }
+  .cell { border-right: 1px solid #22201c; border-bottom: 1px solid #22201c; padding: 12px 11px 13px; min-height: 148px; position: relative; }
+  .cell:nth-child(2n) { border-right: 0; }
+  .mark { width: 34px; height: 34px; position: relative; }
+  /* marcas geométricas, cada una fuera de registro */
+  .m1::before { content: ""; position: absolute; inset: 0; background: #b4553f; border-radius: 50%; }
+  .m1::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; background: #d8d2c4; border-radius: 50%; }
+  .m2::before { content: ""; position: absolute; inset: 2px; background: #3f5d4a; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .m2::after { content: ""; position: absolute; left: 6px; top: 4px; width: 22px; height: 28px; border: 1px solid #b4553f; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .m3::before { content: ""; position: absolute; left: 0; top: 6px; width: 34px; height: 12px; background: #22201c; }
+  .m3::after { content: ""; position: absolute; left: 0; top: 22px; width: 24px; height: 6px; background: #b4553f; }
+  .m4::before { content: ""; position: absolute; inset: 3px; border: 2px solid #3f5d4a; border-radius: 50% 50% 0 0; }
+  .cell .name { margin-top: 12px; font-size: 12.5px; font-weight: 700; line-height: 1.1; color: #22201c; letter-spacing: -.01em; }
+  .cell .sub { margin-top: 4px; font: 500 8.5px/1.3 ui-monospace, monospace; letter-spacing: .1em; color: #4a463d; text-transform: uppercase; }
+  .cell .price { position: absolute; left: 11px; bottom: 11px; font: 600 8.5px/1 ui-monospace, monospace; letter-spacing: .1em; color: #b4553f; }
+  /* casilla vacía impresa como caja de regla */
+  .cell.empty { display: grid; place-content: center; gap: 8px; }
+  .rulebox { width: 100%; height: 52px; border: 1px solid #22201c; background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(34,32,28,.12) 6px 7px); }
+  .cell.empty .sub { text-align: center; }
+  .bar { background: #22201c; color: #d8d2c4; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .bar .txt { font: 600 8px/1.4 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
+  .bar .go { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; border: 1px solid #d8d2c4; padding: 9px 12px; }
+  .foot { margin-top: auto; padding: 10px 16px; display: flex; justify-content: space-between; font: 600 8px/1 ui-monospace, monospace; letter-spacing: .14em; color: #4a463d; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="masthead">
+      <h1>Objetos<br>impresos</h1>
+      <div class="stamp-mark" aria-hidden="true"></div>
+    </div>
+    <div class="meta"><span>STORE ASTRID · CHILE</span><span>3 TINTAS · SIN FOTO</span></div>
+
+    <div class="kiosk">
+      <div class="cell">
+        <div class="mark m1"></div>
+        <div class="name">Libreta cosida</div>
+        <div class="sub">Tapa rosa · 80 hojas</div>
+        <div class="price">POR ENCARGO</div>
+      </div>
+      <div class="cell">
+        <div class="mark m2"></div>
+        <div class="name">Agenda anual</div>
+        <div class="sub">Verde pastel · A5</div>
+        <div class="price">POR ENCARGO</div>
+      </div>
+      <div class="cell">
+        <div class="mark m3"></div>
+        <div class="name">Cuaderno chico</div>
+        <div class="sub">Con tu nombre impreso</div>
+        <div class="price">POR ENCARGO</div>
+      </div>
+      <div class="cell empty">
+        <div class="rulebox"></div>
+        <div class="sub">Casilla vacía<br>hasta que llegue<br>la foto real</div>
+      </div>
+      <div class="cell">
+        <div class="mark m4"></div>
+        <div class="name">Taza impresa</div>
+        <div class="sub">Imagen + nombre</div>
+        <div class="price">POR ENCARGO</div>
+      </div>
+      <div class="cell">
+        <div class="mark m2"></div>
+        <div class="name">Botella</div>
+        <div class="sub">500 ml · acero</div>
+        <div class="price">POR ENCARGO</div>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="txt">La grilla se rearma<br>por casillas enteras</div>
+      <div class="go">Pedir</div>
+    </div>
+    <div class="foot"><span>PRECIOS EN PREPARACIÓN</span><span>N.º 01</span></div>
+  </div>
+</body>
+</html>

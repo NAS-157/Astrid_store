@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Coser a la vista — primer viewport</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: #ded6c8; display: grid; place-items: center; font-family: Georgia, "Times New Roman", serif; }
+  .stage { width: 390px; height: 844px; position: relative; overflow: hidden; display: grid; grid-template-columns: 30px 1fr; background: #faf5ea; }
+  /* gutter: exposed sewing */
+  .gutter { background: #f4ecdf; border-right: 1px solid #e2d8c6; position: relative; }
+  .gutter::before { content: ""; position: absolute; inset: 0 6px 0 8px; background-image: repeating-linear-gradient(to bottom, #d08b9b 0 13px, transparent 13px 21px); opacity: .85; }
+  .gutter::after { content: ""; position: absolute; left: 3px; top: 0; bottom: 0; width: 1px; background: #d8ccb8; }
+  .page { padding: 22px 20px 26px 20px; display: flex; flex-direction: column; }
+  .folio { font: 500 9px/1 ui-monospace, "Courier New", monospace; letter-spacing: .16em; color: #8b7f6c; display: flex; justify-content: space-between; border-bottom: 1px solid #e2d8c6; padding-bottom: 8px; }
+  h1 { font-size: 29px; line-height: 1.12; letter-spacing: -.01em; color: #2b2620; margin: 20px 0 0; font-weight: 400; }
+  h1 mark { background: linear-gradient(transparent 62%, #e7b3bf 62%, #e7b3bf 92%, transparent 92%); color: inherit; }
+  .sub { font-size: 13px; line-height: 1.5; color: #5b5245; margin-top: 12px; max-width: 30ch; }
+  /* printed-name line */
+  .impreso { margin-top: 22px; border: 1px solid #e2d8c6; background: #fffdf7; padding: 10px 12px 12px; }
+  .impreso .cap { font: 500 8.5px/1 ui-monospace, monospace; letter-spacing: .18em; color: #a3957f; }
+  .impreso .val { font-style: italic; font-size: 22px; color: #2b2620; margin-top: 7px; border-bottom: 1px dotted #c8bba6; padding-bottom: 6px; display: flex; justify-content: space-between; align-items: baseline; }
+  .impreso .val span { font-style: normal; font-family: ui-monospace, monospace; font-size: 8px; letter-spacing: .12em; color: #a3957f; }
+  .cta { margin-top: 14px; background: #e7b3bf; color: #2b2620; text-align: center; padding: 14px; font: 500 13px/1 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; border: 1px solid #d699a8; }
+  .cta small { display: block; margin-top: 5px; font-size: 9px; letter-spacing: .08em; color: #6d4a52; text-transform: none; }
+  .marks { margin-top: 18px; display: flex; gap: 7px; flex-wrap: wrap; }
+  .mark { font: 500 8.5px/1 ui-monospace, monospace; letter-spacing: .12em; color: #7d7160; border: 1px solid #ddd1bd; padding: 5px 7px; background: #f7f0e3; }
+  /* fore-edge tabs */
+  .tabs { position: absolute; right: 0; top: 250px; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+  .tab { background: #b3cdaf; color: #26301f; font: 500 9px/1 ui-monospace, monospace; letter-spacing: .14em; writing-mode: vertical-rl; padding: 12px 6px; border-radius: 3px 0 0 3px; border: 1px solid #9dba99; border-right: 0; }
+  .tab:nth-child(2) { background: #e7b3bf; border-color: #d699a8; color: #4a2a33; }
+  .tab:nth-child(3) { background: #f4ecdf; border-color: #ddd1bd; }
+  .tab:nth-child(4) { background: #f4ecdf; border-color: #ddd1bd; }
+  .headband { position: absolute; left: 30px; right: 0; bottom: 0; height: 7px; background: repeating-linear-gradient(90deg, #b3cdaf 0 5px, #f4ecdf 5px 10px); border-top: 1px solid #cbbfa9; }
+  .foot { margin-top: auto; padding-top: 20px; font: 400 10px/1.5 ui-monospace, monospace; color: #8b7f6c; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="gutter" aria-hidden="true"></div>
+    <div class="page">
+      <div class="folio"><span>STORE ASTRID</span><span>CATÁLOGO N.º 01 · CHILE</span></div>
+
+      <h1>Cuadernos que llevan <mark>tu nombre</mark> impreso.</h1>
+      <p class="sub">Libretas, agendas, tazas y botellas armadas a pedido. Tú eliges el color, el texto y la imagen.</p>
+
+      <div class="impreso">
+        <div class="cap">IMPRESO EN LA TAPA</div>
+        <div class="val">Astrid Muñoz <span>18 PT · TINTA ROSA</span></div>
+      </div>
+
+      <div class="cta">Pedir por WhatsApp <small>Te responde Astrid, no un robot</small></div>
+
+      <div class="marks">
+        <span class="mark">POR ENCARGO</span>
+        <span class="mark">PRECIOS EN PREPARACIÓN</span>
+        <span class="mark">FOTOS PRONTO</span>
+      </div>
+
+      <div class="tabs" aria-hidden="true">
+        <span class="tab">LIBRETAS</span>
+        <span class="tab">AGENDAS</span>
+        <span class="tab">TAZAS</span>
+        <span class="tab">BOTELLAS</span>
+      </div>
+
+      <div class="foot">Cada pieza se imprime aquí, en Chile.<br>Despacho a todo el país.</div>
+    </div>
+    <div class="headband" aria-hidden="true"></div>
+  </div>
+</body>
+</html>

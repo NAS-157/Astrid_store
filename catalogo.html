@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f2e8">
+  <meta name="description" content="Explora el catálogo de Store Astrid y encuentra tu próximo favorito.">
+  <title>Catálogo — Store Astrid</title>
+  <link rel="preload" href="fonts/petrona-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#catalogo">Saltar al catálogo</a>
+  <header class="topbar">
+    <button class="catalog-trigger" id="open-menu" type="button" aria-expanded="false" aria-controls="drawer"><span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span><span>Catálogo</span></button>
+    <a class="brand" href="index.html">Store Astrid</a>
+    <a class="topbar__custom" href="https://wa.me/56900000000?text=Hola%20Astrid%2C%20quiero%20personalizar%20un%20pedido." target="_blank" rel="noopener">Personaliza tu pedido</a>
+  </header>
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Categorías del catálogo" aria-hidden="true" inert>
+    <div class="drawer__head"><span>Categorías</span><button class="close" id="close-menu" type="button" aria-label="Cerrar menú">×</button></div>
+    <nav class="menu" aria-label="Filtrar por categoría">
+      <a class="menu__item" href="index.html">Inicio</a>
+      <div class="menu__group">
+        <button class="menu__item menu__parent" id="encuadernado-toggle" type="button" aria-expanded="false" aria-controls="subencuadernado"><span>Encuadernado</span><span class="chevron" aria-hidden="true">›</span></button>
+        <div class="submenu" id="subencuadernado" hidden>
+          <button type="button" data-filter="Cuadernos">Cuaderno</button>
+          <button type="button" data-filter="Mini cuadernos">Mini cuaderno</button>
+          <button type="button" data-filter="Libretas">Libreta</button>
+          <button type="button" data-filter="Agendas">Agenda</button>
+          <button class="submenu__all" type="button" data-filter="Encuadernado">Ver todo Encuadernado</button>
+        </div>
+      </div>
+      <button class="menu__item" type="button" data-filter="Lápices">Lápices</button>
+      <button class="menu__item" type="button" data-filter="Tazas">Tazas</button>
+      <button class="menu__item" type="button" data-filter="Botellas y vasos">Botellas y vasos</button>
+      <button class="menu__item" type="button" data-filter="Encendedores">Encendedores</button>
+      <button class="menu__item" type="button" data-filter="Todos">Ver todo</button>
+    </nav>
+    <p class="drawer__note">Elige una categoría para ver sus productos.</p>
+  </aside>
+  <main>
+    <section class="catalog" id="catalogo" aria-labelledby="catalog-title" tabindex="-1">
+      <div class="catalog__heading"><div><p class="eyebrow">La colección</p><h1 id="catalog-title">Elige algo lindo</h1></div><p class="catalog__count" id="product-count" aria-live="polite">8 productos</p></div>
+      <div class="products" id="products">
+        <article class="product" data-category="Encuadernado" data-name="Cuadernos"><div class="product__image image--rose"><span class="flower flower--photo" aria-hidden="true">✿</span><span class="image-note">Tu foto aquí</span></div><div class="product__info"><h2>Cuaderno personalizado</h2><p class="product__desc">Un espacio para todas tus ideas.</p><p class="product__price">Precio por consultar</p></div></article>
+        <article class="product" data-category="Encuadernado" data-name="Mini cuadernos"><div class="product__image image--sage"><span class="flower flower--photo" aria-hidden="true">✿</span><span class="image-note">Tu foto aquí</span></div><div class="product__info"><h2>Mini cuaderno</h2><p class="product__desc">Pequeño, práctico y muy tuyo.</p><p class="product__price">Precio por consultar</p></div></article>
+        <article class="product" data-category="Encuadernado" data-name="Libretas"><div class="product__image image--lilac"><span class="flower flower--photo" aria-hidden="true">✿</span><span class="image-note">Tu foto aquí</span></div><div class="product__info"><h2>Libreta personalizada</h2><p class="product__desc">Lleva tus ideas siempre contigo.</p><p class="product__price">Precio por consultar</p></div></article>
+        <article class="product" data-category="Encuadernado" data-name="Agendas"><div class="product__image image--butter"><span class="flower flower--photo" aria-hidden="true">✿</span><span class="image-note">Tu foto aquí</span></div><div class="product__info"><h2>Agenda personalizada</h2><p class="product__desc">Organiza tus días a tu manera.</p><p class="product__price">Precio por consultar</p></div></article>
+        <article class="product" data-category="Lápices"><div class="product__image image--sage"><span class="flower flower--photo" aria-hidden="true">✿</span><span class="image-note">Tu foto aquí</span></div><div class="product__info"><h2>Lápices</h2><p class="product__desc">Un toque especial para escribir.</p><p class="product__price">Precio por consultar</p></div></article>
+        <article class="product" data-category="Tazas"><div class="product__image image--rose"><span class="flower flower--photo" aria-hidden="true">✿</span><span class="image-note">Tu foto aquí</span></div><div class="product__info"><h2>Taza personalizada</h2><p class="product__desc">Tu diseño favorito para cada día.</p><p class="product__price">Precio por consultar</p></div></article>
+        <article class="product" data-category="Botellas y vasos"><div class="product__image image--butter"><span class="flower flower--photo" aria-hidden="true">✿</span><span class="image-note">Tu foto aquí</span></div><div class="product__info"><h2>Botellas y vasos</h2><p class="product__desc">Un detalle único para llevar contigo.</p><p class="product__price">Precio por consultar</p></div></article>
+        <article class="product" data-category="Encendedores"><div class="product__image image--lilac"><span class="flower flower--photo" aria-hidden="true">✿</span><span class="image-note">Tu foto aquí</span></div><div class="product__info"><h2>Encendedores</h2><p class="product__desc">Un diseño especial, hecho a tu gusto.</p><p class="product__price">Precio por consultar</p></div></article>
+      </div>
+      <p class="empty-state" id="empty-state" hidden>No hay productos en esta categoría por ahora.</p>
+    </section>
+  </main>
+  <footer class="footer"><a class="brand" href="index.html">Store Astrid</a><p>Hecho con cariño, para ti <span aria-hidden="true">✿</span></p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
