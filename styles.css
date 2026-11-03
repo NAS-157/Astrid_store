@@ -27,10 +27,12 @@ html {
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   color: var(--ink);
   background-color: var(--cream);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='220' viewBox='0 0 240 220'%3E%3Cg fill='%23e2cbb7' opacity='.36'%3E%3Cg transform='translate(38 38) scale(.9) rotate(-12)'%3E%3Ccircle cy='-13' r='12'/%3E%3Ccircle cx='11' cy='-6' r='12'/%3E%3Ccircle cx='11' cy='6' r='12'/%3E%3Ccircle cy='13' r='12'/%3E%3Ccircle cx='-11' cy='6' r='12'/%3E%3Ccircle cx='-11' cy='-6' r='12'/%3E%3Ccircle r='8' fill='%23f9f2e8'/%3E%3C/g%3E%3Cg transform='translate(163 47) scale(.68) rotate(9)'%3E%3Ccircle cy='-13' r='12'/%3E%3Ccircle cx='11' cy='-6' r='12'/%3E%3Ccircle cx='11' cy='6' r='12'/%3E%3Ccircle cy='13' r='12'/%3E%3Ccircle cx='-11' cy='6' r='12'/%3E%3Ccircle cx='-11' cy='-6' r='12'/%3E%3Ccircle r='8' fill='%23f9f2e8'/%3E%3C/g%3E%3Cg transform='translate(106 119) scale(1.05) rotate(14)'%3E%3Ccircle cy='-13' r='12'/%3E%3Ccircle cx='11' cy='-6' r='12'/%3E%3Ccircle cx='11' cy='6' r='12'/%3E%3Ccircle cy='13' r='12'/%3E%3Ccircle cx='-11' cy='6' r='12'/%3E%3Ccircle cx='-11' cy='-6' r='12'/%3E%3Ccircle r='8' fill='%23f9f2e8'/%3E%3C/g%3E%3Cg transform='translate(214 151) scale(.78) rotate(-8)'%3E%3Ccircle cy='-13' r='12'/%3E%3Ccircle cx='11' cy='-6' r='12'/%3E%3Ccircle cx='11' cy='6' r='12'/%3E%3Ccircle cy='13' r='12'/%3E%3Ccircle cx='-11' cy='6' r='12'/%3E%3Ccircle cx='-11' cy='-6' r='12'/%3E%3Ccircle r='8' fill='%23f9f2e8'/%3E%3C/g%3E%3Cg transform='translate(40 197) scale(.62) rotate(16)'%3E%3Ccircle cy='-13' r='12'/%3E%3Ccircle cx='11' cy='-6' r='12'/%3E%3Ccircle cx='11' cy='6' r='12'/%3E%3Ccircle cy='13' r='12'/%3E%3Ccircle cx='-11' cy='6' r='12'/%3E%3Ccircle cx='-11' cy='-6' r='12'/%3E%3Ccircle r='8' fill='%23f9f2e8'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: none;
   font-family: var(--serif);
   font-size: 1rem;
   line-height: 1.5;
@@ -169,6 +171,57 @@ button {
 .flower {
   color: var(--petal);
   line-height: 1;
+}
+
+.site-flowers {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.site-flower {
+  position: absolute;
+  color: var(--petal);
+  font-size: 3.2rem;
+  line-height: 1;
+  opacity: .42;
+}
+
+.site-flower--1 { top: 1%; left: 11%; font-size: 2.5rem; transform: rotate(-12deg); }
+.site-flower--2 { top: 4.8%; right: 8%; font-size: 2.3rem; transform: rotate(14deg); }
+.site-flower--3 { top: 8.6%; left: 66%; font-size: 2.6rem; transform: rotate(8deg); }
+.site-flower--4 { top: 12.4%; right: 2%; font-size: 2.4rem; transform: rotate(-9deg); }
+.site-flower--5 { top: 16.2%; left: 23%; font-size: 2.7rem; transform: rotate(17deg); }
+.site-flower--6 { top: 20%; right: 31%; font-size: 2.4rem; transform: rotate(-15deg); }
+.site-flower--7 { top: 23.8%; left: 78%; font-size: 2.6rem; transform: rotate(11deg); }
+.site-flower--8 { top: 27.6%; right: 12%; font-size: 2.5rem; transform: rotate(19deg); }
+.site-flower--9 { top: 31.4%; left: 48%; font-size: 2.7rem; transform: rotate(-6deg); }
+.site-flower--10 { top: 35.2%; right: 38%; font-size: 2.4rem; transform: rotate(12deg); }
+.site-flower--11 { top: 39%; left: 42%; font-size: 2.5rem; transform: rotate(7deg); }
+.site-flower--12 { top: 42.8%; right: 4%; font-size: 2.7rem; transform: rotate(-18deg); }
+.site-flower--13 { top: 46.6%; left: 88%; font-size: 2.3rem; transform: rotate(13deg); }
+.site-flower--14 { top: 50.4%; left: 8%; font-size: 2.6rem; transform: rotate(-7deg); }
+.site-flower--15 { top: 54.2%; left: 66%; font-size: 2.4rem; transform: rotate(16deg); }
+.site-flower--16 { top: 58%; left: 29%; font-size: 2.7rem; transform: rotate(-14deg); }
+.site-flower--17 { top: 61.8%; left: 82%; font-size: 2.3rem; transform: rotate(11deg); }
+.site-flower--18 { top: 65.6%; left: 28%; font-size: 2.6rem; transform: rotate(-8deg); }
+.site-flower--19 { top: 69.4%; left: 46%; font-size: 2.4rem; transform: rotate(16deg); }
+.site-flower--20 { top: 73.2%; right: 19%; font-size: 2.7rem; transform: rotate(-13deg); }
+.site-flower--21 { top: 77%; left: 55%; font-size: 2.4rem; transform: rotate(8deg); }
+.site-flower--22 { top: 80.8%; left: 39%; font-size: 2.6rem; transform: rotate(-17deg); }
+.site-flower--23 { top: 84.6%; right: 27%; font-size: 2.3rem; transform: rotate(12deg); }
+.site-flower--24 { top: 88.4%; left: 81%; font-size: 2.6rem; transform: rotate(-10deg); }
+.site-flower--25 { top: 92.2%; left: 15%; font-size: 2.4rem; transform: rotate(9deg); }
+.site-flower--26 { top: 96%; right: 6%; font-size: 2.5rem; transform: translateY(-35%) rotate(-12deg); }
+.site-flowers .site-flower { font-size: 3rem; }
+.site-flowers .site-flower:nth-child(4n) { font-size: 3.3rem; }
+
+main,
+.footer {
+  position: relative;
+  z-index: 1;
 }
 
 .hero__flower {
