@@ -310,6 +310,7 @@ main,
   background: var(--paper);
   padding: 9px 9px 15px;
   transition: transform .2s ease;
+  border-radius: 10px;
 }
 
 .producto:hover {
@@ -861,6 +862,7 @@ main,
   border: 1px solid var(--pink);
   background: var(--pink);
   color: #fff;
+  border-radius: 99px;
 }
 
 .boton_rosa:hover {
@@ -869,6 +871,7 @@ main,
 
 .boton_tinta {
   background: var(--ink);
+  border-radius: 99px;
   color: var(--paper);
 }
 
@@ -985,6 +988,7 @@ main,
   justify-content: space-between;
   gap: 24px;
   background: #f0e6da;
+  border-radius: 10px;
 }
 
 .pedido_personalizado .texto_auxiliar {
