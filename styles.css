@@ -736,7 +736,7 @@ main,
   gap: 18px;
 }
 
-.enlaces_pie boton {
+.enlaces_pie button {
   padding: 4px 0;
   border: 0;
   background: none;
@@ -916,6 +916,7 @@ main,
 }
 
 .nombre_recomendado,
+.descripcion_recomendado,
 .precio_recomendado {
   display: block;
 }
@@ -924,6 +925,12 @@ main,
   margin-top: 8px;
   font-size: .96rem;
   line-height: 1.2;
+}
+
+.descripcion_recomendado {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: .8rem;
 }
 
 .precio_recomendado {
