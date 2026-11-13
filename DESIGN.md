@@ -15,19 +15,19 @@ colors:
   hairline: "rgba(43, 38, 32, 0.22)"
 typography:
   display:
-    fontFamily: "Petrona, Iowan Old Style, Georgia, serif"
+    fontFamily: "Pacifico, cursive"
     fontSize: "clamp(2rem, 1.1rem + 3.6vw, 3.1rem)"
     fontWeight: 500
     lineHeight: 1.03
     letterSpacing: "-0.022em"
   headline:
-    fontFamily: "Petrona, Iowan Old Style, Georgia, serif"
+    fontFamily: "Pacifico, cursive"
     fontSize: "clamp(1.55rem, 1.15rem + 2vw, 2.3rem)"
     fontWeight: 500
     lineHeight: 1.07
     letterSpacing: "-0.015em"
   body:
-    fontFamily: "Petrona, Iowan Old Style, Georgia, serif"
+    fontFamily: "Montserrat, sans-serif"
     fontSize: "clamp(1rem, 0.96rem + 0.2vw, 1.06rem)"
     fontWeight: 400
     lineHeight: 1.55
@@ -83,7 +83,7 @@ components:
 
 La tienda es un cuaderno abierto y su lomo es la columna que ordena todo. No hay tarjetas flotando sobre un fondo pastel: hay hojas de papel crema, una costura verde con hilo rosa, cabezadas al inicio y al final, folios impresos y filetes de un píxel. La personalización se prueba en la propia página: quien escribe su nombre lo ve imprimirse sobre la línea de la tapa antes de pedir.
 
-El mundo es material y honesto. La profundidad no viene de sombras sino de hojas apiladas y de la tela del lomo. La tipografía es de imprenta (Petrona) y los rótulos son de máquina de escribir (Sometype Mono). El rosa y el verde son tela de encuadernación, no acentos de interfaz: aparecen en el lomo, en las cabezadas, en el botón y en el panel de cierre, nunca como color de texto decorativo.
+El mundo es material y honesto. La profundidad no viene de sombras sino de hojas apiladas y de la tela del lomo. Montserrat se usa en el texto general, Pacifico en los títulos y Sometype Mono en los rótulos. El rosa y el verde son tela de encuadernación, no acentos de interfaz: aparecen en el lomo, en las cabezadas, en el botón y en el panel de cierre, nunca como color de texto decorativo.
 
 El contenido que falta se marca, no se rellena: «por encargo», «precios en preparación», «fotos reales en camino». Cada categoría se puede consultar, ninguna se puede comprar todavía.
 
@@ -122,11 +122,11 @@ Paleta de papelería: tintas cálidas sobre papel crema, con dos telas de encuad
 
 ## Typography
 
-**Display Font:** Petrona (con Iowan Old Style, Georgia, serif)
-**Body Font:** Petrona (misma familia, variable en peso 100–900)
+**Display Font:** Pacifico (cursiva)
+**Body Font:** Montserrat (sans-serif)
 **Label/Mono Font:** Sometype Mono (con Courier New, monospace)
 
-**Character:** Una serif de imprenta con itálicas de libro para el cuerpo y los titulares, y una mono de rótulo para folios, estados y enlaces. La pareja imita una hoja impresa con anotaciones a máquina, no una interfaz.
+**Character:** Pacifico aporta un gesto manuscrito a los titulares; Montserrat da claridad al texto general y Sometype Mono conserva el carácter de imprenta en folios, estados y enlaces.
 
 ### Hierarchy
 
@@ -138,9 +138,9 @@ Paleta de papelería: tintas cálidas sobre papel crema, con dos telas de encuad
 
 ### Named Rules
 
-**The Una Sola Voz Rule.** Solo Petrona para leer y Sometype Mono para rotular. Ninguna otra familia, ningún peso sintético.
+**The Una Sola Voz Rule.** Montserrat para leer, Pacifico para títulos y Sometype Mono para rotular.
 
-**The Nombre Impreso Rule.** El campo de nombre se compone en Petrona a 1.45–1.9rem, como si ya estuviera impreso en la tapa; no es un input de formulario convencional.
+**The Nombre Impreso Rule.** El campo de nombre se compone en Montserrat a 1.45–1.9rem, como si ya estuviera impreso en la tapa; no es un input de formulario convencional.
 
 ## Layout
 
@@ -167,7 +167,7 @@ Todo es rectangular y de esquina viva (0 px), con dos excepciones de 2 px: el ma
 ### Buttons
 
 - **Shape:** bloque rectangular sin radio (0 px), borde de 1 px de tinta, textura de tela.
-- **Primary:** fondo tela rosa, texto tinta, padding 13/18/14, etiqueta Petrona 600 1.04rem y sub-rótulo mono 11 px al 85 % de opacidad. Ancho completo en móvil; se ajusta al contenido desde 620 px.
+- **Primary:** fondo tela rosa, texto tinta, padding 13/18/14, etiqueta Montserrat 600 1.04rem y sub-rótulo mono 11 px al 85 % de opacidad. Ancho completo en móvil; se ajusta al contenido desde 620 px.
 - **Hover / Focus:** el fondo pasa a tinta plena y el texto a papel derecho en 220 ms; foco con outline de 2 px en hilo profundo y offset 3 px. `:active` oscurece a #1f1a15.
 
 ### Chips (marcas de estado)
@@ -180,7 +180,7 @@ No hay tarjetas. Las filas del catálogo son filas de papel separadas por filete
 
 ### Inputs / Fields
 
-- **Style:** sin caja; label mono arriba, línea de tinta de 1 px abajo, texto Petrona grande, placeholder en itálica y tinta tenue.
+- **Style:** sin caja; label mono arriba, línea de tinta de 1 px abajo, texto Montserrat grande, placeholder en itálica y tinta tenue.
 - **Focus:** la línea se redibuja en hilo profundo de 2 px, de izquierda a derecha, en 450 ms; al salir, la línea queda dibujada si hay nombre.
 - **Error / Disabled:** no aplica; el campo es opcional y no bloquea el pedido.
 

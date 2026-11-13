@@ -1,57 +1,57 @@
-const products = [...document.querySelectorAll(".product")];
-const count = document.querySelector("#product-count");
-const empty = document.querySelector("#empty-state");
-const openButton = document.querySelector("#open-menu");
-const closeButton = document.querySelector("#close-menu");
-const drawer = document.querySelector("#drawer");
-const scrim = document.querySelector("#scrim");
-const encuadernadoToggle = document.querySelector("#encuadernado-toggle");
-const encuadernadoSubmenu = document.querySelector("#subencuadernado");
+const productos = [...document.querySelectorAll(".producto")];
+const contador = document.querySelector("#contador_productos");
+const estadoVacio = document.querySelector("#estado_vacio");
+const botonAbrirMenu = document.querySelector("#abrir_menu");
+const botonCerrarMenu = document.querySelector("#cerrar_menu_boton");
+const panelMenu = document.querySelector("#panel_menu");
+const fondoMenu = document.querySelector("#fondo_menu");
+const alternarEncuadernado = document.querySelector("#alternar_encuadernado");
+const submenuEncuadernado = document.querySelector("#submenu_encuadernado");
 
-function filterProducts(category) {
-  const visible = products.filter((product) => {
-    const matches = category === "Todos"
-      || product.dataset.category === category
-      || product.dataset.name === category;
-    product.hidden = !matches;
-    return matches;
+function filtrarProductos(categoria) {
+  const visible = productos.filter((producto) => {
+    const coincide = categoria === "Todos"
+      || producto.dataset.categoria === categoria
+      || producto.dataset.nombre === categoria;
+    producto.hidden = !coincide;
+    return coincide;
   }).length;
-  if (count) count.textContent = `${visible} ${visible === 1 ? "producto" : "productos"}`;
-  if (empty) empty.hidden = visible > 0;
+  if (contador) contador.textContent = `${visible} ${visible === 1 ? "producto" : "productos"}`;
+  if (estadoVacio) estadoVacio.hidden = visible > 0;
 }
 
-function setMenu(open) {
-  drawer.classList.toggle("is-open", open);
-  scrim.hidden = !open;
-  requestAnimationFrame(() => scrim.classList.toggle("is-visible", open));
-  drawer.inert = !open;
-  drawer.setAttribute("aria-hidden", String(!open));
-  openButton.setAttribute("aria-expanded", String(open));
-  document.body.classList.toggle("menu-open", open);
-  if (open) closeButton.focus(); else openButton.focus();
+function establecerMenu(abierto) {
+  panelMenu.classList.toggle("abierto", abierto);
+  fondoMenu.hidden = !abierto;
+  requestAnimationFrame(() => fondoMenu.classList.toggle("visible", abierto));
+  panelMenu.inert = !abierto;
+  panelMenu.setAttribute("aria-hidden", String(!abierto));
+  botonAbrirMenu.setAttribute("aria-expanded", String(abierto));
+  document.body.classList.toggle("menu_abierto", abierto);
+  if (abierto) botonCerrarMenu.focus(); else botonAbrirMenu.focus();
 }
 
-if (openButton && closeButton && drawer && scrim) {
-  openButton.addEventListener("click", () => setMenu(true));
-  closeButton.addEventListener("click", () => setMenu(false));
-  scrim.addEventListener("click", () => setMenu(false));
-  encuadernadoToggle?.addEventListener("click", () => {
-    const expanded = encuadernadoToggle.getAttribute("aria-expanded") !== "true";
-    encuadernadoToggle.setAttribute("aria-expanded", String(expanded));
-    encuadernadoSubmenu.hidden = !expanded;
+if (botonAbrirMenu && botonCerrarMenu && panelMenu && fondoMenu) {
+  botonAbrirMenu.addEventListener("click", () => establecerMenu(true));
+  botonCerrarMenu.addEventListener("click", () => establecerMenu(false));
+  fondoMenu.addEventListener("click", () => establecerMenu(false));
+  alternarEncuadernado?.addEventListener("click", () => {
+    const expandido = alternarEncuadernado.getAttribute("aria-expanded") !== "true";
+    alternarEncuadernado.setAttribute("aria-expanded", String(expandido));
+    submenuEncuadernado.hidden = !expandido;
   });
-  drawer.querySelectorAll("[data-filter]").forEach((item) => {
-    item.addEventListener("click", () => {
-      filterProducts(item.dataset.filter);
-      setMenu(false);
+  panelMenu.querySelectorAll("[data-filtro]").forEach((elemento) => {
+    elemento.addEventListener("click", () => {
+      filtrarProductos(elemento.dataset.filtro);
+      establecerMenu(false);
     });
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && openButton.getAttribute("aria-expanded") === "true") setMenu(false);
+    if (event.key === "Escape" && botonAbrirMenu.getAttribute("aria-expanded") === "true") establecerMenu(false);
   });
 }
 
-const initialCategory = new URLSearchParams(location.search).get("categoria");
-if (initialCategory && products.some((product) => product.dataset.name === initialCategory || product.dataset.category === initialCategory)) {
-  filterProducts(initialCategory);
+const categoriaInicial = new URLSearchParams(location.search).get("categoria");
+if (categoriaInicial && productos.some((producto) => producto.dataset.nombre === categoriaInicial || producto.dataset.categoria === categoriaInicial)) {
+  filtrarProductos(categoriaInicial);
 }

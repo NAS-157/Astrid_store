@@ -6,77 +6,79 @@
   <meta name="theme-color" content="#f9f2e8">
   <meta name="description" content="Objetos de papelería personalizables de Store Astrid.">
   <title>Store Astrid — Diseñados especialmente para ti</title>
-  <link rel="preload" href="fonts/petrona-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="site-flowers" aria-hidden="true">
-    <span class="site-flower site-flower--1">✿</span><span class="site-flower site-flower--2">✿</span>
-    <span class="site-flower site-flower--3">✿</span><span class="site-flower site-flower--4">✿</span>
-    <span class="site-flower site-flower--5">✿</span><span class="site-flower site-flower--6">✿</span>
-    <span class="site-flower site-flower--7">✿</span><span class="site-flower site-flower--8">✿</span>
-    <span class="site-flower site-flower--9">✿</span><span class="site-flower site-flower--10">✿</span>
-    <span class="site-flower site-flower--11">✿</span><span class="site-flower site-flower--12">✿</span>
-    <span class="site-flower site-flower--13">✿</span><span class="site-flower site-flower--14">✿</span>
-    <span class="site-flower site-flower--15">✿</span><span class="site-flower site-flower--16">✿</span>
-    <span class="site-flower site-flower--17">✿</span><span class="site-flower site-flower--18">✿</span>
-    <span class="site-flower site-flower--19">✿</span><span class="site-flower site-flower--20">✿</span>
-    <span class="site-flower site-flower--21">✿</span><span class="site-flower site-flower--22">✿</span>
-    <span class="site-flower site-flower--23">✿</span><span class="site-flower site-flower--24">✿</span>
-    <span class="site-flower site-flower--25">✿</span><span class="site-flower site-flower--26">✿</span>
+  <div class="flores_fondo" aria-hidden="true">
+    <span class="flor_fondo flor_fondo_1">✿</span><span class="flor_fondo flor_fondo_2">✿</span>
+    <span class="flor_fondo flor_fondo_3">✿</span><span class="flor_fondo flor_fondo_4">✿</span>
+    <span class="flor_fondo flor_fondo_5">✿</span><span class="flor_fondo flor_fondo_6">✿</span>
+    <span class="flor_fondo flor_fondo_7">✿</span><span class="flor_fondo flor_fondo_8">✿</span>
+    <span class="flor_fondo flor_fondo_9">✿</span><span class="flor_fondo flor_fondo_10">✿</span>
+    <span class="flor_fondo flor_fondo_11">✿</span><span class="flor_fondo flor_fondo_12">✿</span>
+    <span class="flor_fondo flor_fondo_13">✿</span><span class="flor_fondo flor_fondo_14">✿</span>
+    <span class="flor_fondo flor_fondo_15">✿</span><span class="flor_fondo flor_fondo_16">✿</span>
+    <span class="flor_fondo flor_fondo_17">✿</span><span class="flor_fondo flor_fondo_18">✿</span>
+    <span class="flor_fondo flor_fondo_19">✿</span><span class="flor_fondo flor_fondo_20">✿</span>
+    <span class="flor_fondo flor_fondo_21">✿</span><span class="flor_fondo flor_fondo_22">✿</span>
+    <span class="flor_fondo flor_fondo_23">✿</span><span class="flor_fondo flor_fondo_24">✿</span>
+    <span class="flor_fondo flor_fondo_25">✿</span><span class="flor_fondo flor_fondo_26">✿</span>
   </div>
-  <a class="skip" href="#inicio">Saltar al contenido</a>
-  <header class="topbar">
-    <button class="catalog-trigger" id="open-menu" type="button" aria-expanded="false" aria-controls="drawer"><span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span><span>Catálogo</span></button>
-    <a class="brand" href="index.html">Store Astrid</a>
+  <a class="saltar_contenido" href="#inicio">Saltar al contenido</a>
+  <header class="barra_superior">
+    <button class="boton_catalogo" id="abrir_menu" type="button" aria-expanded="false" aria-controls="panel_menu"><span class="icono_menu" aria-hidden="true"><i></i><i></i><i></i></span><span>Catálogo</span></button>
+    <a class="marca" id="titulo_hotbar" href="index.html">Store Astrid</a>
   </header>
-  <div class="scrim" id="scrim" hidden></div>
-  <aside class="drawer" id="drawer" aria-label="Menú de catálogo" aria-hidden="true" inert>
-    <div class="drawer__head"><span>Explora la tienda</span><button class="close" id="close-menu" type="button" aria-label="Cerrar menú">×</button></div>
-    <nav class="menu" aria-label="Categorías">
-      <a class="menu__item" href="index.html">Inicio</a>
-      <div class="menu__group">
-        <button class="menu__item menu__parent" id="encuadernado-toggle" type="button" aria-expanded="false" aria-controls="subencuadernado"><span>Encuadernado</span><span class="chevron" aria-hidden="true">›</span></button>
-        <div class="submenu" id="subencuadernado" hidden>
+  <div class="fondo_menu" id="fondo_menu" hidden></div>
+  <aside class="panel_menu" id="panel_menu" aria-label="Menú de catálogo" aria-hidden="true" inert>
+    <div class="encabezado_menu"><span>Explora la tienda</span><button class="cerrar_menu" id="cerrar_menu_boton" type="button" aria-label="Cerrar menú">×</button></div>
+    <nav class="navegacion" aria-label="Categorías">
+      <a class="elemento_menu" href="index.html">Inicio</a>
+      <div class="grupo_menu">
+        <button class="elemento_menu boton_submenu" id="alternar_encuadernado" type="button" aria-expanded="false" aria-controls="submenu_encuadernado"><span>Encuadernado</span><span class="flecha_submenu" aria-hidden="true">›</span></button>
+        <div class="submenu" id="submenu_encuadernado" hidden>
           <a href="catalogo.html?categoria=Cuadernos">Cuaderno</a>
           <a href="catalogo.html?categoria=Mini%20cuadernos">Mini cuaderno</a>
           <a href="catalogo.html?categoria=Libretas">Libreta</a>
           <a href="catalogo.html?categoria=Agendas">Agenda</a>
-          <a class="submenu__all" href="catalogo.html?categoria=Encuadernado">Ver todo Encuadernado</a>
+          <a class="ver_todo_submenu" href="catalogo.html?categoria=Encuadernado">Ver todo Encuadernado</a>
         </div>
       </div>
-      <a class="menu__item" href="catalogo.html?categoria=Lápices">Lápices</a>
-      <a class="menu__item" href="catalogo.html?categoria=Tazas">Tazas</a>
-      <a class="menu__item" href="catalogo.html?categoria=Botellas%20y%20vasos">Botellas y vasos</a>
-      <a class="menu__item" href="catalogo.html?categoria=Encendedores">Encendedores</a>
-      <a class="menu__item menu__all" href="catalogo.html">Ver todo</a>
+      <a class="elemento_menu" href="catalogo.html?categoria=Lápices">Lápices</a>
+      <a class="elemento_menu" href="catalogo.html?categoria=Tazas">Tazas</a>
+      <a class="elemento_menu" href="catalogo.html?categoria=Botellas%20y%20vasos">Botellas y vasos</a>
+      <a class="elemento_menu" href="catalogo.html?categoria=Encendedores">Encendedores</a>
+      <a class="elemento_menu ver_todo_menu" href="catalogo.html">Ver todo</a>
     </nav>
-    <p class="drawer__note">Objetos personalizados, hechos con cariño.</p>
+    <p class="nota_menu">Objetos personalizados, hechos con cariño.</p>
   </aside>
   <main id="inicio">
-    <section class="custom-order custom-order--home" id="personaliza" aria-labelledby="custom-title">
-      <div><p class="eyebrow">A tu manera</p><h2 id="custom-title">Personaliza tu pedido</h2><p>Elige un objeto y cuéntanos cómo hacerlo especial para ti.</p></div>
-      <a class="button button--ink" href="https://wa.me/56900000000?text=Hola%20Astrid%2C%20quiero%20personalizar%20un%20pedido." target="_blank" rel="noopener">Empezar mi pedido <span aria-hidden="true">↗</span></a>
+    <section class="pedido_personalizado pedido_personalizado_inicio" id="personaliza_pedido" aria-labelledby="titulo_personaliza">
+      <div><p class="texto_auxiliar">A tu manera</p><h2 id="titulo_personaliza">Personaliza tu pedido</h2><p>Elige un objeto y cuéntanos cómo hacerlo especial para ti.</p></div>
+      <a class="boton boton_tinta" href="https://wa.me/56900000000?text=Hola%20Astrid%2C%20quiero%20personalizar%20un%20pedido." target="_blank" rel="noopener">Empezar mi pedido <span aria-hidden="true">↗</span></a>
     </section>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__intro">
-        <p class="eyebrow">Papelería & pequeños tesoros</p>
-        <h1 id="hero-title">Diseñados<br><em>especialmente<br>para ti.</em></h1>
-        <p class="hero__copy">Objetos únicos que puedes personalizar con tu nombre, una frase o una imagen.</p>
-        <a class="button button--pink" href="catalogo.html">Ver catálogo completo <span aria-hidden="true">→</span></a>
+    <section class="portada" aria-labelledby="titulo_inicio">
+      <div class="introduccion_portada">
+        <p class="texto_auxiliar">Papelería & pequeños tesoros</p>
+        <h1 id="titulo_inicio">Diseñados<br><em>especialmente<br>para ti.</em></h1>
+        <p class="texto_portada">Objetos únicos que puedes personalizar con tu nombre, una frase o una imagen.</p>
+        <a class="boton boton_rosa" href="catalogo.html">Ver catálogo completo <span aria-hidden="true">→</span></a>
       </div>
-      <div class="featured" aria-label="Productos recomendados">
-        <p class="featured__title">Recomendados para ti</p>
-        <div class="featured__grid">
-          <a class="featured-item" href="catalogo.html?categoria=Cuadernos"><span class="featured-item__image image--rose"><span class="flower flower--photo" aria-hidden="true">✿</span></span><span class="featured-item__name">Cuaderno personalizado</span><span class="featured-item__price">Precio por consultar</span></a>
-          <a class="featured-item" href="catalogo.html?categoria=Tazas"><span class="featured-item__image image--sage"><span class="flower flower--photo" aria-hidden="true">✿</span></span><span class="featured-item__name">Taza personalizada</span><span class="featured-item__price">Precio por consultar</span></a>
-          <a class="featured-item" href="catalogo.html?categoria=Agendas"><span class="featured-item__image image--lilac"><span class="flower flower--photo" aria-hidden="true">✿</span></span><span class="featured-item__name">Agenda personalizada</span><span class="featured-item__price">Precio por consultar</span></a>
-          <a class="featured-item" href="catalogo.html?categoria=Botellas%20y%20vasos"><span class="featured-item__image image--butter"><span class="flower flower--photo" aria-hidden="true">✿</span></span><span class="featured-item__name">Botellas y vasos</span><span class="featured-item__price">Precio por consultar</span></a>
+      <div class="recomendados" aria-label="Productos recomendados">
+        <p class="titulo_recomendados">Recomendados para ti</p>
+        <div class="cuadricula_recomendados">
+          <a class="producto_recomendado" href="catalogo.html?categoria=Cuadernos"><span class="imagen_recomendado imagen_rosa"><span class="flor flor_imagen" aria-hidden="true">✿</span></span><span class="nombre_recomendado">Cuaderno personalizado</span><span class="precio_recomendado">Precio por consultar</span></a>
+          <a class="producto_recomendado" href="catalogo.html?categoria=Tazas"><span class="imagen_recomendado imagen_verde"><span class="flor flor_imagen" aria-hidden="true">✿</span></span><span class="nombre_recomendado">Taza personalizada</span><span class="precio_recomendado">Precio por consultar</span></a>
+          <a class="producto_recomendado" href="catalogo.html?categoria=Agendas"><span class="imagen_recomendado imagen_lila"><span class="flor flor_imagen" aria-hidden="true">✿</span></span><span class="nombre_recomendado">Agenda personalizada</span><span class="precio_recomendado">Precio por consultar</span></a>
+          <a class="producto_recomendado" href="catalogo.html?categoria=Botellas%20y%20vasos"><span class="imagen_recomendado imagen_amarilla"><span class="flor flor_imagen" aria-hidden="true">✿</span></span><span class="nombre_recomendado">Botellas y vasos</span><span class="precio_recomendado">Precio por consultar</span></a>
         </div>
       </div>
     </section>
   </main>
-  <footer class="footer"><a class="brand" href="index.html">Store Astrid</a><div class="footer__links"><button type="button">Sobre nosotros</button><button type="button">Contactos</button></div><p>Hecho con cariño, para ti <span aria-hidden="true">✿</span></p></footer>
+  <pie_pagina class="pie_pagina"><a class="marca" href="index.html">Store Astrid</a><div class="enlaces_pie"><button type="button">Sobre nosotros</button><button type="button">Contactos</button></div><p>Hecho con cariño, para ti <span aria-hidden="true">✿</span></p></pie_pagina>
   <script src="app.js"></script>
 </body>
 </html>
