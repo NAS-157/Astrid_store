@@ -13,34 +13,23 @@
   </head>
   <body>
     <div class="flores_fondo" aria-hidden="true">
-      <span class="flor_fondo flor_fondo_1">✿</span>
-      <span class="flor_fondo flor_fondo_2">✿</span>
-      <span class="flor_fondo flor_fondo_3">✿</span>
-      <span class="flor_fondo flor_fondo_4">✿</span>
-      <span class="flor_fondo flor_fondo_5">✿</span>
-      <span class="flor_fondo flor_fondo_6">✿</span>
-      <span class="flor_fondo flor_fondo_7">✿</span>
-      <span class="flor_fondo flor_fondo_8">✿</span>
-      <span class="flor_fondo flor_fondo_9">✿</span>
-      <span class="flor_fondo flor_fondo_10">✿</span>
-      <span class="flor_fondo flor_fondo_11">✿</span>
-      <span class="flor_fondo flor_fondo_12">✿</span>
-      <span class="flor_fondo flor_fondo_13">✿</span>
-      <span class="flor_fondo flor_fondo_14">✿</span>
-      <span class="flor_fondo flor_fondo_15">✿</span>
-      <span class="flor_fondo flor_fondo_16">✿</span>
-      <span class="flor_fondo flor_fondo_17">✿</span>
-      <span class="flor_fondo flor_fondo_18">✿</span>
-      <span class="flor_fondo flor_fondo_19">✿</span>
-      <span class="flor_fondo flor_fondo_20">✿</span>
-      <span class="flor_fondo flor_fondo_21">✿</span>
-      <span class="flor_fondo flor_fondo_22">✿</span>
-      <span class="flor_fondo flor_fondo_23">✿</span>
-      <span class="flor_fondo flor_fondo_24">✿</span>
-      <span class="flor_fondo flor_fondo_25">✿</span>
-      <span class="flor_fondo flor_fondo_26">✿</span>
+      <span class="flor_fondo flor_fondo_1">✿</span> <span class="flor_fondo flor_fondo_2">✿</span>
+      <span class="flor_fondo flor_fondo_3">✿</span> <span class="flor_fondo flor_fondo_4">✿</span>
+      <span class="flor_fondo flor_fondo_5">✿</span> <span class="flor_fondo flor_fondo_6">✿</span>
+      <span class="flor_fondo flor_fondo_7">✿</span> <span class="flor_fondo flor_fondo_8">✿</span>
+      <span class="flor_fondo flor_fondo_9">✿</span> <span class="flor_fondo flor_fondo_10">✿</span>
+      <span class="flor_fondo flor_fondo_11">✿</span> <span class="flor_fondo flor_fondo_12">✿</span>
+      <span class="flor_fondo flor_fondo_13">✿</span> <span class="flor_fondo flor_fondo_14">✿</span>
+      <span class="flor_fondo flor_fondo_15">✿</span> <span class="flor_fondo flor_fondo_16">✿</span>
+      <span class="flor_fondo flor_fondo_17">✿</span> <span class="flor_fondo flor_fondo_18">✿</span>
+      <span class="flor_fondo flor_fondo_19">✿</span> <span class="flor_fondo flor_fondo_20">✿</span>
+      <span class="flor_fondo flor_fondo_21">✿</span> <span class="flor_fondo flor_fondo_22">✿</span>
+      <span class="flor_fondo flor_fondo_23">✿</span> <span class="flor_fondo flor_fondo_24">✿</span>
+      <span class="flor_fondo flor_fondo_25">✿</span> <span class="flor_fondo flor_fondo_26">✿</span>
     </div>
+
     <a class="saltar_contenido" href="#inicio">Saltar al contenido</a>
+
     <header class="barra_superior">
       <button class="boton_catalogo" id="abrir_menu" type="button" aria-expanded="false" aria-controls="panel_menu">
         <span class="icono_menu" aria-hidden="true">
@@ -51,13 +40,38 @@
         <span>Catálogo</span>
       </button>
       <a class="marca" id="titulo_hotbar" href="index.html">Store Astrid</a>
+      <div class="contenedor_sesion">
+        <button class="iniciar_sesion" id="iniciar_sesion_boton" type="button" aria-expanded="false" aria-controls="menu_sesion">
+          Iniciar sesión
+        </button>
+        <div class="menu_sesion" id="menu_sesion" hidden>
+          <form id="formulario_login">
+            <label for="email_usuario">Correo electrónico</label>
+            <input type="email" id="email_usuario" autocomplete="email" required>
+            <label for="contrasena_usuario">Contraseña</label>
+            <input type="password" id="contrasena_usuario" autocomplete="current-password" required>
+            <button class="alternar_visibilidad" id="alternar_contrasena" type="button" aria-controls="contrasena_usuario" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+                <path class="ojo_cerrado" d="m3 3 18 18"></path>
+              </svg>
+              <span>Mostrar contraseña</span>
+            </button>
+            <button class="enviar_sesion" type="submit">Ingresar</button>
+            <p class="aviso_sesion" id="aviso_sesion" role="status" hidden>El inicio de sesión aún no está conectado.</p>
+          </form>
+        </div>
+      </div>
     </header>
+
     <div class="fondo_menu" id="fondo_menu" hidden></div>
     <aside class="panel_menu" id="panel_menu" aria-label="Menú de catálogo" aria-hidden="true" inert>
       <div class="encabezado_menu">
         <span>Explora la tienda</span>
         <button class="cerrar_menu" id="cerrar_menu_boton" type="button" aria-label="Cerrar menú">×</button>
       </div>
+
       <nav class="navegacion" aria-label="Categorías">
         <a class="elemento_menu" href="index.html">Inicio</a>
         <div class="grupo_menu">
@@ -79,10 +93,13 @@
         <a class="elemento_menu" href="catalogo.html?categoria=Encendedores">Encendedores</a>
         <a class="elemento_menu ver_todo_menu" href="catalogo.html">Ver todo</a>
       </nav>
+
       <p class="nota_menu">
         Objetos personalizados, hechos con cariño.
       </p>
+
     </aside>
+
     <main id="inicio">
       <section class="pedido_personalizado pedido_personalizado_inicio" id="personaliza_pedido" aria-labelledby="titulo_personaliza">
         <div>
@@ -100,6 +117,7 @@
           Empezar mi pedido <span aria-hidden="true">↗</span>
         </a>
       </section>
+
       <section class="portada" aria-labelledby="titulo_inicio">
         <div class="introduccion_portada">
           <p class="texto_auxiliar">
@@ -157,6 +175,7 @@
           </div>
         </div>
       </section>
+
     </main>
     <footer class="pie_pagina">
       <a class="marca" href="index.html">Store Astrid</a>
@@ -166,6 +185,7 @@
       </div>
       <p>Hecho con cariño, para ti <span aria-hidden="true">✿</span></p>
     </footer>
+
     <script src="app.js"></script>
   </body>
 </html>

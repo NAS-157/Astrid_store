@@ -7,6 +7,53 @@ const panelMenu = document.querySelector("#panel_menu");
 const fondoMenu = document.querySelector("#fondo_menu");
 const alternarEncuadernado = document.querySelector("#alternar_encuadernado");
 const submenuEncuadernado = document.querySelector("#submenu_encuadernado");
+const menuSesion = document.getElementById("menu_sesion");
+const botonAbrirSesion = document.getElementById("iniciar_sesion_boton");
+const alternarContrasena = document.getElementById("alternar_contrasena");
+const contrasena = document.getElementById("contrasena_usuario");
+const formularioLogin = document.getElementById("formulario_login");
+const avisoSesion = document.getElementById("aviso_sesion");
+
+function cerrarMenuSesion() {
+  menuSesion.hidden = true;
+  botonAbrirSesion.setAttribute("aria-expanded", "false");
+  contrasena.type = "password";
+  alternarContrasena.setAttribute("aria-pressed", "false");
+  alternarContrasena.querySelector("span").textContent = "Mostrar contraseña";
+}
+
+if (menuSesion && botonAbrirSesion) {
+  botonAbrirSesion.addEventListener("click", () => {
+    const abierto = botonAbrirSesion.getAttribute("aria-expanded") !== "true";
+    botonAbrirSesion.setAttribute("aria-expanded", String(abierto));
+    menuSesion.hidden = !abierto;
+    if (abierto) document.getElementById("email_usuario").focus();
+    else cerrarMenuSesion();
+  });
+
+  alternarContrasena.addEventListener("click", () => {
+    const visible = contrasena.type === "password";
+    contrasena.type = visible ? "text" : "password";
+    alternarContrasena.setAttribute("aria-pressed", String(visible));
+    alternarContrasena.querySelector("span").textContent = visible ? "Ocultar contraseña" : "Mostrar contraseña";
+  });
+
+  formularioLogin.addEventListener("submit", (event) => {
+    event.preventDefault();
+    avisoSesion.hidden = false;
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!menuSesion.contains(event.target) && !botonAbrirSesion.contains(event.target)) cerrarMenuSesion();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !menuSesion.hidden) {
+      cerrarMenuSesion();
+      botonAbrirSesion.focus();
+    }
+  });
+}
 
 function filtrarProductos(categoria) {
   const visible = productos.filter((producto) => {
