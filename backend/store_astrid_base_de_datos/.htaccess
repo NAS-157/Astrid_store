@@ -1,0 +1,21 @@
+# Seguridad básica (Apache). Funciona igual en XAMPP y en hosting compartido.
+
+# 1) Nadie puede abrir archivos internos desde el navegador
+<FilesMatch "^\.(env|git)|\.(sql|md|sample)$|^(config|_auth)\.php$">
+  Require all denied
+</FilesMatch>
+
+# 2) No listar el contenido de las carpetas
+Options -Indexes
+
+# 3) Cabeceras de seguridad
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# 4) HTTPS: descomentar cuando el hosting ya tenga certificado SSL
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

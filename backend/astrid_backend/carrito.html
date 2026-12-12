@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f9f2e8">
+    <meta name="robots" content="noindex">
+    <title>Carrito — Store Astrid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="carrito.css">
+  </head>
+  <body>
+    <header class="barra_superior">
+      <a class="enlace_volver_barra" href="catalogo.html">← Seguir comprando</a>
+      <a class="marca" href="index.html">Store Astrid</a>
+      <span></span>
+    </header>
+
+    <main class="pagina_carrito">
+      <div id="vista_carrito">
+        <p class="texto_auxiliar">Tu pedido</p>
+        <h1>Carrito</h1>
+
+        <div class="mensaje_checkout" id="avisos_carrito" role="status" aria-live="polite" hidden></div>
+
+        <div id="carrito_vacio" hidden>
+          <p>Tu carrito está vacío.</p>
+          <a class="boton boton_rosa" href="catalogo.html">Ver catálogo</a>
+        </div>
+
+        <div id="zona_carrito" hidden>
+          <ul class="lista_carrito" id="lista_carrito"></ul>
+          <p class="total_carrito"><span>Total</span> <strong id="total_carrito">$0</strong></p>
+          <p class="nota_carrito">
+            Aquí solo se compran productos de compra directa. Si quieres algo personalizado,
+            <a id="enlace_whatsapp_general" href="catalogo.html" target="_blank" rel="noopener">escríbenos por WhatsApp</a>.
+          </p>
+
+          <form class="formulario_checkout" id="formulario_checkout">
+            <h2>Tus datos</h2>
+            <label for="nombre">Nombre y apellido</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required>
+
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="150" required>
+
+            <label for="telefono">Teléfono / WhatsApp</label>
+            <input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="+56 9 1234 5678" required>
+
+            <label for="metodo_envio">Entrega</label>
+            <select id="metodo_envio" name="metodo_envio" required></select>
+
+            <div id="campos_direccion" hidden>
+              <label for="direccion">Dirección</label>
+              <input id="direccion" name="direccion" type="text" autocomplete="street-address" maxlength="255">
+              <label for="comuna">Comuna</label>
+              <input id="comuna" name="comuna" type="text" autocomplete="address-level2" maxlength="80">
+            </div>
+
+            <label for="metodo_pago">Forma de pago</label>
+            <select id="metodo_pago" name="metodo_pago" required></select>
+            <p class="nota_carrito" id="aviso_sin_pago" hidden>Por ahora no hay formas de pago disponibles. Escríbenos por WhatsApp para coordinar tu pedido.</p>
+
+            <!-- Campo trampa contra bots: las personas no lo ven -->
+            <div class="campo_trampa" aria-hidden="true">
+              <label for="sitio_web">No completar</label>
+              <input id="sitio_web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <p class="mensaje_checkout" id="error_checkout" role="alert" hidden></p>
+            <button class="boton boton_rosa" id="boton_confirmar" type="submit">Confirmar pedido</button>
+          </form>
+        </div>
+      </div>
+
+      <section id="vista_exito" hidden aria-live="polite">
+        <p class="texto_auxiliar">¡Gracias por tu compra!</p>
+        <h1>Pedido recibido</h1>
+        <div class="tarjeta_exito">
+          <p>Tu código de pedido es</p>
+          <p class="codigo_pedido" id="exito_codigo"></p>
+          <p>Total a pagar: <strong id="exito_total"></strong></p>
+          <p id="exito_instrucciones" class="instrucciones_pago" hidden></p>
+          <a class="boton boton_rosa" id="exito_whatsapp" href="#" target="_blank" rel="noopener" hidden>Enviar comprobante por WhatsApp</a>
+          <a class="boton boton_suave" href="catalogo.html">Seguir comprando</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie_pagina">
+      <a class="marca" href="index.html">Store Astrid</a>
+      <p>Hecho con cariño, para ti <span aria-hidden="true">✿</span></p>
+    </footer>
+
+    <script src="carrito.js"></script>
+    <script src="checkout.js"></script>
+  </body>
+</html>
