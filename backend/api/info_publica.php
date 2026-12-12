@@ -4,7 +4,7 @@ header('Content-Type: application/json; charset=utf-8');
 try {
     require __DIR__ . '/../config.php';
 
-    $conf = $pdo->query("SELECT clave, valor FROM configuracion WHERE clave IN ('whatsapp','instagram')")
+    $conf = $pdo->query("SELECT clave, valor FROM configuracion WHERE clave IN ('whatsapp_url','instagram_url')")
                 ->fetchAll(PDO::FETCH_KEY_PAIR);
     $envios = $pdo->query('SELECT id, nombre, requiere_direccion FROM metodo_envio WHERE activo = 1 ORDER BY id')->fetchAll();
     $pagos = $pdo->query('SELECT id, nombre, es_pasarela FROM metodo_pago WHERE activo = 1 ORDER BY id')->fetchAll();
@@ -13,8 +13,9 @@ try {
     foreach ($pagos as &$p) { $p['id'] = (int)$p['id']; $p['es_pasarela'] = (bool)$p['es_pasarela']; }
 
     echo json_encode([
-        'whatsapp' => $conf['whatsapp'] ?? '',
-        'instagram' => $conf['instagram'] ?? '',
+        'whatsapp' => whatsapp_digitos($conf['whatsapp_url'] ?? ''),   // solo dígitos, para armar enlaces
+        'whatsapp_url' => $conf['whatsapp_url'] ?? '',
+        'instagram_url' => $conf['instagram_url'] ?? '',
         'envios' => $envios,
         'pagos' => $pagos,
     ], JSON_UNESCAPED_UNICODE);

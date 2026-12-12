@@ -18,9 +18,19 @@ $comuna   = trim((string)($d['comuna'] ?? ''));
 $envioId  = (int)($d['metodo_envio_id'] ?? 0);
 $pagoId   = (int)($d['metodo_pago_id'] ?? 0);
 
-if ($nombre === '' || mb_strlen($nombre) > 100) responder(['error' => 'Escribe tu nombre.'], 422);
+// Validaciones de la especificación E-04 del informe
+if (mb_strlen($nombre) < 2 || mb_strlen($nombre) > 100 || !preg_match('/^[\p{L}\p{M}\s\'.-]+$/u', $nombre)) {
+    responder(['error' => 'Escribe tu nombre (2 a 100 letras).'], 422);
+}
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 150) responder(['error' => 'El correo no es válido.'], 422);
-if (!preg_match('/^[0-9+\s\-()]{8,20}$/', $telefono)) responder(['error' => 'El teléfono no es válido.'], 422);
+// Teléfono móvil chileno: 9 dígitos que empiezan con 9, con o sin +56
+$soloDigitos = preg_replace('/[\s\-()]/', '', $telefono);
+if (mb_strlen($telefono) > 20 || !preg_match('/^(\+?56)?(9\d{8})$/', $soloDigitos, $m)) {
+    responder(['error' => 'Escribe un teléfono móvil chileno válido (9 dígitos que empiezan con 9).'], 422);
+}
+$telefono = '+56' . $m[2];
+if (mb_strlen($direccion) > 255) responder(['error' => 'La dirección es demasiado larga (máximo 255 caracteres).'], 422);
+if (mb_strlen($comuna) > 80) responder(['error' => 'La comuna es demasiado larga (máximo 80 caracteres).'], 422);
 
 // --- carrito: solo ids y cantidades ---
 $items = $d['items'] ?? [];
@@ -108,7 +118,7 @@ try {
     throw $e;
 }
 
-$conf = $pdo->query("SELECT clave, valor FROM configuracion WHERE clave IN ('whatsapp','transferencia_datos')")
+$conf = $pdo->query("SELECT clave, valor FROM configuracion WHERE clave IN ('whatsapp_url','transferencia_datos')")
             ->fetchAll(PDO::FETCH_KEY_PAIR);
 
 responder([
@@ -117,5 +127,5 @@ responder([
     'total' => $total,
     'es_pasarela' => (bool)$pago['es_pasarela'],
     'instrucciones' => $pago['es_pasarela'] ? '' : ($conf['transferencia_datos'] ?? ''),
-    'whatsapp' => $conf['whatsapp'] ?? '',
+    'whatsapp' => whatsapp_digitos($conf['whatsapp_url'] ?? ''),
 ], 201);

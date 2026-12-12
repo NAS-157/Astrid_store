@@ -1,0 +1,5 @@
+.env
+vendor/
+uploads/productos/*
+!uploads/productos/.gitkeep
+tests/tmp/

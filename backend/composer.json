@@ -1,0 +1,11 @@
+{
+    "name": "storeastrid/backend",
+    "description": "Backend de Store Astrid (PHP + MySQL + Webpay Plus)",
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo": "*",
+        "ext-gd": "*",
+        "ext-mbstring": "*",
+        "transbank/transbank-sdk": "^5.0"
+    }
+}

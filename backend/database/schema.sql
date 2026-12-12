@@ -1,11 +1,13 @@
 -- =====================================================================
--- Store Astrid - Esquema para HOSTING (sin datos de prueba)
+-- Store Astrid - Esquema de base de datos (MySQL 8.0)
 -- Basado en el modelo relacional del informe, Avance N°2 (4.2 Diseño Físico)
 -- Convenciones: tablas en singular y minúsculas, claves foráneas = tabla_id,
 -- montos en pesos chilenos como entero, borrado lógico en producto.
 -- =====================================================================
 
--- IMPORTANTE: primero selecciona (o crea) la base de datos en phpMyAdmin y luego importa este archivo.
+CREATE DATABASE IF NOT EXISTS store_astrid
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE store_astrid;
 SET NAMES utf8mb4; -- evita que tildes y ñ se guarden mal, se importe como se importe
 
 -- ---------------------------------------------------------------------
@@ -26,8 +28,8 @@ CREATE TABLE categoria (
 
 CREATE TABLE producto (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nombre VARCHAR(120) NOT NULL,
-  slug VARCHAR(140) NOT NULL UNIQUE,
+  nombre VARCHAR(150) NOT NULL,
+  slug VARCHAR(170) NOT NULL UNIQUE,
   descripcion TEXT NULL,
   precio INT UNSIGNED NOT NULL DEFAULT 0,          -- CLP, sin decimales
   modalidad ENUM('compra','cotizacion','ambas') NOT NULL DEFAULT 'compra', -- compra=carrito, cotizacion=WhatsApp
@@ -145,6 +147,9 @@ CREATE TABLE pago (
   estado ENUM('pendiente','aprobado','rechazado') NOT NULL DEFAULT 'pendiente',
   id_externo VARCHAR(100) NULL,                    -- token / orden de Webpay
   fecha_pago TIMESTAMP NULL DEFAULT NULL,
+  codigo_autorizacion VARCHAR(20) NULL,            -- Webpay: código de autorización
+  tarjeta_ultimos CHAR(4) NULL,                    -- Webpay: últimos 4 dígitos (nunca el número completo)
+  tipo_pago VARCHAR(10) NULL,                      -- Webpay: VD (débito), VN/VC/SI... (crédito)
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (pedido_id) REFERENCES pedido(id),
   FOREIGN KEY (metodo_pago_id) REFERENCES metodo_pago(id),
@@ -159,7 +164,7 @@ INSERT INTO rol (nombre) VALUES ('administrador'), ('ayudante'), ('comprador');
 
 INSERT INTO estado_pedido (nombre) VALUES
   ('pendiente_pago'), ('pagado'), ('en_produccion'),
-  ('listo'), ('enviado'), ('entregado'), ('cancelado');
+  ('enviado'), ('entregado'), ('anulado');
 
 INSERT INTO metodo_envio (nombre, requiere_direccion) VALUES
   ('Retiro en persona', 0),
@@ -171,8 +176,8 @@ INSERT INTO metodo_pago (nombre, es_pasarela) VALUES
 UPDATE metodo_pago SET activo = 0 WHERE nombre = 'Webpay Plus';
 
 INSERT INTO configuracion (clave, valor, descripcion) VALUES
-  ('whatsapp', '56900000000', 'PLACEHOLDER: reemplazar por el número real de Astrid'),
-  ('instagram', 'store.astrd', 'Usuario de Instagram de la tienda'),
+  ('whatsapp_url', 'https://wa.me/56900000000', 'PLACEHOLDER: enlace de WhatsApp de Astrid, formato https://wa.me/569XXXXXXXX'),
+  ('instagram_url', 'https://www.instagram.com/store.astrd', 'Enlace al Instagram de la tienda'),
   ('transferencia_datos', 'PLACEHOLDER: banco, tipo de cuenta, número, RUT y correo para transferencias', 'Texto que ve el cliente al elegir pagar por transferencia');
 
 INSERT INTO categoria (nombre, slug) VALUES
@@ -185,7 +190,28 @@ INSERT INTO categoria (nombre, slug) VALUES
   ('Botellas y vasos', 'botellas-y-vasos'),
   ('Encendedores', 'encendedores');
 
--- (Sin productos de prueba: Astrid los carga desde el panel de administración.)
+-- Productos DE PRUEBA (los de la maqueta de admin.js). Borrar antes de producción.
+INSERT INTO producto (nombre, slug, descripcion, precio, activo, destacado) VALUES
+  ('Cuaderno personalizado', 'cuaderno-personalizado', 'Un cuaderno hecho a tu manera.', 8990, 1, 1),
+  ('Mini cuaderno', 'mini-cuaderno', 'Pequeño, práctico y muy tuyo.', 4990, 1, 0),
+  ('Libreta personalizada', 'libreta-personalizada', 'Lleva tus ideas siempre contigo.', 6990, 1, 1),
+  ('Agenda personalizada', 'agenda-personalizada', 'Organiza tus días a tu manera.', 12990, 1, 1),
+  ('Taza personalizada', 'taza-personalizada', 'Tu diseño favorito para cada día.', 7990, 1, 1),
+  ('Botellas y vasos', 'botellas-y-vasos', 'Un detalle único para llevar contigo.', 9990, 1, 0),
+  ('Lápices especiales', 'lapices-especiales', 'Un toque especial para escribir.', 3990, 0, 0),
+  ('Encendedor personalizado', 'encendedor-personalizado', 'Un diseño especial, hecho a tu gusto.', 5990, 0, 0);
+
+-- Vincula cada producto con su categoría (por slug, para no depender de los ids)
+INSERT INTO producto_categoria (producto_id, categoria_id)
+SELECT p.id, c.id FROM producto p JOIN categoria c ON
+  (p.slug = 'cuaderno-personalizado'    AND c.slug = 'cuadernos') OR
+  (p.slug = 'mini-cuaderno'             AND c.slug = 'mini-cuadernos') OR
+  (p.slug = 'libreta-personalizada'     AND c.slug = 'libretas') OR
+  (p.slug = 'agenda-personalizada'      AND c.slug = 'agendas') OR
+  (p.slug = 'taza-personalizada'        AND c.slug = 'tazas') OR
+  (p.slug = 'botellas-y-vasos'          AND c.slug = 'botellas-y-vasos') OR
+  (p.slug = 'lapices-especiales'        AND c.slug = 'lapices') OR
+  (p.slug = 'encendedor-personalizado'  AND c.slug = 'encendedores');
 
 -- El usuario administrador (Astrid) NO se crea aquí: la contraseña debe guardarse
 -- como hash generado con password_hash() de PHP. Se crea con un script aparte.

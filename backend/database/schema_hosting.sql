@@ -26,8 +26,8 @@ CREATE TABLE categoria (
 
 CREATE TABLE producto (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nombre VARCHAR(120) NOT NULL,
-  slug VARCHAR(140) NOT NULL UNIQUE,
+  nombre VARCHAR(150) NOT NULL,
+  slug VARCHAR(170) NOT NULL UNIQUE,
   descripcion TEXT NULL,
   precio INT UNSIGNED NOT NULL DEFAULT 0,          -- CLP, sin decimales
   modalidad ENUM('compra','cotizacion','ambas') NOT NULL DEFAULT 'compra', -- compra=carrito, cotizacion=WhatsApp
@@ -145,6 +145,9 @@ CREATE TABLE pago (
   estado ENUM('pendiente','aprobado','rechazado') NOT NULL DEFAULT 'pendiente',
   id_externo VARCHAR(100) NULL,                    -- token / orden de Webpay
   fecha_pago TIMESTAMP NULL DEFAULT NULL,
+  codigo_autorizacion VARCHAR(20) NULL,            -- Webpay: código de autorización
+  tarjeta_ultimos CHAR(4) NULL,                    -- Webpay: últimos 4 dígitos (nunca el número completo)
+  tipo_pago VARCHAR(10) NULL,                      -- Webpay: VD (débito), VN/VC/SI... (crédito)
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (pedido_id) REFERENCES pedido(id),
   FOREIGN KEY (metodo_pago_id) REFERENCES metodo_pago(id),
@@ -159,7 +162,7 @@ INSERT INTO rol (nombre) VALUES ('administrador'), ('ayudante'), ('comprador');
 
 INSERT INTO estado_pedido (nombre) VALUES
   ('pendiente_pago'), ('pagado'), ('en_produccion'),
-  ('listo'), ('enviado'), ('entregado'), ('cancelado');
+  ('enviado'), ('entregado'), ('anulado');
 
 INSERT INTO metodo_envio (nombre, requiere_direccion) VALUES
   ('Retiro en persona', 0),
@@ -171,8 +174,8 @@ INSERT INTO metodo_pago (nombre, es_pasarela) VALUES
 UPDATE metodo_pago SET activo = 0 WHERE nombre = 'Webpay Plus';
 
 INSERT INTO configuracion (clave, valor, descripcion) VALUES
-  ('whatsapp', '56900000000', 'PLACEHOLDER: reemplazar por el número real de Astrid'),
-  ('instagram', 'store.astrd', 'Usuario de Instagram de la tienda'),
+  ('whatsapp_url', 'https://wa.me/56900000000', 'PLACEHOLDER: enlace de WhatsApp de Astrid, formato https://wa.me/569XXXXXXXX'),
+  ('instagram_url', 'https://www.instagram.com/store.astrd', 'Enlace al Instagram de la tienda'),
   ('transferencia_datos', 'PLACEHOLDER: banco, tipo de cuenta, número, RUT y correo para transferencias', 'Texto que ve el cliente al elegir pagar por transferencia');
 
 INSERT INTO categoria (nombre, slug) VALUES

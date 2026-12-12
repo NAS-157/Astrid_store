@@ -1,7 +1,7 @@
 # Seguridad básica (Apache). Funciona igual en XAMPP y en hosting compartido.
 
 # 1) Nadie puede abrir archivos internos desde el navegador
-<FilesMatch "^\.(env|git)|\.(sql|md|sample)$|^(config|_auth)\.php$">
+<FilesMatch "^\.(env|git)|\.(sql|md|sample|lock)$|^(config|_auth)\.php$|^composer\.json$">
   Require all denied
 </FilesMatch>
 

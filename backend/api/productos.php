@@ -22,6 +22,8 @@ try {
     $sql .= " GROUP BY p.id ORDER BY p.id";
 
     $filas = $pdo->query($sql)->fetchAll();
+    foreach ($filas as &$f) { $f['imagen'] = url_publica($f['imagen']); }
+    unset($f);
     echo json_encode($filas, JSON_UNESCAPED_UNICODE);
 } catch (Throwable $e) {
     error_log($e->getMessage());          // el detalle va al log, no al cliente
