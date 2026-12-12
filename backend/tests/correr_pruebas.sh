@@ -19,10 +19,10 @@ APP_URL=http://127.0.0.1:8081
 RESULTADO_URL=http://127.0.0.1:8081/resultado.html
 WEBPAY_ENV=integracion
 ENV
-mkdir -p tests/tmp && rm -f tests/tmp/*
+mkdir -p tests/tmp uploads/productos && rm -f tests/tmp/* uploads/productos/*.png uploads/productos/*.jpg uploads/productos/*.webp
 
 php -d auto_prepend_file="$PWD/tests/simulador_webpay.php" -d upload_max_filesize=3M -d post_max_size=8M -S 127.0.0.1:8081 -t . >tests/tmp/servidor.log 2>&1 &
 PID=$!
-trap 'kill $PID 2>/dev/null; if [ -f .env.respaldo ]; then mv -f .env.respaldo .env; else rm -f .env; fi' EXIT
+trap 'kill $PID 2>/dev/null; rm -f uploads/productos/*.png uploads/productos/*.jpg uploads/productos/*.webp; if [ -f .env.respaldo ]; then mv -f .env.respaldo .env; else rm -f .env; fi' EXIT
 sleep 1
 php tests/correr_pruebas.php

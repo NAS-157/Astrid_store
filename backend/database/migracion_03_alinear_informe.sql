@@ -22,3 +22,6 @@ INSERT INTO configuracion (clave, valor, descripcion)
   SELECT 'instagram_url', CONCAT('https://www.instagram.com/', valor), 'Enlace al Instagram de la tienda'
     FROM configuracion WHERE clave = 'instagram';
 DELETE FROM configuracion WHERE clave IN ('whatsapp', 'instagram');
+
+-- Los datos bancarios los envía la dueña por WhatsApp (CU-08): el sitio ya no los guarda
+DELETE FROM configuracion WHERE clave = 'transferencia_datos';

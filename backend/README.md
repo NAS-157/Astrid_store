@@ -26,7 +26,7 @@ Todo el backend está en esta carpeta; el front vive en `../frontend`.
    Requiere PHP 8.2 o superior y la extensión `gd` (viene activada en XAMPP). Comprueba tu versión con `php -v`.
 5. **Cuenta de administradora.** Abre `http://localhost/store_astrid/backend/setup_admin.php`, crea la cuenta (contraseña de 10+ caracteres) y **borra ese archivo** después.
 6. **Probar.** `http://localhost/store_astrid/backend/api/productos.php` debe mostrar un JSON con 6 productos.
-7. **Datos reales.** Cambia en la tabla `configuracion` los valores `PLACEHOLDER` (WhatsApp y datos de transferencia).
+7. **Datos reales.** Cambia el WhatsApp y el Instagram de Astrid desde el panel (endpoint `admin_configuracion.php`) o en la tabla `configuracion` (claves `whatsapp_url` e `instagram_url`): hoy tienen valores de ejemplo. Los datos bancarios para transferir los envía la dueña por WhatsApp (CU-08), el sitio no los guarda.
 
 ### Activar Webpay Plus
 Solo cuando `composer install` ya se ejecutó: importa `database/activar_webpay.sql`. Con `WEBPAY_ENV=integracion` se usan las credenciales públicas de prueba de Transbank (no se cobra dinero). Las tarjetas de prueba están en la documentación de Transbank Developers (busca «tarjetas de prueba»).
@@ -42,7 +42,7 @@ Todas las respuestas son JSON. Las rutas del panel exigen sesión y, en POST, la
 | `GET api/productos.php[?destacados=1]` | — | lista de productos: `id, nombre, slug, descripcion, precio, modalidad, destacado, categoria, imagen` |
 | `GET api/info_publica.php` | — | `whatsapp` (solo dígitos), `whatsapp_url`, `instagram_url`, `envios[]`, `pagos[]` |
 | `GET api/categorias.php` | — | categorías activas: `id, nombre, slug` |
-| `POST api/pedido_crear.php` | `items:[{id,cantidad}], nombre, email, telefono, metodo_envio_id, direccion, comuna, metodo_pago_id` | `201 {codigo, total, es_pasarela, instrucciones, whatsapp}` |
+| `POST api/pedido_crear.php` | `items:[{id,cantidad}], nombre, email, telefono, metodo_envio_id, direccion, comuna, metodo_pago_id` | `201 {codigo, total, es_pasarela, whatsapp}` |
 | `POST api/pago_iniciar.php` | `{codigo}` | `{url, token}` → el front debe enviar a la clienta a `url` con un **formulario POST** con el campo oculto `token_ws = token` |
 | `GET/POST api/pago_retorno.php` | lo envía Transbank | redirige (303) a `frontend/pago_resultado.html?codigo=SA-…&resultado=aprobado\|rechazado\|cancelado\|error` |
 
@@ -52,7 +52,7 @@ Todas las respuestas son JSON. Las rutas del panel exigen sesión y, en POST, la
 | `POST api/login.php` `{email,password}` · `GET api/sesion.php` · `POST api/logout.php` | sesión |
 | `GET/POST api/admin_productos.php` | listar; acciones `crear` (queda como borrador), `editar`, `estado` (publicar exige ≥ 1 imagen), `eliminar`. Categorías: `categorias:[ids]` (también acepta `categoria_id`) |
 | `GET/POST api/admin_categorias.php` | listar; acciones `crear`, `editar` (`nombre`, `activa`), `eliminar` |
-| `GET/POST api/admin_configuracion.php` | ver y `guardar` `whatsapp_url` (`https://wa.me/569XXXXXXXX`), `instagram_url` y `transferencia_datos` |
+| `GET/POST api/admin_configuracion.php` | ver y `guardar` `whatsapp_url` (`https://wa.me/569XXXXXXXX`) e `instagram_url` |
 | `GET api/admin_pedidos.php?estado=&q=&pagina=&por_pagina=` | lista de pedidos + `conteos` por estado |
 | `GET api/admin_pedidos.php?id=N` | detalle: contacto, productos, pagos, `transiciones` posibles, `puede_confirmar_pago` |
 | `POST api/admin_pedidos.php` | `{action:"confirmar_pago", id}` · `{action:"rechazar_pago", id}` · `{action:"cambiar_estado", id, estado}` |
@@ -61,11 +61,10 @@ Todas las respuestas son JSON. Las rutas del panel exigen sesión y, en POST, la
 
 Estados del pedido (los del informe) y pasos permitidos: `pendiente_pago → pagado → en_produccion → enviado → entregado`; desde `en_produccion` también se puede pasar directo a `entregado` (retiro en feria), y se puede `anulado` desde cualquier estado antes de entregar. `pagado` solo se alcanza confirmando el pago (transferencia) o con la aprobación de Webpay. Rechazar una transferencia deja el pago como `rechazado` y el pedido sigue `pendiente_pago`.
 
-### Validaciones (especificaciones E-04, E-05, E-07 y E-10 del informe)
+### Validaciones (especificaciones E-04, E-05 y E-07 del informe)
 - **Checkout (E-04):** nombre 2–100 letras; teléfono móvil chileno (9 dígitos que empiezan con 9, con o sin +56; se guarda como `+569XXXXXXXX`); dirección ≤ 255 y comuna ≤ 80 caracteres.
 - **Producto (E-05):** nombre 2–150; descripción ≤ 1.000; precio entero > 0 (solo un producto «por cotización» puede costar 0); 1 a 10 categorías activas; imágenes JPG/PNG/WebP de hasta 2 MB; para publicar hace falta al menos una imagen.
 - **Categoría (E-07):** nombre 2–80 sin repetirse; campo `activa`.
-- **Datos del sitio (E-10):** WhatsApp con formato `https://wa.me/569XXXXXXXX`; Instagram con `https://`.
 
 ## Reglas de seguridad implementadas
 - Contraseñas con `password_hash`; sesión con cookie `HttpOnly`, `SameSite=Lax` y `Secure` bajo HTTPS; token CSRF en todo POST del panel.

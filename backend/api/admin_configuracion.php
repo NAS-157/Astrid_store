@@ -1,11 +1,11 @@
 <?php
-// Datos del sitio que edita la dueña (E-10 / CU-14).
+// Datos del sitio que edita la dueña (E-10 / CU-14): enlaces de WhatsApp e Instagram.
 // GET  api/admin_configuracion.php
-// POST api/admin_configuracion.php {action:"guardar", whatsapp_url, instagram_url, transferencia_datos?}
+// POST api/admin_configuracion.php {action:"guardar", whatsapp_url, instagram_url}
 require __DIR__ . '/_auth.php';
 requerir_admin();
 
-const CLAVES = ['whatsapp_url', 'instagram_url', 'transferencia_datos'];
+const CLAVES = ['whatsapp_url', 'instagram_url'];
 
 function leer_config(PDO $pdo): array {
     $marcas = implode(',', array_fill(0, count(CLAVES), '?'));
@@ -30,16 +30,10 @@ if (!preg_match('#^https://wa\.me/569\d{8}$#', $whatsapp)) {
 if (mb_strlen($instagram) > 255 || !preg_match('#^https://[^\s/]+\.[^\s/]+(/\S*)?$#', $instagram) || !filter_var($instagram, FILTER_VALIDATE_URL)) {
     responder(['error' => 'El enlace de Instagram debe comenzar con https:// y ser una dirección válida.'], 422);
 }
-$nuevos = ['whatsapp_url' => $whatsapp, 'instagram_url' => $instagram];
-
-if (array_key_exists('transferencia_datos', $d)) {
-    $datos = trim((string)$d['transferencia_datos']);
-    if (mb_strlen($datos) > 255) responder(['error' => 'Los datos de transferencia admiten hasta 255 caracteres.'], 422);
-    $nuevos['transferencia_datos'] = $datos;
-}
 
 $pdo->beginTransaction();
 $upd = $pdo->prepare('UPDATE configuracion SET valor = ? WHERE clave = ?');
-foreach ($nuevos as $clave => $valor) $upd->execute([$valor, $clave]);
+$upd->execute([$whatsapp, 'whatsapp_url']);
+$upd->execute([$instagram, 'instagram_url']);
 $pdo->commit();
 responder(['ok' => true] + leer_config($pdo));

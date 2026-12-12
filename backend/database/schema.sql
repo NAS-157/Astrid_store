@@ -177,8 +177,7 @@ UPDATE metodo_pago SET activo = 0 WHERE nombre = 'Webpay Plus';
 
 INSERT INTO configuracion (clave, valor, descripcion) VALUES
   ('whatsapp_url', 'https://wa.me/56900000000', 'PLACEHOLDER: enlace de WhatsApp de Astrid, formato https://wa.me/569XXXXXXXX'),
-  ('instagram_url', 'https://www.instagram.com/store.astrd', 'Enlace al Instagram de la tienda'),
-  ('transferencia_datos', 'PLACEHOLDER: banco, tipo de cuenta, número, RUT y correo para transferencias', 'Texto que ve el cliente al elegir pagar por transferencia');
+  ('instagram_url', 'https://www.instagram.com/store.astrd', 'Enlace al Instagram de la tienda');
 
 INSERT INTO categoria (nombre, slug) VALUES
   ('Cuadernos', 'cuadernos'),

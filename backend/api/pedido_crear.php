@@ -118,7 +118,7 @@ try {
     throw $e;
 }
 
-$conf = $pdo->query("SELECT clave, valor FROM configuracion WHERE clave IN ('whatsapp_url','transferencia_datos')")
+$conf = $pdo->query("SELECT clave, valor FROM configuracion WHERE clave IN ('whatsapp_url')")
             ->fetchAll(PDO::FETCH_KEY_PAIR);
 
 responder([
@@ -126,6 +126,5 @@ responder([
     'codigo' => $codigo,
     'total' => $total,
     'es_pasarela' => (bool)$pago['es_pasarela'],
-    'instrucciones' => $pago['es_pasarela'] ? '' : ($conf['transferencia_datos'] ?? ''),
     'whatsapp' => whatsapp_digitos($conf['whatsapp_url'] ?? ''),
 ], 201);

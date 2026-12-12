@@ -167,6 +167,11 @@ mt_srand(1); for ($i = 0; $i < 850; $i++) for ($j = 0; $j < 850; $j++) { imagese
 imagepng($im2, $justo, 0);
 $r = $sube($justo, 'image/png', 'pesada.png', $prodId);
 ok(filesize($justo) > 2 * 1024 * 1024 ? $r['codigo'] === 413 : true, 'una imagen de más de 2 MB se rechaza (E-05: máximo 2 MB)', filesize($justo) . ' bytes / ' . $r['codigo']);
+file_put_contents(__DIR__ . '/../uploads/productos/sticker-pack-2.png', 'ocupado');   // ya existe un archivo con ese nombre
+$rc = $sube($png, 'image/png', 'choque.png', $prodId);
+ok($rc['codigo'] === 201 && preg_match('/^sticker-pack-2-[0-9a-f]{4}\.png$/', basename($rc['json']['url'])) === 1 && file_get_contents(__DIR__ . '/../uploads/productos/sticker-pack-2.png') === 'ocupado', 'si el nombre ya existe no se pisa el archivo (se agrega un sufijo)', basename($rc['json']['url'] ?? ''));
+if ($rc['codigo'] === 201) admin('POST', '/api/admin_imagenes.php', ['action' => 'eliminar', 'id' => $rc['json']['id']]);
+@unlink(__DIR__ . '/../uploads/productos/sticker-pack-2.png');
 $r = $sube($png, 'image/png', 'otra.png', 999999);
 ok($r['codigo'] === 404, 'producto inexistente → 404');
 $r2 = $sube($png, 'image/png', 'segunda.png', $prodId);
@@ -356,13 +361,13 @@ escenario('aprobado');
 
 seccion('Datos del sitio (E-10)');
 $r = admin('GET', '/api/admin_configuracion.php');
-ok($r['codigo'] === 200 && str_starts_with($r['json']['whatsapp_url'], 'https://wa.me/'), 'ver los datos del sitio');
-$r = admin('POST', '/api/admin_configuracion.php', ['action' => 'guardar', 'whatsapp_url' => 'https://wa.me/56912345678', 'instagram_url' => 'https://www.instagram.com/store.astrd', 'transferencia_datos' => 'Banco X, cuenta vista 123, RUT 11.111.111-1']);
-ok($r['codigo'] === 200 && $r['json']['whatsapp_url'] === 'https://wa.me/56912345678', 'guardar WhatsApp, Instagram y datos de transferencia');
+ok($r['codigo'] === 200 && str_starts_with($r['json']['whatsapp_url'], 'https://wa.me/') && !array_key_exists('transferencia_datos', $r['json']), 'ver los datos del sitio (solo WhatsApp e Instagram)');
+$r = admin('POST', '/api/admin_configuracion.php', ['action' => 'guardar', 'whatsapp_url' => 'https://wa.me/56912345678', 'instagram_url' => 'https://www.instagram.com/store.astrd']);
+ok($r['codigo'] === 200 && $r['json']['whatsapp_url'] === 'https://wa.me/56912345678', 'guardar WhatsApp e Instagram');
 $info = pedir('GET', '/api/info_publica.php', null, [], false)['json'];
 ok($info['whatsapp'] === '56912345678' && $info['instagram_url'] === 'https://www.instagram.com/store.astrd', 'el sitio público usa los enlaces nuevos');
 $r = pedir('POST', '/api/pedido_crear.php', $carrito, [], false);
-ok(($r['json']['whatsapp'] ?? '') === '56912345678', 'el pedido entrega el WhatsApp actualizado');
+ok(($r['json']['whatsapp'] ?? '') === '56912345678' && !isset($r['json']['instrucciones']), 'el pedido entrega el WhatsApp actualizado (los datos bancarios los envía la dueña por WhatsApp)');
 foreach ([['WhatsApp sin https', ['whatsapp_url' => 'http://wa.me/56912345678']], ['WhatsApp con otro formato', ['whatsapp_url' => 'https://wa.me/12345']], ['WhatsApp de otro sitio', ['whatsapp_url' => 'https://malo.cl/56912345678']],
           ['Instagram sin https', ['instagram_url' => 'http://instagram.com/x']], ['Instagram que no es URL', ['instagram_url' => 'https://']], ['Instagram con javascript', ['instagram_url' => 'javascript:alert(1)']],
           ['Instagram de 256+ caracteres', ['instagram_url' => 'https://x.cl/' . str_repeat('a', 250)]]] as [$que, $cambio]) {

@@ -117,9 +117,10 @@ if (!empty($_FILES)) {
     $slugProd = (string)$datosProd->fetchColumn();
     $sigOrden = $pdo->prepare('SELECT COALESCE(MAX(orden), 0) + 1 FROM imagen_producto WHERE producto_id = ?');
     $sigOrden->execute([$productoId]);
-    $nombreArchivo = $slugProd . '-' . (int)$sigOrden->fetchColumn() . '.' . $ext;
+    $numero = (int)$sigOrden->fetchColumn();
+    $nombreArchivo = $slugProd . '-' . $numero . '.' . $ext;
     while (is_file($carpeta . '/' . $nombreArchivo)) {
-        $nombreArchivo = $slugProd . '-' . (int)$sigOrden->fetchColumn() . '-' . bin2hex(random_bytes(2)) . '.' . $ext;
+        $nombreArchivo = $slugProd . '-' . $numero . '-' . bin2hex(random_bytes(2)) . '.' . $ext;
     }
     $destino = $carpeta . '/' . $nombreArchivo;
 
