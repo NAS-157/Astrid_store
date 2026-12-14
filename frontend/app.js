@@ -1,4 +1,3 @@
-let productos = [...document.querySelectorAll(".producto")];
 const contador = document.querySelector("#contador_productos");
 const estadoVacio = document.querySelector("#estado_vacio");
 const botonAbrirMenu = document.querySelector("#abrir_menu");
@@ -7,73 +6,30 @@ const panelMenu = document.querySelector("#panel_menu");
 const fondoMenu = document.querySelector("#fondo_menu");
 const alternarEncuadernado = document.querySelector("#alternar_encuadernado");
 const submenuEncuadernado = document.querySelector("#submenu_encuadernado");
-const menuSesion = document.getElementById("menu_sesion");
-const botonAbrirSesion = document.getElementById("iniciar_sesion_boton");
-const alternarContrasena = document.getElementById("alternar_contrasena");
-const contrasena = document.getElementById("contrasena_usuario");
-const formularioLogin = document.getElementById("formulario_login");
-const avisoSesion = document.getElementById("aviso_sesion");
-
-function cerrarMenuSesion() {
-  menuSesion.hidden = true;
-  botonAbrirSesion.setAttribute("aria-expanded", "false");
-  contrasena.type = "password";
-  alternarContrasena.setAttribute("aria-pressed", "false");
-  alternarContrasena.querySelector("span").textContent = "Mostrar contraseña";
-}
-
-if (menuSesion && botonAbrirSesion) {
-  botonAbrirSesion.addEventListener("click", () => {
-    const abierto = botonAbrirSesion.getAttribute("aria-expanded") !== "true";
-    botonAbrirSesion.setAttribute("aria-expanded", String(abierto));
-    menuSesion.hidden = !abierto;
-    if (abierto) document.getElementById("email_usuario").focus();
-    else cerrarMenuSesion();
-  });
-
-  alternarContrasena.addEventListener("click", () => {
-    const visible = contrasena.type === "password";
-    contrasena.type = visible ? "text" : "password";
-    alternarContrasena.setAttribute("aria-pressed", String(visible));
-    alternarContrasena.querySelector("span").textContent = visible ? "Ocultar contraseña" : "Mostrar contraseña";
-  });
-
-  formularioLogin.addEventListener("submit", (event) => {
-    event.preventDefault();
-    avisoSesion.hidden = false;
-  });
-
-  document.addEventListener("click", (event) => {
-    if (!menuSesion.contains(event.target) && !botonAbrirSesion.contains(event.target)) cerrarMenuSesion();
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !menuSesion.hidden) {
-      cerrarMenuSesion();
-      botonAbrirSesion.focus();
-    }
-  });
-}
+const fondoPagina = document.querySelectorAll(".saltar_contenido, .barra_superior, main, footer");
+const filtros = () => panelMenu?.querySelectorAll("[data-filtro]") ?? [];
 
 function filtrarProductos(categoria) {
-  const visible = productos.filter((producto) => {
-    let lista = [];
-    try { lista = JSON.parse(producto.dataset.categorias || "[]"); } catch { /* sin categorías */ }
+  const visible = [...document.querySelectorAll(".producto")].filter((producto) => {
     const coincide = categoria === "Todos"
-      || lista.includes(categoria)
-      || producto.dataset.categoria === categoria
-      || producto.dataset.nombre === categoria;
+      || JSON.parse(producto.dataset.categorias || "[]").includes(categoria)
+      || producto.dataset.categoria === categoria;
     producto.hidden = !coincide;
     return coincide;
   }).length;
-  if (contador) contador.textContent = `${visible} ${visible === 1 ? "producto" : "productos"}`;
+  if (contador) contador.textContent = `${categoria} · ${visible} ${visible === 1 ? "producto" : "productos"}`;
   if (estadoVacio) estadoVacio.hidden = visible > 0;
+  filtros().forEach((filtro) => filtro.setAttribute("aria-pressed", String(filtro.dataset.filtro === categoria)));
+  if (submenuEncuadernado?.querySelector('[aria-pressed="true"]')) {
+    alternarEncuadernado.setAttribute("aria-expanded", "true");
+    submenuEncuadernado.hidden = false;
+  }
 }
 
 function establecerMenu(abierto) {
   panelMenu.classList.toggle("abierto", abierto);
   fondoMenu.hidden = !abierto;
-  requestAnimationFrame(() => fondoMenu.classList.toggle("visible", abierto));
+  fondoPagina.forEach((elemento) => { elemento.inert = abierto; });
   panelMenu.inert = !abierto;
   panelMenu.setAttribute("aria-hidden", String(!abierto));
   botonAbrirMenu.setAttribute("aria-expanded", String(abierto));
@@ -90,27 +46,40 @@ if (botonAbrirMenu && botonCerrarMenu && panelMenu && fondoMenu) {
     alternarEncuadernado.setAttribute("aria-expanded", String(expandido));
     submenuEncuadernado.hidden = !expandido;
   });
-  panelMenu.querySelectorAll("[data-filtro]").forEach((elemento) => {
-    elemento.addEventListener("click", () => {
-      filtrarProductos(elemento.dataset.filtro);
-      establecerMenu(false);
-    });
+  panelMenu.addEventListener("click", (evento) => {
+    const elemento = evento.target.closest("[data-filtro]");
+    if (!elemento) return;
+    const categoria = elemento.dataset.filtro;
+    const url = new URL(location.href);
+    if (categoria === "Todos") url.searchParams.delete("categoria");
+    else url.searchParams.set("categoria", categoria);
+    if (url.href !== location.href) history.pushState(null, "", url);
+    establecerMenu(false);
+    filtrarProductos(categoria);
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && botonAbrirMenu.getAttribute("aria-expanded") === "true") establecerMenu(false);
+    if (botonAbrirMenu.getAttribute("aria-expanded") !== "true") return;
+    if (event.key === "Escape") establecerMenu(false);
+    if (event.key !== "Tab") return;
+
+    const controles = [...panelMenu.querySelectorAll("button, a[href]")].filter((control) => !control.closest("[hidden]"));
+    const primero = controles[0];
+    const ultimo = controles.at(-1);
+    if (event.shiftKey ? document.activeElement === primero : document.activeElement === ultimo) {
+      event.preventDefault();
+      (event.shiftKey ? ultimo : primero).focus();
+    }
   });
 }
 
-function aplicarCategoriaInicial() {
-  const categoriaInicial = new URLSearchParams(location.search).get("categoria");
-  if (categoriaInicial && productos.some((producto) => (producto.dataset.categorias || "").includes(JSON.stringify(categoriaInicial)) || producto.dataset.nombre === categoriaInicial || producto.dataset.categoria === categoriaInicial)) {
-    filtrarProductos(categoriaInicial);
-  }
+function aplicarFiltroURL() {
+  const categoria = new URLSearchParams(location.search).get("categoria");
+  const existe = [...filtros()].some((filtro) => filtro.dataset.filtro === categoria);
+  filtrarProductos(existe ? categoria : "Todos");
 }
-aplicarCategoriaInicial();
 
-// El catálogo se dibuja desde la API (catalogo.js): al terminar, volvemos a leer las tarjetas.
-document.addEventListener("catalogo:listo", () => {
-  productos = [...document.querySelectorAll(".producto")];
-  aplicarCategoriaInicial();
-});
+if (contador) {
+  aplicarFiltroURL();
+  document.addEventListener("catalogo:listo", aplicarFiltroURL);
+  window.addEventListener("popstate", aplicarFiltroURL);
+}

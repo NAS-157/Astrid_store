@@ -1,0 +1,40 @@
+# Entornos locales y configuración de proveedores
+.env
+.env.*
+!.env.example
+!.env.*.example
+.envrc
+.vercel/
+
+# Claves privadas y credenciales locales
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+.npmrc
+.netrc
+auth.json
+credentials.json
+service-account*.json
+secrets/
+
+# Respaldos, exportaciones y registros locales
+backups/
+dumps/
+*.sql.gz
+*.sql.zip
+*.sql.bak
+*.dump
+*.bak
+*.log
+StoreAstrid-*.tar.gz
+
+# Dependencias y temporales
+node_modules/
+vendor/
+.DS_Store
+Thumbs.db

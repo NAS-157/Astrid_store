@@ -2,45 +2,49 @@
 name: Store Astrid
 description: Catálogo de librería personalizable, impreso a pedido, que se pide por WhatsApp.
 colors:
-  ink: "#2b2620"
-  ink-soft: "#5b5349"
-  ink-faint: "#6f665c"
-  paper-left: "#f4ecdf"
-  paper-right: "#faf5ea"
-  desk: "#e6dbc7"
-  cloth-rose: "#e7b3bf"
-  cloth-green: "#b3cdaf"
-  thread: "#d08b9b"
-  thread-deep: "#9c4a5e"
-  hairline: "rgba(43, 38, 32, 0.22)"
+  ink: "#401527"
+  ink-soft: "#694254"
+  leaf: "#fffcfd"
+  paper: "#fff4f7"
+  butter: "#f7e5ad"
+  rose: "#f6a9c5"
+  rose-pale: "#fce0eb"
+  mint: "#b7e8dc"
+  berry: "#861c46"
+  berry-deep: "#611131"
+  hairline: "#dfb6c6"
+  field: "#a26981"
 typography:
   display:
-    fontFamily: "Pacifico, cursive"
-    fontSize: "clamp(2rem, 1.1rem + 3.6vw, 3.1rem)"
+    fontFamily: "Petrona, Georgia, serif"
+    fontSize: "clamp(2.8rem, 3.65vw + 1rem, 5.4rem)"
     fontWeight: 500
-    lineHeight: 1.03
-    letterSpacing: "-0.022em"
+    lineHeight: 1
+    letterSpacing: "-0.04em"
   headline:
-    fontFamily: "Pacifico, cursive"
-    fontSize: "clamp(1.55rem, 1.15rem + 2vw, 2.3rem)"
+    fontFamily: "Petrona, Georgia, serif"
+    fontSize: "clamp(1.65rem, 1.28rem + 1.4vw, 2.6rem)"
     fontWeight: 500
-    lineHeight: 1.07
-    letterSpacing: "-0.015em"
+    lineHeight: 1.08
   body:
     fontFamily: "Montserrat, sans-serif"
-    fontSize: "clamp(1rem, 0.96rem + 0.2vw, 1.06rem)"
+    fontSize: "1rem"
     fontWeight: 400
+    lineHeight: 1.55
+  control:
+    fontFamily: "Montserrat, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
     lineHeight: 1.55
   label:
     fontFamily: "Sometype Mono, Courier New, monospace"
-    fontSize: "11px"
+    fontSize: "0.8rem"
     fontWeight: 400
-    lineHeight: 1.5
-    letterSpacing: "0.12em"
-    fontVariation: "uppercase"
+    lineHeight: 1.4
 rounded:
   none: "0px"
-  print: "2px"
+  print: "6px"
+  surface: "10px"
 spacing:
   xs: "4px"
   sm: "8px"
@@ -48,28 +52,28 @@ spacing:
   lg: "24px"
   xl: "40px"
 components:
-  button-cloth:
-    backgroundColor: "{colors.cloth-rose}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "13px 18px 14px"
+  button-primary:
+    backgroundColor: "{colors.berry}"
+    textColor: "{colors.leaf}"
+    rounded: "{rounded.print}"
+    padding: "0.65rem 1rem"
     typography: "{typography.body}"
-  button-cloth-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper-right}"
+  button-primary-hover:
+    backgroundColor: "{colors.berry-deep}"
+    textColor: "{colors.leaf}"
   status-mark:
     backgroundColor: "transparent"
     textColor: "{colors.ink-soft}"
     rounded: "{rounded.print}"
     padding: "2px 6px 3px"
     typography: "{typography.label}"
-  name-field:
-    backgroundColor: "transparent"
+  text-field:
+    backgroundColor: "{colors.leaf}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "2px 0 6px"
+    rounded: "{rounded.print}"
+    padding: "0.55rem 0.7rem"
   offer-panel:
-    backgroundColor: "{colors.cloth-green}"
+    backgroundColor: "{colors.mint}"
     textColor: "{colors.ink}"
     rounded: "{rounded.none}"
     padding: "clamp(18px, 4vw, 26px)"
@@ -77,7 +81,18 @@ components:
 
 # Design System: Store Astrid
 
-## Overview
+## Aplicación en el front activo
+
+La portada toma la paleta de la publicación de Astrid: un pliego rosa claro, un lomo rosa chicle y una ilustración sobre frambuesa. Flores, corazones y destellos dibujados forman un tapizado suave sobre el fondo de las páginas públicas. Las superficies de producto y los campos conservan su fondo liso. El catálogo conserva las filas abiertas y usa fondos rosa, menta y amarillo suave para distinguir sus dibujos.
+
+- **Color:** el frambuesa `#861c46` identifica las acciones y el foco; los planos rosa claro dejan aire alrededor de ellas. La menta `#b7e8dc` distingue los filtros activos y el bloque de pedido; el amarillo `#f7e5ad` se reserva para dibujos y estados. Los valores en uso están en `styles.css`.
+- **Tipografía:** Petrona para encabezados y marca, Montserrat para lectura y controles, Sometype Mono para precios, conteos y estados.
+- **Interacción:** controles de al menos 44 px de alto, contorno visible al navegar con teclado y confirmación táctil breve al pulsar. El movimiento respeta `prefers-reduced-motion`.
+- **Administración:** misma tipografía y colores. Los indicadores, filtros y filas priorizan la lectura rápida con separadores y estados escritos.
+
+La propuesta original se conserva a continuación como referencia conceptual. Su campo de previsualización de nombre y otras funciones propuestas no describen las pantallas activas.
+
+## Propuesta anterior
 
 **Creative North Star: "Coser a la vista"**
 

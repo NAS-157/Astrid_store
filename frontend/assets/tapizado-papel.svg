@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 248" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <path id="petalo" d="M0-5C-7-11-6-20 0-20S7-11 0-5Z"/>
+    <g id="flor" fill="#f6a9c5" fill-opacity=".36">
+      <use href="#petalo"/>
+      <use href="#petalo" transform="rotate(72)"/>
+      <use href="#petalo" transform="rotate(144)"/>
+      <use href="#petalo" transform="rotate(216)"/>
+      <use href="#petalo" transform="rotate(288)"/>
+      <circle r="5" fill="#f7e5ad" fill-opacity=".68"/>
+    </g>
+    <path id="corazon" d="M0 10C-6 6-13 0-11-5c2-5 8-4 11 1 3-5 9-6 11-1C13 0 6 6 0 10Z"/>
+    <path id="destello" d="M0-10C1-4 4-1 10 0 4 1 1 4 0 10-1 4-4 1-10 0-4-1-1-4 0-10Z"/>
+  </defs>
+
+  <g opacity=".6" stroke="#861c46" stroke-opacity=".21" stroke-width="1.6">
+    <g transform="translate(57 53) rotate(-14)">
+      <path d="M0 15c1 11 1 21-4 32m4-12c-8 0-14-4-16-11 7 1 13 5 16 11Zm-1 6c5-7 11-9 17-7-4 5-9 8-17 7Z" fill="#b7e8dc" fill-opacity=".43"/>
+      <use href="#flor"/>
+    </g>
+    <use href="#flor" transform="translate(219 161) rotate(21) scale(.85)"/>
+    <use href="#corazon" transform="translate(170 46) rotate(13)" fill="#f6a9c5" fill-opacity=".31"/>
+    <use href="#corazon" transform="translate(41 178) rotate(-17) scale(.78)" fill="#f6a9c5" fill-opacity=".27"/>
+    <use href="#destello" transform="translate(272 66) scale(1.05)" fill="#b7e8dc" fill-opacity=".55"/>
+    <use href="#destello" transform="translate(121 186) scale(.85)" fill="#f7e5ad" fill-opacity=".62"/>
+    <use href="#destello" transform="translate(282 205) scale(.62)" fill="#f6a9c5" fill-opacity=".4"/>
+    <path d="M119 113v9m-4.5-4.5h9M201 93v7m-3.5-3.5h7"/>
+  </g>
+</svg>

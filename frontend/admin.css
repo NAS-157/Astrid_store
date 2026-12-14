@@ -45,23 +45,32 @@
 .galeria_admin { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
 .foto_admin { width: 96px; text-align: center; }
 .foto_admin img { display: block; width: 96px; height: 96px; object-fit: cover; border-radius: 12px; border: 2px solid transparent; }
-.foto_admin.principal img { border-color: var(--pink); }
+.foto_admin.principal img { border-color: var(--thread); }
 .foto_admin button { margin-top: 4px; border: 0; background: none; color: var(--muted); font-size: .74rem; cursor: pointer; text-decoration: underline; }
-.foto_admin .etiqueta_principal { display: block; font-size: .72rem; color: var(--pink); font-weight: 600; }
+.foto_admin .etiqueta_principal { display: block; font-size: .72rem; color: var(--thread); font-weight: 600; }
 .boton_subir { display: inline-block; cursor: pointer; padding: 8px 16px; }
 .ayuda_campo { display: block; color: var(--muted); font-size: .78rem; margin: 4px 0; }
 .miniatura_producto img { width: 48px; height: 48px; object-fit: cover; border-radius: 10px; display: block; }
+.miniatura_producto { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radio-control); }
+.fila_producto { grid-template-columns: auto minmax(0, 1fr) auto auto; }
 
 .formulario_sitio { display: grid; gap: 6px; align-content: start; }
 .formulario_sitio input { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
 .formulario_sitio .boton { justify-self: start; margin-top: 8px; cursor: pointer; }
 
-.resumen_admin { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.resumen_admin { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .fila_categoria .acciones_cat { display: flex; gap: 6px; }
-.fila_categoria .acciones_cat button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; padding: 4px 6px; }
-.fila_categoria .acciones_cat button:hover { color: var(--pink-dark); }
-button.volver_tienda { background: none; border: 0; color: rgba(255,255,255,.85); font: inherit; font-size: .82rem; text-align: left; cursor: pointer; padding: 0; }
+.fila_categoria .acciones_cat button { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; }
+.fila_categoria .acciones_cat button:hover { color: var(--thread); }
+button.volver_tienda { background: none; border: 0; color: var(--thread); text-decoration: underline; text-align: left; cursor: pointer; padding: 0; }
 .fila_categoria.inactiva > span { opacity: .55; }
+.fila_pedido, .tabla_detalle, .etiqueta_admin { overflow-wrap: anywhere; }
+
+@media (max-width: 52rem) {
+  .resumen_admin { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fila_producto { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .fila_producto .acciones_producto { grid-column: 2 / -1; }
+}
 
 @media (max-width: 720px) {
   .fila_pedido { grid-template-columns: 1fr auto; }

@@ -55,25 +55,9 @@ const Carrito = (() => {
   function actualizarContador() {
     const n = cantidadTotal();
     document.querySelectorAll("[data-contador-carrito]").forEach((el) => { el.textContent = n; });
-    const boton = document.querySelector(".carrito_flotante");
-    if (boton) boton.hidden = n === 0;
   }
 
-  // Botón flotante (al alcance del pulgar) para ir al carrito desde cualquier página.
-  function crearBotonFlotante() {
-    if (location.pathname.endsWith("carrito.html")) return;
-    const enlace = document.createElement("a");
-    enlace.className = "carrito_flotante";
-    enlace.href = "carrito.html";
-    enlace.setAttribute("aria-label", "Ver carrito");
-    enlace.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span>Carrito</span><b data-contador-carrito>0</b>';
-    document.body.append(enlace);
-    actualizarContador();
-  }
-
-  function iniciar() { crearBotonFlotante(); actualizarContador(); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
-  else iniciar();
+  document.addEventListener("DOMContentLoaded", actualizarContador);
   window.addEventListener("storage", actualizarContador); // otra pestaña cambió el carrito
 
   return { items: leer, agregar, cambiarCantidad, quitar, actualizar, vaciar, total, cantidadTotal, MAX_UNIDADES };

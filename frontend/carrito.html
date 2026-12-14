@@ -3,20 +3,19 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f9f2e8">
+    <meta name="theme-color" content="#fff4f7">
     <meta name="robots" content="noindex">
     <title>Carrito — Store Astrid</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="carrito.css">
   </head>
   <body>
-    <header class="barra_superior">
-      <a class="enlace_volver_barra" href="catalogo.html">← Seguir comprando</a>
+    <header class="barra_superior barra_compra">
       <a class="marca" href="index.html">Store Astrid</a>
-      <span></span>
+      <a class="enlace_compra" href="catalogo.html">Seguir comprando</a>
     </header>
 
     <main class="pagina_carrito">
@@ -32,12 +31,14 @@
         </div>
 
         <div id="zona_carrito" hidden>
-          <ul class="lista_carrito" id="lista_carrito"></ul>
-          <p class="total_carrito"><span>Total</span> <strong id="total_carrito">$0</strong></p>
-          <p class="nota_carrito">
-            Aquí solo se compran productos de compra directa. Si quieres algo personalizado,
-            <a id="enlace_whatsapp_general" href="catalogo.html" target="_blank" rel="noopener">escríbenos por WhatsApp</a>.
-          </p>
+          <div class="detalle_carrito">
+            <ul class="lista_carrito" id="lista_carrito"></ul>
+            <p class="total_carrito"><span>Total</span> <strong id="total_carrito">$0</strong></p>
+            <p class="nota_carrito">
+              Aquí solo se compran productos de compra directa.
+              <a id="enlace_whatsapp_general" target="_blank" rel="noopener" hidden>Personaliza tu pedido por WhatsApp</a>
+            </p>
+          </div>
 
           <form class="formulario_checkout" id="formulario_checkout">
             <h2>Tus datos</h2>

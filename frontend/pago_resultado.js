@@ -47,7 +47,7 @@ const MENSAJES = {
 
   if (m.ayuda) {
     try {
-      const info = await (await fetch(API + "info_publica.php")).json();
+      const info = await obtenerInfoPublica();
       if (info.whatsapp) {
         const mensaje = `Hola Astrid, tuve un problema con el pago${codigo ? " del pedido " + codigo : ""}. ¿Me ayudas?`;
         $("#resultado_whatsapp").href = `https://wa.me/${info.whatsapp}?text=${encodeURIComponent(mensaje)}`;

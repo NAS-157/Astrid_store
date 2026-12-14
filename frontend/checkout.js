@@ -210,11 +210,13 @@ function mostrarExito(datos, problemaPago = "") {
 (async function iniciar() {
   render();
   try {
-    const respuesta = await fetch(API + "info_publica.php");
-    if (!respuesta.ok) throw new Error("info no disponible");
-    info = await respuesta.json();
+    info = await obtenerInfoPublica();
     llenarOpciones();
-    $("#enlace_whatsapp_general").href = `https://wa.me/${info.whatsapp}?text=${encodeURIComponent("Hola Astrid, quiero personalizar un pedido.")}`;
+    if (info.whatsapp) {
+      const enlace = $("#enlace_whatsapp_general");
+      enlace.href = `https://wa.me/${info.whatsapp}?text=${encodeURIComponent("Hola Astrid, quiero personalizar un pedido.")}`;
+      enlace.hidden = false;
+    }
     mostrarAvisos(await sincronizar());
     render();
   } catch (error) {

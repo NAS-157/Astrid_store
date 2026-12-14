@@ -1,92 +1,32 @@
-/* Carrito y checkout. Usa las variables de styles.css (--pink, --ink, --paper, --line...). */
-
-[hidden] { display: none !important; }
-
-/* Botón flotante: aparece solo si hay productos en el carrito */
-.carrito_flotante {
-  position: fixed;
-  right: 16px;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  z-index: 30;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-  text-decoration: none;
-  font-size: .95rem;
-  font-weight: 600;
-}
-.carrito_flotante b {
-  min-width: 24px;
-  height: 24px;
-  padding: 0 6px;
-  display: inline-grid;
-  place-items: center;
-  border-radius: 99px;
-  background: var(--pink);
-  color: #fff;
-  font-size: .8rem;
-}
-.carrito_flotante:hover { background: var(--pink-dark); }
-
-/* Botones dentro de cada tarjeta del catálogo */
-.acciones_tarjeta { display: grid; gap: 8px; padding: 12px 5px 0; }
-.boton_comprar, .boton_cotizar {
-  min-height: 44px;
-  padding: 10px 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 99px;
-  font-family: var(--body-font);
-  font-size: .88rem;
-  font-weight: 600;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background .18s, color .18s;
-}
-.boton_comprar { border: 1px solid var(--pink); background: var(--pink); color: #fff; }
-.boton_comprar:hover { background: var(--pink-dark); border-color: var(--pink-dark); }
-.boton_cotizar { border: 1px solid var(--pink); background: transparent; color: var(--pink-dark); }
-.boton_cotizar:hover { background: var(--pink); color: #fff; }
-
-/* Página del carrito */
-.enlace_volver_barra { justify-self: start; color: #fff; text-decoration: none; font-size: .9rem; }
 .pagina_carrito {
-  position: relative;
-  z-index: 1;
-  max-width: 760px;
-  margin: 0 auto;
-  padding: clamp(24px, 5vw, 56px) clamp(16px, 5vw, 32px) 72px;
-  color: var(--ink);
+  width: calc(100% - 2 * var(--gutter));
+  margin: clamp(2rem, 6vw, 4rem) auto;
 }
+.pagina_resultado > section, #vista_exito { max-width: 42rem; }
 .pagina_carrito h1 {
-  margin: 0 0 24px;
-  font-family: var(--script);
-  font-size: clamp(2rem, 6vw, 2.8rem);
-  font-weight: 400;
-  line-height: 1.1;
+  margin: .4rem 0 1.5rem;
+  color: var(--thread);
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
 }
-.pagina_carrito h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.pagina_carrito h2 { font-size: 1.65rem; }
+#zona_carrito { display: grid; align-items: start; gap: clamp(1.25rem, 4vw, 4rem); }
+.detalle_carrito { min-width: 0; }
+#carrito_vacio .boton { margin-top: 1rem; }
 
 .lista_carrito { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
 .fila_carrito {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px 14px;
   padding: 14px;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--paper);
+  border-radius: var(--radio-superficie);
+  background: var(--leaf);
+  overflow-wrap: anywhere;
 }
 .fila_carrito small { display: block; margin-top: 2px; color: var(--muted); }
-.subtotal_fila { justify-self: end; color: var(--pink-dark); }
+.subtotal_fila { justify-self: end; color: var(--thread); }
 .cantidad_control {
   justify-self: start;
   display: inline-flex;
@@ -119,17 +59,17 @@
 
 .total_carrito { display: flex; justify-content: space-between; margin: 20px 0 8px; font-size: 1.25rem; }
 .nota_carrito { color: var(--muted); font-size: .9rem; }
-.nota_carrito a { color: var(--pink-dark); }
+.nota_carrito a { color: var(--thread); }
 
 .formulario_checkout {
   display: grid;
   gap: 8px;
-  margin-top: 24px;
   padding: clamp(16px, 4vw, 26px);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--paper);
+  border-radius: var(--radio-superficie);
+  background: var(--leaf);
 }
+#campos_direccion { display: grid; gap: 8px; }
 .formulario_checkout label { margin-top: 6px; font-size: .85rem; font-weight: 600; }
 .formulario_checkout input,
 .formulario_checkout select {
@@ -143,7 +83,7 @@
   font: inherit;
 }
 .formulario_checkout input:focus,
-.formulario_checkout select:focus { outline: 2px solid var(--pink); outline-offset: 1px; }
+.formulario_checkout select:focus { outline: 2px solid var(--thread); outline-offset: 1px; }
 .formulario_checkout .boton { margin-top: 14px; width: 100%; cursor: pointer; }
 .formulario_checkout .boton:disabled { opacity: .6; cursor: wait; }
 .campo_trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -151,10 +91,10 @@
 .mensaje_checkout {
   margin: 0 0 16px;
   padding: 12px 14px;
-  border: 1px solid var(--pink);
+  border: 1px solid var(--field);
   border-radius: 8px;
   background: #fff;
-  color: var(--pink-dark);
+  color: var(--thread);
   font-size: .92rem;
 }
 .mensaje_checkout p { margin: 0; }
@@ -165,22 +105,25 @@
   gap: 8px;
   padding: clamp(18px, 4vw, 28px);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--paper);
+  border-radius: var(--radio-superficie);
+  background: var(--leaf);
 }
 .tarjeta_exito p { margin: 0; }
-.codigo_pedido { font-size: 1.8rem; font-weight: 700; color: var(--pink-dark); letter-spacing: .04em; }
+.codigo_pedido { font: 600 1.65rem/1.2 var(--mono); color: var(--thread); overflow-wrap: anywhere; }
 .instrucciones_pago {
   margin-top: 8px !important;
   padding: 12px 14px;
-  border: 1px dashed var(--pink);
+  border: 1px dashed var(--field);
   border-radius: 8px;
   white-space: pre-wrap;
 }
 .tarjeta_exito .boton { margin-top: 10px; }
 
 @media (min-width: 620px) {
-  .acciones_tarjeta { grid-template-columns: 1fr; }
-  .fila_carrito { grid-template-columns: 1fr auto auto auto; }
+  .fila_carrito { grid-template-columns: minmax(0, 1fr) auto auto auto; }
   .subtotal_fila { justify-self: end; min-width: 90px; text-align: right; }
+}
+
+@media (min-width: 56rem) {
+  #zona_carrito { grid-template-columns: minmax(0, 1fr) clamp(21rem, 40%, 35rem); }
 }

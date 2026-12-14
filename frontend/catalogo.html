@@ -3,44 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f9f2e8">
-    <meta name="description" content="Explora el catálogo de Store Astrid y encuentra tu próximo favorito.">
+    <meta name="theme-color" content="#fff4f7">
+    <meta name="description" content="Explora los cuadernos, agendas, tazas y otros objetos personalizables de Store Astrid.">
     <title>Catálogo — Store Astrid</title>
+    <link rel="preload" href="fonts/petrona-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="carrito.css">
   </head>
   <body>
-    <div class="flores_fondo" aria-hidden="true">
-      <span class="flor_fondo flor_fondo_1">✿</span>
-      <span class="flor_fondo flor_fondo_2">✿</span>
-      <span class="flor_fondo flor_fondo_3">✿</span>
-      <span class="flor_fondo flor_fondo_4">✿</span>
-      <span class="flor_fondo flor_fondo_5">✿</span>
-      <span class="flor_fondo flor_fondo_6">✿</span>
-      <span class="flor_fondo flor_fondo_7">✿</span>
-      <span class="flor_fondo flor_fondo_8">✿</span>
-      <span class="flor_fondo flor_fondo_9">✿</span>
-      <span class="flor_fondo flor_fondo_10">✿</span>
-      <span class="flor_fondo flor_fondo_11">✿</span>
-      <span class="flor_fondo flor_fondo_12">✿</span>
-      <span class="flor_fondo flor_fondo_13">✿</span>
-      <span class="flor_fondo flor_fondo_14">✿</span>
-      <span class="flor_fondo flor_fondo_15">✿</span>
-      <span class="flor_fondo flor_fondo_16">✿</span>
-      <span class="flor_fondo flor_fondo_17">✿</span>
-      <span class="flor_fondo flor_fondo_18">✿</span>
-      <span class="flor_fondo flor_fondo_19">✿</span>
-      <span class="flor_fondo flor_fondo_20">✿</span>
-      <span class="flor_fondo flor_fondo_21">✿</span>
-      <span class="flor_fondo flor_fondo_22">✿</span>
-      <span class="flor_fondo flor_fondo_23">✿</span>
-      <span class="flor_fondo flor_fondo_24">✿</span>
-      <span class="flor_fondo flor_fondo_25">✿</span>
-      <span class="flor_fondo flor_fondo_26">✿</span>
-    </div>
     <a class="saltar_contenido" href="#catalogo">Saltar al catálogo</a>
     <header class="barra_superior">
       <button class="boton_catalogo" id="abrir_menu" type="button" aria-expanded="false" aria-controls="panel_menu">
@@ -49,23 +21,28 @@
           <i></i>
           <i></i>
         </span>
-        <span>Catálogo</span>
+        <span>Categorías</span>
       </button>
-      <a class="marca" id="titulo_hotbar" href="index.html">Store Astrid</a>
-      <a class="boton_personalizar_barra" href="https://wa.me/56900000000?text=Hola%20Astrid%2C%20quiero%20personalizar%20un%20pedido." target="_blank" rel="noopener">Personaliza tu pedido</a>
+      <a class="marca" id="titulo_hotbar" href="index.html" translate="no">Store Astrid</a>
+      <div class="acciones_tienda">
+        <a class="boton_personalizar_barra" data-whatsapp href="catalogo.html" target="_blank" rel="noopener" hidden>Pedir por WhatsApp</a>
+        <a class="enlace_carrito" href="carrito.html">Carrito <span data-contador-carrito>0</span></a>
+      </div>
     </header>
     <div class="fondo_menu" id="fondo_menu" hidden></div>
-    <aside class="panel_menu" id="panel_menu" aria-label="Categorías del catálogo" aria-hidden="true" inert>
+    <aside class="panel_menu" id="panel_menu" role="dialog" aria-modal="true" aria-labelledby="titulo_menu" aria-hidden="true" inert>
       <div class="encabezado_menu">
-        <span>Categorías</span>
-        <button class="cerrar_menu" id="cerrar_menu_boton" type="button" aria-label="Cerrar menú">×</button>
+        <h2 id="titulo_menu">Categorías</h2>
+        <button class="cerrar_menu" id="cerrar_menu_boton" type="button" aria-label="Cerrar menú">
+          <svg class="icono" aria-hidden="true"><use href="assets/papeleria.svg#cerrar"></use></svg>
+        </button>
       </div>
       <nav class="navegacion" aria-label="Filtrar por categoría">
         <a class="elemento_menu" href="index.html">Inicio</a>
         <div class="grupo_menu">
           <button class="elemento_menu boton_submenu" id="alternar_encuadernado" type="button" aria-expanded="false" aria-controls="submenu_encuadernado">
             <span>Encuadernado</span>
-            <span class="flecha_submenu" aria-hidden="true">›</span>
+            <svg class="icono flecha_submenu" aria-hidden="true"><use href="assets/papeleria.svg#chevron"></use></svg>
           </button>
           <div class="submenu" id="submenu_encuadernado" hidden>
             <button type="button" data-filtro="Cuadernos">Cuaderno</button>
@@ -81,39 +58,160 @@
         <button class="elemento_menu" type="button" data-filtro="Encendedores">Encendedores</button>
         <button class="elemento_menu" type="button" data-filtro="Todos">Ver todo</button>
       </nav>
-      <p class="nota_menu">
-        Elige una categoría para ver sus productos.
-      </p>
     </aside>
     <main>
       <section class="catalogo" id="catalogo" aria-labelledby="titulo_catalogo" tabindex="-1">
         <div class="encabezado_catalogo">
           <div>
-            <p class="texto_auxiliar">
-              La colección
-            </p>
-            <h1 id="titulo_catalogo">
-              Elige algo lindo
-            </h1>
+            <h1 id="titulo_catalogo">Catálogo</h1>
+            <p>Elige qué objeto quieres personalizar.</p>
           </div>
           <p class="contador_productos" id="contador_productos" aria-live="polite">
-            Cargando...
+            Todos · 8 productos
           </p>
         </div>
         <div class="productos" id="productos">
+          <article class="producto" data-categoria="Encuadernado" data-nombre="Cuadernos">
+            <div class="imagen_producto imagen_rosa">
+              <svg class="dibujo" aria-hidden="true"><use href="assets/papeleria.svg#cuaderno"></use></svg>
+            </div>
+            <div class="info_producto">
+              <h2>
+                Cuaderno personalizado
+              </h2>
+              <p class="descripcion_producto">
+                Un espacio para todas tus ideas.
+              </p>
+              <p class="precio_producto">
+                Precio por consultar
+              </p>
+            </div>
+          </article>
+          <article class="producto" data-categoria="Encuadernado" data-nombre="Mini cuadernos">
+            <div class="imagen_producto imagen_verde">
+              <svg class="dibujo" aria-hidden="true"><use href="assets/papeleria.svg#mini"></use></svg>
+            </div>
+            <div class="info_producto">
+              <h2>
+                Mini cuaderno
+              </h2>
+              <p class="descripcion_producto">
+                Pequeño, práctico y muy tuyo.
+              </p>
+              <p class="precio_producto">
+                Precio por consultar
+              </p>
+            </div>
+          </article>
+          <article class="producto" data-categoria="Encuadernado" data-nombre="Libretas">
+            <div class="imagen_producto imagen_crema">
+              <svg class="dibujo" aria-hidden="true"><use href="assets/papeleria.svg#libreta"></use></svg>
+            </div>
+            <div class="info_producto">
+              <h2>
+                Libreta personalizada
+              </h2>
+              <p class="descripcion_producto">
+                Lleva tus ideas siempre contigo.
+              </p>
+              <p class="precio_producto">
+                Precio por consultar
+              </p>
+            </div>
+          </article>
+          <article class="producto" data-categoria="Encuadernado" data-nombre="Agendas">
+            <div class="imagen_producto imagen_crema">
+              <svg class="dibujo" aria-hidden="true"><use href="assets/papeleria.svg#agenda"></use></svg>
+            </div>
+            <div class="info_producto">
+              <h2>
+                Agenda personalizada
+              </h2>
+              <p class="descripcion_producto">
+                Organiza tus días a tu manera.
+              </p>
+              <p class="precio_producto">
+                Precio por consultar
+              </p>
+            </div>
+          </article>
+          <article class="producto" data-categoria="Lápices">
+            <div class="imagen_producto imagen_verde">
+              <svg class="dibujo" aria-hidden="true"><use href="assets/papeleria.svg#lapiz"></use></svg>
+            </div>
+            <div class="info_producto">
+              <h2>
+                Lápices
+              </h2>
+              <p class="descripcion_producto">
+                Un toque especial para escribir.
+              </p>
+              <p class="precio_producto">
+                Precio por consultar
+              </p>
+            </div>
+          </article>
+          <article class="producto" data-categoria="Tazas">
+            <div class="imagen_producto imagen_rosa">
+              <svg class="dibujo" aria-hidden="true"><use href="assets/papeleria.svg#taza"></use></svg>
+            </div>
+            <div class="info_producto">
+              <h2>
+                Taza personalizada
+              </h2>
+              <p class="descripcion_producto">
+                Tu diseño favorito para cada día.
+              </p>
+              <p class="precio_producto">
+                Precio por consultar
+              </p>
+            </div>
+          </article>
+          <article class="producto" data-categoria="Botellas y vasos">
+            <div class="imagen_producto imagen_verde">
+              <svg class="dibujo" aria-hidden="true"><use href="assets/papeleria.svg#botella"></use></svg>
+            </div>
+            <div class="info_producto">
+              <h2>
+                Botellas y vasos
+              </h2>
+              <p class="descripcion_producto">
+                Un detalle único para llevar contigo.
+              </p>
+              <p class="precio_producto">
+                Precio por consultar
+              </p>
+            </div>
+          </article>
+          <article class="producto" data-categoria="Encendedores">
+            <div class="imagen_producto imagen_rosa">
+              <svg class="dibujo" aria-hidden="true"><use href="assets/papeleria.svg#encendedor"></use></svg>
+            </div>
+            <div class="info_producto">
+              <h2>
+                Encendedores
+              </h2>
+              <p class="descripcion_producto">
+                Un diseño especial, hecho a tu gusto.
+              </p>
+              <p class="precio_producto">
+                Precio por consultar
+              </p>
+            </div>
+          </article>
         </div>
         <p class="estado_vacio" id="estado_vacio" hidden>
           No hay productos en esta categoría por ahora.
         </p>
+        <p class="aviso_compra" id="aviso_catalogo" role="status" hidden></p>
       </section>
     </main>
-    <footer class="pie_pagina"><a class="marca" href="index.html">Store Astrid</a>    <p>
-      Hecho con cariño, para ti
-      <span aria-hidden="true">✿</span>
-    </p></footer>
+    <footer class="pie_pagina">
+      <a class="marca" href="index.html" translate="no">Store Astrid</a>
+    </footer>
     <script src="config.js"></script>
     <script src="app.js"></script>
     <script src="carrito.js"></script>
-    <script src="catalogo.js"></script>
+    <script defer src="catalogo.js"></script>
   </body>
 </html>
