@@ -67,7 +67,7 @@ $("#lista_carrito").addEventListener("click", (evento) => {
 async function sincronizar() {
   const items = Carrito.items();
   if (!items.length) return [];
-  const respuesta = await fetch("api/productos.php");
+  const respuesta = await fetch(API + "productos.php");
   if (!respuesta.ok) throw new Error("catálogo no disponible");
   const vigentes = new Map((await respuesta.json()).map((p) => [Number(p.id), p]));
   const avisos = [];
@@ -137,7 +137,7 @@ formulario.addEventListener("submit", async (evento) => {
   };
 
   try {
-    const respuesta = await fetch("api/pedido_crear.php", {
+    const respuesta = await fetch(API + "pedido_crear.php", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(cuerpo)
@@ -145,7 +145,17 @@ formulario.addEventListener("submit", async (evento) => {
     const datos = await respuesta.json().catch(() => ({}));
     if (!respuesta.ok || !datos.codigo) throw new Error(datos.error || "No se pudo crear el pedido. Intenta de nuevo.");
     Carrito.vaciar();
-    // Cuando exista el pago con Webpay (datos.es_pasarela === true), aquí se redirige a pago/iniciar.php
+    if (datos.es_pasarela) {
+      // Pago con tarjeta: el pedido ya quedó registrado; ahora se abre Webpay (Transbank).
+      boton.textContent = "Abriendo Webpay...";
+      try {
+        await irAWebpay(datos.codigo);
+        return; // el navegador se va a Transbank
+      } catch (errorPago) {
+        mostrarExito(datos, errorPago.message);
+        return;
+      }
+    }
     mostrarExito(datos);
   } catch (error) {
     mostrarError(error.message);
@@ -154,16 +164,41 @@ formulario.addEventListener("submit", async (evento) => {
   }
 });
 
-function mostrarExito(datos) {
+// Transbank exige que el cliente llegue con un formulario POST que lleve el campo "token_ws".
+async function irAWebpay(codigo) {
+  const respuesta = await fetch(API + "pago_iniciar.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ codigo })
+  });
+  const datos = await respuesta.json().catch(() => ({}));
+  if (!respuesta.ok || !datos.url || !datos.token) throw new Error(datos.error || "No pudimos abrir Webpay.");
+  const form = document.createElement("form");
+  form.method = "POST";
+  form.action = datos.url;
+  const campo = document.createElement("input");
+  campo.type = "hidden";
+  campo.name = "token_ws";
+  campo.value = datos.token;
+  form.append(campo);
+  document.body.append(form);
+  form.submit();
+}
+
+function mostrarExito(datos, problemaPago = "") {
   $("#vista_carrito").hidden = true;
   $("#vista_exito").hidden = false;
   $("#exito_codigo").textContent = datos.codigo;
   $("#exito_total").textContent = dinero(datos.total);
-  const instrucciones = $("#exito_instrucciones");
-  instrucciones.textContent = datos.instrucciones || "";
-  instrucciones.hidden = !datos.instrucciones;
+  // Transferencia: la dueña envía los datos bancarios por WhatsApp y confirma cuando llega el pago.
+  const aviso = $("#exito_aviso");
+  aviso.textContent = problemaPago
+    ? `Tu pedido quedó registrado, pero ${problemaPago.charAt(0).toLowerCase() + problemaPago.slice(1)} Escríbenos por WhatsApp y lo resolvemos.`
+    : "Astrid te enviará por WhatsApp los datos para hacer la transferencia y, cuando llegue tu pago, confirmará tu pedido.";
   const enlace = $("#exito_whatsapp");
-  const mensaje = `Hola Astrid, hice el pedido ${datos.codigo} por ${dinero(datos.total)} y te envío el comprobante de pago.`;
+  const mensaje = problemaPago
+    ? `Hola Astrid, hice el pedido ${datos.codigo} por ${dinero(datos.total)} y no pude pagar con tarjeta. ¿Me ayudas?`
+    : `Hola Astrid, hice el pedido ${datos.codigo} por ${dinero(datos.total)}. ¿Me envías los datos para hacer la transferencia?`;
   enlace.href = `https://wa.me/${datos.whatsapp}?text=${encodeURIComponent(mensaje)}`;
   enlace.hidden = !datos.whatsapp;
   document.title = "Pedido recibido — Store Astrid";
@@ -175,7 +210,7 @@ function mostrarExito(datos) {
 (async function iniciar() {
   render();
   try {
-    const respuesta = await fetch("api/info_publica.php");
+    const respuesta = await fetch(API + "info_publica.php");
     if (!respuesta.ok) throw new Error("info no disponible");
     info = await respuesta.json();
     llenarOpciones();

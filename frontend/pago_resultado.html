@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f9f2e8">
+    <meta name="robots" content="noindex">
+    <title>Resultado del pago — Store Astrid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="carrito.css">
+  </head>
+  <body>
+    <header class="barra_superior">
+      <a class="enlace_volver_barra" href="catalogo.html">← Volver al catálogo</a>
+      <a class="marca" href="index.html">Store Astrid</a>
+      <span></span>
+    </header>
+
+    <main class="pagina_carrito">
+      <section aria-live="polite">
+        <p class="texto_auxiliar" id="resultado_rotulo">Resultado del pago</p>
+        <h1 id="resultado_titulo">Revisando tu pago...</h1>
+        <div class="tarjeta_exito">
+          <p id="resultado_texto"></p>
+          <p id="resultado_codigo_caja" hidden>Tu código de pedido es</p>
+          <p class="codigo_pedido" id="resultado_codigo" hidden></p>
+          <a class="boton boton_rosa" id="resultado_whatsapp" href="#" target="_blank" rel="noopener" hidden>Escribir a Astrid por WhatsApp</a>
+          <a class="boton boton_suave" href="catalogo.html">Volver al catálogo</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie_pagina">
+      <a class="marca" href="index.html">Store Astrid</a>
+      <p>Hecho con cariño, para ti <span aria-hidden="true">✿</span></p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="pago_resultado.js"></script>
+  </body>
+</html>

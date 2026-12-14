@@ -22,7 +22,17 @@ try {
     $sql .= " GROUP BY p.id ORDER BY p.id";
 
     $filas = $pdo->query($sql)->fetchAll();
-    foreach ($filas as &$f) { $f['imagen'] = url_publica($f['imagen']); }
+    // Todas las categorías activas de cada producto (un producto puede estar en varias)
+    $cats = [];
+    foreach ($pdo->query(
+        'SELECT pc.producto_id, c.nombre FROM producto_categoria pc JOIN categoria c ON c.id = pc.categoria_id AND c.activa = 1 ORDER BY c.id'
+    )->fetchAll() as $c) {
+        $cats[(int)$c['producto_id']][] = $c['nombre'];
+    }
+    foreach ($filas as &$f) {
+        $f['imagen'] = url_publica($f['imagen']);
+        $f['categorias'] = $cats[(int)$f['id']] ?? [];
+    }
     unset($f);
     echo json_encode($filas, JSON_UNESCAPED_UNICODE);
 } catch (Throwable $e) {

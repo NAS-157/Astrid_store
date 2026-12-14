@@ -1,4 +1,4 @@
-const productos = [...document.querySelectorAll(".producto")];
+let productos = [...document.querySelectorAll(".producto")];
 const contador = document.querySelector("#contador_productos");
 const estadoVacio = document.querySelector("#estado_vacio");
 const botonAbrirMenu = document.querySelector("#abrir_menu");
@@ -57,7 +57,10 @@ if (menuSesion && botonAbrirSesion) {
 
 function filtrarProductos(categoria) {
   const visible = productos.filter((producto) => {
+    let lista = [];
+    try { lista = JSON.parse(producto.dataset.categorias || "[]"); } catch { /* sin categorías */ }
     const coincide = categoria === "Todos"
+      || lista.includes(categoria)
       || producto.dataset.categoria === categoria
       || producto.dataset.nombre === categoria;
     producto.hidden = !coincide;
@@ -98,7 +101,16 @@ if (botonAbrirMenu && botonCerrarMenu && panelMenu && fondoMenu) {
   });
 }
 
-const categoriaInicial = new URLSearchParams(location.search).get("categoria");
-if (categoriaInicial && productos.some((producto) => producto.dataset.nombre === categoriaInicial || producto.dataset.categoria === categoriaInicial)) {
-  filtrarProductos(categoriaInicial);
+function aplicarCategoriaInicial() {
+  const categoriaInicial = new URLSearchParams(location.search).get("categoria");
+  if (categoriaInicial && productos.some((producto) => (producto.dataset.categorias || "").includes(JSON.stringify(categoriaInicial)) || producto.dataset.nombre === categoriaInicial || producto.dataset.categoria === categoriaInicial)) {
+    filtrarProductos(categoriaInicial);
+  }
 }
+aplicarCategoriaInicial();
+
+// El catálogo se dibuja desde la API (catalogo.js): al terminar, volvemos a leer las tarjetas.
+document.addEventListener("catalogo:listo", () => {
+  productos = [...document.querySelectorAll(".producto")];
+  aplicarCategoriaInicial();
+});

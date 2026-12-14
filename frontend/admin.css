@@ -1,0 +1,69 @@
+/* Extras del panel: pedidos, fotos de producto, categorías múltiples y datos del sitio. */
+.dialogo_ancho { width: min(720px, calc(100vw - 24px)); }
+.dialogo_ancho .cabecera_dialogo { margin-bottom: 14px; }
+
+.filtros_admin { flex-wrap: wrap; }
+.filtro_admin small { margin-left: 6px; opacity: .7; }
+
+.fila_pedido {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.fila_pedido:last-child { border-bottom: 0; }
+.fila_pedido strong, .fila_pedido small { display: block; }
+.fila_pedido strong { font-size: .9rem; }
+.fila_pedido small { color: var(--muted); font-size: .78rem; }
+.estado_pedido { padding: 4px 10px; border-radius: 99px; font-size: .76rem; font-weight: 600; white-space: nowrap; }
+.estado_pedido.pendiente_pago { background: #f5eddb; color: #80672d; }
+.estado_pedido.pagado, .estado_pedido.entregado { background: #e1ebdd; color: #456041; }
+.estado_pedido.en_produccion, .estado_pedido.enviado { background: #e6e0f0; color: #54446f; }
+.estado_pedido.anulado { background: #f0dde0; color: #8a3a4c; }
+
+.paginas_admin { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 14px; font-size: .85rem; }
+
+.detalle_bloque { margin: 0 0 16px; }
+.detalle_bloque h3 { margin: 0 0 6px; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.detalle_bloque p { margin: 2px 0; font-size: .92rem; }
+.tabla_detalle { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.tabla_detalle th, .tabla_detalle td { padding: 6px 4px; text-align: left; border-bottom: 1px solid var(--line); }
+.tabla_detalle td:nth-child(n+2), .tabla_detalle th:nth-child(n+2) { text-align: right; }
+.acciones_pedido { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.acciones_pedido .boton { padding: 9px 16px; font-size: .85rem; cursor: pointer; }
+.nota_pedido { color: var(--muted); font-size: .82rem; margin: 6px 0 0; }
+
+.grupo_categorias { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px 10px; margin: 10px 0; }
+.grupo_categorias legend { padding: 0 6px; font-size: .85rem; }
+#categorias_producto { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+#categorias_producto label { display: flex; align-items: center; gap: 6px; margin: 0; font-size: .9rem; }
+#categorias_producto input { width: auto; margin: 0; }
+
+.bloque_imagenes { margin: 14px 0; }
+.galeria_admin { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+.foto_admin { width: 96px; text-align: center; }
+.foto_admin img { display: block; width: 96px; height: 96px; object-fit: cover; border-radius: 12px; border: 2px solid transparent; }
+.foto_admin.principal img { border-color: var(--pink); }
+.foto_admin button { margin-top: 4px; border: 0; background: none; color: var(--muted); font-size: .74rem; cursor: pointer; text-decoration: underline; }
+.foto_admin .etiqueta_principal { display: block; font-size: .72rem; color: var(--pink); font-weight: 600; }
+.boton_subir { display: inline-block; cursor: pointer; padding: 8px 16px; }
+.ayuda_campo { display: block; color: var(--muted); font-size: .78rem; margin: 4px 0; }
+.miniatura_producto img { width: 48px; height: 48px; object-fit: cover; border-radius: 10px; display: block; }
+
+.formulario_sitio { display: grid; gap: 6px; align-content: start; }
+.formulario_sitio input { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+.formulario_sitio .boton { justify-self: start; margin-top: 8px; cursor: pointer; }
+
+.resumen_admin { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.fila_categoria .acciones_cat { display: flex; gap: 6px; }
+.fila_categoria .acciones_cat button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; padding: 4px 6px; }
+.fila_categoria .acciones_cat button:hover { color: var(--pink-dark); }
+button.volver_tienda { background: none; border: 0; color: rgba(255,255,255,.85); font: inherit; font-size: .82rem; text-align: left; cursor: pointer; padding: 0; }
+.fila_categoria.inactiva > span { opacity: .55; }
+
+@media (max-width: 720px) {
+  .fila_pedido { grid-template-columns: 1fr auto; }
+  .fila_pedido > :nth-child(2) { grid-column: 1 / -1; order: 3; }
+}

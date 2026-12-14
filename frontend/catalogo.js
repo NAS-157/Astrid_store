@@ -51,12 +51,13 @@ function crearAcciones(producto) {
 }
 
 function crearTarjeta(producto, indice) {
-  const categoria = producto.categoria || "";
+  const categorias = Array.isArray(producto.categorias) && producto.categorias.length ? producto.categorias : (producto.categoria ? [producto.categoria] : []);
   const tarjeta = document.createElement("article");
   tarjeta.className = "producto";
-  // app.js filtra con estos dos datos
-  tarjeta.dataset.categoria = GRUPO_ENCUADERNADO.includes(categoria) ? "Encuadernado" : categoria;
-  tarjeta.dataset.nombre = categoria;
+  // app.js filtra con esta lista: el producto aparece en cada una de sus categorías
+  // (y en "Encuadernado" si está en alguna de las categorías de ese grupo)
+  const grupos = categorias.some((c) => GRUPO_ENCUADERNADO.includes(c)) ? ["Encuadernado"] : [];
+  tarjeta.dataset.categorias = JSON.stringify([...categorias, ...grupos]);
 
   const imagen = document.createElement("div");
   imagen.className = "imagen_producto " + COLORES[indice % COLORES.length];
@@ -102,8 +103,8 @@ async function cargarCatalogo() {
 
   try {
     const [respuestaProductos, respuestaInfo] = await Promise.all([
-      fetch("api/productos.php"),
-      fetch("api/info_publica.php").catch(() => null)
+      fetch(API + "productos.php"),
+      fetch(API + "info_publica.php").catch(() => null)
     ]);
     if (!respuestaProductos.ok) throw new Error("HTTP " + respuestaProductos.status);
     if (respuestaInfo && respuestaInfo.ok) whatsapp = (await respuestaInfo.json()).whatsapp || "";
