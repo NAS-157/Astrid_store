@@ -151,8 +151,8 @@ formulario.addEventListener("submit", async (evento) => {
       try {
         await irAWebpay(datos.codigo);
         return; // el navegador se va a Transbank
-      } catch (errorPago) {
-        mostrarExito(datos, errorPago.message);
+      } catch {
+        location.assign(`pago_resultado.html?${new URLSearchParams({ codigo: datos.codigo })}`);
         return;
       }
     }
@@ -164,41 +164,15 @@ formulario.addEventListener("submit", async (evento) => {
   }
 });
 
-// Transbank exige que el cliente llegue con un formulario POST que lleve el campo "token_ws".
-async function irAWebpay(codigo) {
-  const respuesta = await fetch(API + "pago_iniciar.php", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ codigo })
-  });
-  const datos = await respuesta.json().catch(() => ({}));
-  if (!respuesta.ok || !datos.url || !datos.token) throw new Error(datos.error || "No pudimos abrir Webpay.");
-  const form = document.createElement("form");
-  form.method = "POST";
-  form.action = datos.url;
-  const campo = document.createElement("input");
-  campo.type = "hidden";
-  campo.name = "token_ws";
-  campo.value = datos.token;
-  form.append(campo);
-  document.body.append(form);
-  form.submit();
-}
-
-function mostrarExito(datos, problemaPago = "") {
+function mostrarExito(datos) {
   $("#vista_carrito").hidden = true;
   $("#vista_exito").hidden = false;
   $("#exito_codigo").textContent = datos.codigo;
   $("#exito_total").textContent = dinero(datos.total);
   // Transferencia: la dueña envía los datos bancarios por WhatsApp y confirma cuando llega el pago.
-  const aviso = $("#exito_aviso");
-  aviso.textContent = problemaPago
-    ? `Tu pedido quedó registrado, pero ${problemaPago.charAt(0).toLowerCase() + problemaPago.slice(1)} Escríbenos por WhatsApp y lo resolvemos.`
-    : "Astrid te enviará por WhatsApp los datos para hacer la transferencia y, cuando llegue tu pago, confirmará tu pedido.";
+  $("#exito_aviso").textContent = "Astrid te enviará por WhatsApp los datos para hacer la transferencia y, cuando llegue tu pago, confirmará tu pedido.";
   const enlace = $("#exito_whatsapp");
-  const mensaje = problemaPago
-    ? `Hola Astrid, hice el pedido ${datos.codigo} por ${dinero(datos.total)} y no pude pagar con tarjeta. ¿Me ayudas?`
-    : `Hola Astrid, hice el pedido ${datos.codigo} por ${dinero(datos.total)}. ¿Me envías los datos para hacer la transferencia?`;
+  const mensaje = `Hola Astrid, hice el pedido ${datos.codigo} por ${dinero(datos.total)}. ¿Me envías los datos para hacer la transferencia?`;
   enlace.href = `https://wa.me/${datos.whatsapp}?text=${encodeURIComponent(mensaje)}`;
   enlace.hidden = !datos.whatsapp;
   document.title = "Pedido recibido — Store Astrid";

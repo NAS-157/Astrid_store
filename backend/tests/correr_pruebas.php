@@ -188,6 +188,13 @@ $archivoSegunda = __DIR__ . '/../' . ltrim(parse_url($r2['json']['url'], PHP_URL
 $r = admin('POST', '/api/admin_imagenes.php', ['action' => 'eliminar', 'id' => $r2['json']['id']]);
 $lista = admin('GET', "/api/admin_imagenes.php?producto_id=$prodId")['json'];
 ok($r['codigo'] === 200 && !is_file($archivoSegunda) && count($lista) === 1 && $lista[0]['es_principal'], 'eliminar principal: borra el archivo y promueve la otra');
+$r = admin('POST', '/api/admin_imagenes.php', ['action' => 'eliminar', 'id' => $lista[0]['id']]);
+$restantes = admin('GET', "/api/admin_imagenes.php?producto_id=$prodId")['json'];
+$fotoPublica = pedir('GET', $urlImg, null, [], false);
+ok($r['codigo'] === 409 && $restantes === $lista && $fotoPublica['codigo'] === 200, 'la última foto de un producto publicado no se puede quitar');
+$fotoBorrador = $sube($png, 'image/png', 'borrador.png', $multi)['json'];
+$r = admin('POST', '/api/admin_imagenes.php', ['action' => 'eliminar', 'id' => $fotoBorrador['id']]);
+ok($r['codigo'] === 200 && admin('GET', "/api/admin_imagenes.php?producto_id=$multi")['json'] === [], 'un borrador sí puede quedar sin fotos');
 // Evita borrar archivos fuera de la carpeta
 $pdo->exec("INSERT INTO imagen_producto (producto_id,url,es_principal,orden) VALUES ($prodId,'../config.php',0,9)");
 $idMalo = (int)$pdo->lastInsertId();
@@ -289,19 +296,25 @@ ok($r['codigo'] === 200 && $r['json']['estado'] === 'pagado', 'confirmar una tra
 
 seccion('Webpay Plus (con simulador de Transbank)');
 $webpay = $carrito; $webpay['metodo_pago_id'] = 1; $webpay['metodo_envio_id'] = 1; unset($webpay['direccion'], $webpay['comuna']);
-$r = pedir('POST', '/api/pedido_crear.php', $webpay, [], false);
+$r = pedir('POST', '/api/pedido_crear.php', $webpay);
 $codW = $r['json']['codigo'] ?? ''; $esPas = $r['json']['es_pasarela'] ?? false;
 ok($r['codigo'] === 201 && $esPas === true, 'pedido con Webpay: la API indica es_pasarela', $r['texto']);
+$r = pedir('GET', '/api/pago_iniciar.php?codigo=' . $codW, null, [], false);
+ok($r['codigo'] === 403, 'el código del pedido no permite consultar el pago desde otra sesión');
 $r = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $codW], [], false);
+ok($r['codigo'] === 403, 'el código del pedido no permite iniciar Webpay desde otra sesión');
+$r = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $codW]);
 ok($r['codigo'] === 200 && !empty($r['json']['token']) && str_starts_with($r['json']['url'] ?? '', 'https://'), 'iniciar pago entrega url y token', $r['texto']);
 $tok = $r['json']['token'] ?? '';
 $tx = json_decode(file_get_contents(__DIR__ . "/tmp/$tok.json"), true);
 ok($tx['monto'] === 6000 && strlen($tx['orden']) <= 26 && str_starts_with($tx['orden'], $codW), "monto desde la base y orden de compra ≤ 26 caracteres ({$tx['orden']})");
 ok($tx['retorno'] === 'http://127.0.0.1:8081/api/pago_retorno.php', 'la dirección de retorno es correcta', $tx['retorno']);
-$r = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $codTransf], [], false);
-ok($r['codigo'] === 409, 'un pedido por transferencia no puede iniciar Webpay');
+$r = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $codW]);
+ok($r['codigo'] === 409, 'no se reemplaza un intento de pago en curso');
+$r = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $codTransf]);
+ok($r['codigo'] === 403, 'un pedido por transferencia no puede iniciar Webpay');
 $r = pedir('POST', '/api/pago_iniciar.php', ['codigo' => 'SA-2026-9999'], [], false);
-ok($r['codigo'] === 404, 'pedido inexistente → 404');
+ok($r['codigo'] === 403, 'pedido ajeno o inexistente → 403');
 $r = pedir('POST', '/api/pago_iniciar.php', ['codigo' => "x' OR 1=1"], [], false);
 ok($r['codigo'] === 422, 'código con formato inválido → 422');
 
@@ -315,26 +328,29 @@ ok($est === 'pagado' && $pg['estado'] === 'aprobado' && $pg['codigo_autorizacion
 $r = pedir('POST', '/api/pago_retorno.php', http_build_query(['token_ws' => $tok]), [], false);   // Transbank vuelve con un formulario POST
 $r = pedir('GET', '/api/pago_retorno.php?token_ws=' . $tok, null, [], false);
 ok($r['codigo'] === 303 && str_contains(ubicacion($r), 'resultado=aprobado'), 'recargar la página de retorno no vuelve a confirmar (idempotente)');
-$r = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $codW], [], false);
+$r = pedir('GET', '/api/pago_iniciar.php?codigo=' . $codW . '&resultado=rechazado');
+ok($r['json'] === ['estado' => 'aprobado', 'puede_reintentar' => false], 'estado aprobado proviene de la base');
+$r = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $codW]);
 ok($r['codigo'] === 409, 'un pedido ya pagado no puede pagarse otra vez');
 $det = admin('GET', '/api/admin_pedidos.php?id=' . $pdo->query("SELECT id FROM pedido WHERE codigo='$codW'")->fetchColumn())['json'];
 ok($det['pagos'][0]['tarjeta_ultimos'] === '6623' && $det['pagos'][0]['metodo'] === 'Webpay Plus', 'el panel muestra el pago de Webpay');
 
 // Retorno por POST de formulario (así lo hace Transbank en el flujo normal)
-$r = pedir('POST', '/api/pedido_crear.php', $webpay, [], false); $codP = $r['json']['codigo'];
-$tokP = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $codP], [], false)['json']['token'];
+$r = pedir('POST', '/api/pedido_crear.php', $webpay); $codP = $r['json']['codigo'];
+$tokP = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $codP])['json']['token'];
 $r = pedir('POST', '/api/pago_retorno.php', http_build_query(['token_ws' => $tokP]), [], false);
 ok(str_contains(ubicacion($r), 'resultado=aprobado') && str_contains(ubicacion($r), $codP), 'retorno por POST de formulario también funciona');
 
 // Retorno: rechazado y reintento
-$r = pedir('POST', '/api/pedido_crear.php', $webpay, [], false); $cod2 = $r['json']['codigo'];
-$tok2 = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $cod2], [], false)['json']['token'];
+$r = pedir('POST', '/api/pedido_crear.php', $webpay); $cod2 = $r['json']['codigo'];
+$tok2 = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $cod2])['json']['token'];
 escenario('rechazado');
 $r = pedir('GET', '/api/pago_retorno.php?token_ws=' . $tok2, null, [], false);
 $est = $pdo->query("SELECT e.nombre FROM pedido p JOIN estado_pedido e ON e.id=p.estado_pedido_id WHERE p.codigo='$cod2'")->fetchColumn();
 ok(str_contains(ubicacion($r), 'resultado=rechazado') && $est === 'pendiente_pago', 'pago rechazado: el pedido sigue pendiente');
-sleep(1); // cambia la orden de compra del siguiente intento
-$r = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $cod2], [], false);
+$r = pedir('GET', '/api/pago_iniciar.php?codigo=' . $cod2 . '&resultado=aprobado');
+ok($r['json'] === ['estado' => 'rechazado', 'puede_reintentar' => true], 'estado rechazado permite reintentar');
+$r = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $cod2]);
 ok($r['codigo'] === 200, 'después de un rechazo se puede reintentar el pago', $r['texto']);
 $tok2b = $r['json']['token'];
 escenario('aprobado');
@@ -342,22 +358,28 @@ $r = pedir('GET', '/api/pago_retorno.php?token_ws=' . $tok2b, null, [], false);
 ok(str_contains(ubicacion($r), 'resultado=aprobado'), 'el reintento aprobado deja el pedido pagado');
 
 // Retorno: la clienta anula en Webpay
-$r = pedir('POST', '/api/pedido_crear.php', $webpay, [], false); $cod3 = $r['json']['codigo'];
-$tok3 = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $cod3], [], false)['json']['token'];
+$r = pedir('POST', '/api/pedido_crear.php', $webpay); $cod3 = $r['json']['codigo'];
+$tok3 = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $cod3])['json']['token'];
 $ord3 = json_decode(file_get_contents(__DIR__ . "/tmp/$tok3.json"), true)['orden'];
 $r = pedir('POST', '/api/pago_retorno.php', http_build_query(['TBK_TOKEN' => $tok3, 'TBK_ORDEN_COMPRA' => $ord3, 'TBK_ID_SESION' => 'x']), [], false);
 $est = $pdo->query("SELECT e.nombre FROM pedido p JOIN estado_pedido e ON e.id=p.estado_pedido_id WHERE p.codigo='$cod3'")->fetchColumn();
 ok(str_contains(ubicacion($r), 'resultado=cancelado') && str_contains(ubicacion($r), $cod3) && $est === 'pendiente_pago', 'anular en Webpay → resultado=cancelado y el pedido sigue pendiente');
-$r = pedir('GET', '/api/pago_retorno.php?TBK_ORDEN_COMPRA=' . urlencode($ord3) . '&TBK_ID_SESION=x', null, [], false);
-ok(str_contains(ubicacion($r), 'resultado=cancelado'), 'tiempo agotado en Webpay → resultado=cancelado');
+$tok3b = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $cod3])['json']['token'];
+$ord3b = json_decode(file_get_contents(__DIR__ . "/tmp/$tok3b.json"), true)['orden'];
+$r = pedir('GET', '/api/pago_retorno.php?TBK_ORDEN_COMPRA=' . urlencode($ord3), null, [], false);
+$estado = pedir('GET', '/api/pago_iniciar.php?codigo=' . $cod3)['json'];
+ok($ord3 !== $ord3b && $estado === ['estado' => 'pendiente', 'puede_reintentar' => false], 'un retorno antiguo no cancela el reintento');
+$r = pedir('GET', '/api/pago_retorno.php?TBK_ORDEN_COMPRA=' . urlencode($ord3b), null, [], false);
+$estado = pedir('GET', '/api/pago_iniciar.php?codigo=' . $cod3)['json'];
+ok(str_contains(ubicacion($r), 'resultado=cancelado') && $estado === ['estado' => 'rechazado', 'puede_reintentar' => true], 'tiempo agotado en el intento actual permite reintentar');
 
 // Ataques al retorno
 $r = pedir('GET', '/api/pago_retorno.php?token_ws=TOKENFALSO123', null, [], false);
 ok(str_contains(ubicacion($r), 'resultado=error') && $r['codigo'] === 303, 'token falso → resultado=error');
 $r = pedir('GET', '/api/pago_retorno.php?token_ws=' . str_repeat('A', 500), null, [], false);
 ok(str_contains(ubicacion($r), 'resultado=error'), 'token larguísimo → error sin romper');
-$r = pedir('POST', '/api/pedido_crear.php', $webpay, [], false); $cod4 = $r['json']['codigo'];
-$tok4 = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $cod4], [], false)['json']['token'];
+$r = pedir('POST', '/api/pedido_crear.php', $webpay); $cod4 = $r['json']['codigo'];
+$tok4 = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $cod4])['json']['token'];
 escenario('monto_distinto');
 $r = pedir('GET', '/api/pago_retorno.php?token_ws=' . $tok4, null, [], false);
 $est = $pdo->query("SELECT e.nombre FROM pedido p JOIN estado_pedido e ON e.id=p.estado_pedido_id WHERE p.codigo='$cod4'")->fetchColumn();

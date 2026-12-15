@@ -17,54 +17,53 @@ function volver(string $codigo, string $resultado): never {
     exit;
 }
 
-function codigo_desde_orden(string $orden): string {
-    return preg_match('/^(SA-\d{4}-\d{4,})/', $orden, $m) ? $m[1] : '';
-}
-
 $p = array_merge($_GET, $_POST);
-$token = (string)($p['token_ws'] ?? '');
-$tbkToken = (string)($p['TBK_TOKEN'] ?? '');
-$tbkOrden = (string)($p['TBK_ORDEN_COMPRA'] ?? '');
-
-/* ---- Cancelado por la clienta o tiempo agotado (no hay token_ws) ---- */
-if ($token === '') {
-    $codigo = codigo_desde_orden($tbkOrden);
-    if ($tbkToken !== '') {
-        $pdo->prepare("UPDATE pago SET estado = 'rechazado' WHERE id_externo = ? AND estado = 'pendiente'")
-            ->execute([$tbkToken]);
-    }
-    volver($codigo, 'cancelado');
-}
-
-/* ---- Pago realizado: confirmar con Transbank ---- */
-if (strlen($token) > 100) volver('', 'error');
+$token = $p['token_ws'] ?? '';
+$tbkToken = $p['TBK_TOKEN'] ?? '';
+$tbkOrden = $p['TBK_ORDEN_COMPRA'] ?? '';
+if (!is_string($token) || !is_string($tbkToken) || !is_string($tbkOrden)) volver('', 'error');
+$cancelado = $token === '';
+$valor = $token ?: ($tbkToken ?: $tbkOrden);
+if ($valor === '' || strlen($valor) > 100) volver('', 'error');
+$campo = $token !== '' || $tbkToken !== '' ? 'pg.id_externo' : 'pg.orden_webpay';
 
 $pdo->beginTransaction();
 try {
     // Bloquea el pago: si la clienta recarga la página, no se confirma dos veces.
     $c = $pdo->prepare(
-        'SELECT pg.id, pg.estado, pg.pedido_id, p.codigo, p.total
+        "SELECT pg.id, pg.estado, pg.pedido_id, pg.orden_webpay, p.codigo, p.total
            FROM pago pg JOIN pedido p ON p.id = pg.pedido_id
-          WHERE pg.id_externo = ? FOR UPDATE'
+          WHERE $campo = ? FOR UPDATE"
     );
-    $c->execute([$token]);
+    $c->execute([$valor]);
     $pago = $c->fetch();
     if (!$pago) {
         $pdo->rollBack();
         volver('', 'error');
     }
 
-    if ($pago['estado'] !== 'pendiente') {   // ya procesado antes (recarga de página)
+    if ($cancelado && $tbkOrden !== '' && $pago['orden_webpay'] !== null && $pago['orden_webpay'] !== $tbkOrden) {
         $pdo->rollBack();
-        volver($pago['codigo'], $pago['estado'] === 'aprobado' ? 'aprobado' : 'rechazado');
+        volver($pago['codigo'], 'error');
     }
 
+    if ($pago['estado'] !== 'pendiente') {   // ya procesado antes (recarga de página)
+        $pdo->rollBack();
+        volver($pago['codigo'], $pago['estado'] === 'aprobado' ? 'aprobado' : ($cancelado ? 'cancelado' : 'rechazado'));
+    }
+
+    if ($cancelado) {
+        $pdo->prepare("UPDATE pago SET estado = 'rechazado' WHERE id = ?")->execute([$pago['id']]);
+        $pdo->commit();
+        volver($pago['codigo'], 'cancelado');
+    }
     $r = webpay_servicio()->confirmar($token);
 
-    if ($r['aprobada'] && $r['monto'] !== (int)$pago['total']) {
+    if ($r['aprobada'] && ($r['monto'] !== (int)$pago['total']
+        || ($pago['orden_webpay'] !== null && $r['orden'] !== $pago['orden_webpay']))) {
         // Cobro aprobado por un monto distinto al del pedido: no debería pasar nunca.
         // No se marca como pagado; queda registrado para revisarlo a mano (y reversar en Transbank).
-        error_log("Webpay: monto distinto en {$pago['codigo']}: cobrado {$r['monto']}, pedido {$pago['total']}");
+        error_log("Webpay: monto u orden no coincide con {$pago['codigo']}");
         $pdo->rollBack();
         volver($pago['codigo'], 'error');
     }
@@ -84,5 +83,5 @@ try {
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) $pdo->rollBack();
     error_log('Webpay retorno: ' . $e->getMessage());
-    volver('', 'error');
+    volver($pago['codigo'] ?? '', 'error');
 }

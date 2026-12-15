@@ -17,7 +17,7 @@ Todo el backend está en esta carpeta; el front vive en `../frontend`.
 
 1. **Carpetas.** Pon el proyecto en `htdocs/store_astrid/` de modo que queden `htdocs/store_astrid/backend` y `htdocs/store_astrid/frontend`.
 2. **Base de datos.** Enciende Apache y MySQL → `http://localhost/phpmyadmin` → pestaña **Importar** (sin elegir base) → `backend/database/schema.sql`. Deben aparecer 13 tablas.
-   *(Si tu base ya existía de antes, ejecuta en vez de eso, en orden y una sola vez cada una: `database/migracion_02_webpay.sql` y `database/migracion_03_alinear_informe.sql`.)*
+   Si actualizas una base existente, aplica solo las migraciones que le falten, en orden: `database/migracion_02_webpay.sql`, `database/migracion_03_alinear_informe.sql` y `database/migracion_rf04.sql`. Aplica la de RF04 antes de sustituir los archivos PHP.
 3. **Configuración.** Copia `.env.example` como `.env` y revisa los datos (en XAMPP: usuario `root`, sin contraseña). **No subas `.env` a GitHub.**
 4. **Dependencias** (necesarias para Webpay). En una terminal dentro de `backend`:
    ```
@@ -69,7 +69,7 @@ Estados del pedido (los del informe) y pasos permitidos: `pendiente_pago → pag
 ## Reglas de seguridad implementadas
 - Contraseñas con `password_hash`; sesión con cookie `HttpOnly`, `SameSite=Lax` y `Secure` bajo HTTPS; token CSRF en todo POST del panel.
 - Todas las consultas son preparadas (PDO). El navegador solo envía ids y cantidades: **precios y totales los calcula el servidor**.
-- El resultado de Webpay se decide confirmando con Transbank (no con la URL); la confirmación es idempotente y se verifica que el monto cobrado sea el del pedido.
+- El resultado de Webpay se decide confirmando con Transbank; se verifica el monto y la orden. El navegador que creó el pedido consulta el estado y puede reintentar si el pago fue rechazado o cancelado.
 - Imágenes: se valida el contenido real, se redibujan con GD (elimina código escondido), se limitan a 2 MB y 1600 px, y se nombran `slug-orden.ext` (ej. `cuaderno-rosa-1.jpg`). `uploads/` no ejecuta PHP.
 - `.htaccess` impide abrir `.env`, `.sql`, `config.php`, `composer.json`; `lib/`, `database/` y `tests/` están bloqueadas.
 

@@ -1,50 +1,55 @@
 <?php
-// POST api/pago_iniciar.php  {codigo: "SA-2026-0001"}
-// Crea la transacción en Webpay Plus para un pedido ya registrado y devuelve la dirección y el
-// token. El front debe enviar a la clienta a esa dirección con un formulario POST que lleve el
-// campo oculto "token_ws" (así lo exige Transbank).
-//
-// El monto sale de la base de datos, nunca del navegador.
+// GET consulta el estado; POST inicia o reintenta Webpay para el mismo pedido.
 require __DIR__ . '/_auth.php';
 require __DIR__ . '/../lib/webpay.php';
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') responder(['error' => 'Método no permitido.'], 405);
-$codigo = trim((string)(cuerpo_json()['codigo'] ?? ''));
-if (!preg_match('/^SA-\d{4}-\d{4,}$/', $codigo)) responder(['error' => 'Código de pedido no válido.'], 422);
-
-$consulta = $pdo->prepare(
-    'SELECT p.id, p.total, e.nombre AS estado
-       FROM pedido p JOIN estado_pedido e ON e.id = p.estado_pedido_id
-      WHERE p.codigo = ?'
-);
-$consulta->execute([$codigo]);
-$pedido = $consulta->fetch();
-if (!$pedido) responder(['error' => 'Pedido no encontrado.'], 404);
-if ($pedido['estado'] !== 'pendiente_pago') responder(['error' => 'Este pedido ya no está pendiente de pago.'], 409);
-
-$consulta = $pdo->prepare(
-    'SELECT pg.id, pg.estado, m.es_pasarela
-       FROM pago pg JOIN metodo_pago m ON m.id = pg.metodo_pago_id
-      WHERE pg.pedido_id = ? ORDER BY pg.id DESC LIMIT 1'
-);
-$consulta->execute([$pedido['id']]);
-$pago = $consulta->fetch();
-if (!$pago || !$pago['es_pasarela']) responder(['error' => 'Este pedido se paga por transferencia.'], 409);
-if ($pago['estado'] === 'aprobado') responder(['error' => 'Este pedido ya está pagado.'], 409);
-
-// Cada intento lleva una orden de compra distinta (máx. 26 caracteres): si el primer intento
-// fue rechazado, la clienta puede volver a intentarlo.
-$ordenCompra = $codigo . '-' . dechex(time());
-$urlRetorno = url_base_backend() . '/api/pago_retorno.php';
-
-try {
-    $tx = webpay_servicio()->crear($ordenCompra, bin2hex(random_bytes(8)), (int)$pedido['total'], $urlRetorno);
-} catch (Throwable $e) {
-    error_log('Webpay crear: ' . $e->getMessage());
-    responder(['error' => 'No se pudo conectar con Webpay. Intenta de nuevo en unos minutos.'], 502);
+$metodo = $_SERVER['REQUEST_METHOD'];
+if (!in_array($metodo, ['GET', 'POST'], true)) responder(['error' => 'Método no permitido.'], 405);
+$codigo = ($metodo === 'GET' ? ($_GET['codigo'] ?? '') : (cuerpo_json()['codigo'] ?? ''));
+if (!is_string($codigo) || !preg_match('/^SA-\d{4}-\d{4,}$/D', $codigo)) {
+    responder(['error' => 'Código de pedido no válido.'], 422);
 }
 
-$pdo->prepare("UPDATE pago SET id_externo = ?, estado = 'pendiente' WHERE id = ?")
-    ->execute([$tx['token'], $pago['id']]);
+header('Cache-Control: no-store');
+iniciar_sesion_segura();
+$autorizado = isset($_SESSION['pedidos_webpay'][$codigo]);
+session_write_close();
+if (!$autorizado) responder(['error' => 'No podemos consultar ese pago en esta sesión.'], 403);
 
-responder(['ok' => true, 'url' => $tx['url'], 'token' => $tx['token']]);
+try {
+    if ($metodo === 'POST') $pdo->beginTransaction();
+    $sql = 'SELECT pg.id, pg.estado, pg.id_externo, p.total, e.nombre AS estado_pedido
+              FROM pedido p JOIN estado_pedido e ON e.id = p.estado_pedido_id
+              JOIN pago pg ON pg.pedido_id = p.id JOIN metodo_pago m ON m.id = pg.metodo_pago_id
+             WHERE p.codigo = ? AND m.es_pasarela = 1 ORDER BY pg.id DESC LIMIT 1';
+    $consulta = $pdo->prepare($sql . ($metodo === 'POST' ? ' FOR UPDATE' : ''));
+    $consulta->execute([$codigo]);
+    $pago = $consulta->fetch();
+    if (!$pago) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        responder(['error' => 'No encontramos un pago con tarjeta para ese pedido.'], 404);
+    }
+
+    $puedeReintentar = $pago['estado_pedido'] === 'pendiente_pago'
+        && ($pago['estado'] === 'rechazado' || ($pago['estado'] === 'pendiente' && !$pago['id_externo']));
+    if ($metodo === 'GET') {
+        responder(['estado' => $pago['estado'], 'puede_reintentar' => $puedeReintentar]);
+    }
+    if (!$puedeReintentar) {
+        $pdo->rollBack();
+        responder(['error' => 'Este pedido ya tiene un pago registrado o en curso.'], 409);
+    }
+
+    $ordenCompra = substr($codigo, 0, 13) . '-' . bin2hex(random_bytes(6));
+    $urlRetorno = url_base_backend() . '/api/pago_retorno.php';
+    $tx = webpay_servicio()->crear($ordenCompra, bin2hex(random_bytes(8)), (int)$pago['total'], $urlRetorno);
+
+    $pdo->prepare("UPDATE pago SET id_externo = ?, orden_webpay = ?, estado = 'pendiente' WHERE id = ?")
+        ->execute([$tx['token'], $ordenCompra, $pago['id']]);
+    $pdo->commit();
+    responder(['ok' => true, 'url' => $tx['url'], 'token' => $tx['token']]);
+} catch (Throwable $e) {
+    if ($pdo->inTransaction()) $pdo->rollBack();
+    error_log('Webpay iniciar o consultar: ' . $e->getMessage());
+    responder(['error' => 'No pudimos abrir o consultar Webpay. Intenta de nuevo en unos minutos.'], 502);
+}

@@ -129,7 +129,7 @@ a, button {
 .icono { width: 1.2rem; height: 1.2rem; flex: none; }
 .dibujo { width: 68%; height: 68%; max-width: 7rem; }
 
-.barra_superior, .portada, .recomendados, .catalogo, .pie_pagina, .pedido_personalizado, .pagina_compra {
+.barra_superior, .portada, .recomendados, .catalogo, .pie_pagina, .pedido_personalizado, .informacion_tienda, .pagina_compra {
   width: calc(100% - 2 * var(--gutter));
   margin-inline: auto;
 }
@@ -270,7 +270,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .producto_recomendado { position: relative; display: block; text-decoration: none; }
 .producto_recomendado h3 {
   margin-top: .65rem;
-  font: 500 1.35rem/1.08 var(--display);
+  font: 500 clamp(1.12rem, 1rem + .45vw, 1.35rem)/1.08 var(--display);
   text-wrap: pretty;
 }
 
@@ -303,7 +303,26 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 }
 
 .pedido_personalizado p { margin-top: .5rem; color: var(--muted); }
-.pedido_personalizado .boton { flex-shrink: 0; }
+.pedido_personalizado > .acciones_compra { flex-direction: column; align-items: flex-start; max-width: 100%; }
+
+.informacion_tienda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.informacion_tienda section { flex: 1 1 16rem; min-width: 0; }
+.producto_recomendado, .producto, .informacion_tienda section {
+  padding: clamp(.75rem, 1.5vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radio-superficie);
+  background: var(--leaf);
+  overflow-wrap: anywhere;
+}
+
+.informacion_tienda p { margin-top: .5rem; color: var(--muted); }
+.informacion_tienda ul { margin: .5rem 0 0; padding-inline-start: 1.25rem; }
 
 .pie_pagina {
   display: flex;
@@ -333,17 +352,23 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 
 .encabezado_catalogo h1 { color: var(--thread); font-size: clamp(3rem, 5vw + 1rem, 5rem); letter-spacing: -.035em; }
 .encabezado_catalogo p { margin-top: .45rem; color: var(--muted); }
+.controles_catalogo { display: grid; gap: .55rem; width: min(100%, 19rem); }
+.buscador_catalogo { display: grid; gap: .3rem; color: var(--ink); font-size: .875rem; font-weight: 600; }
 .encabezado_catalogo .contador_productos {
+  justify-self: start;
+  max-width: 100%;
   padding: .35rem .6rem;
   background: var(--mint);
   color: var(--ink);
   font: .85rem/1.4 var(--mono);
+  overflow-wrap: anywhere;
 }
 
 .productos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  gap: .75rem clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: 1rem;
 }
 
 .producto {
@@ -351,8 +376,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   grid-template-columns: minmax(5rem, 25%) minmax(0, 1fr);
   align-items: center;
   gap: clamp(.75rem, 2vw, 1.25rem);
-  padding-block: 1rem;
-  border-bottom: 1px solid var(--line);
 }
 
 .imagen_producto { aspect-ratio: 1; }
@@ -411,6 +434,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .submenu a { display: flex; align-items: center; }
 .boton_submenu[aria-expanded="true"] .flecha_submenu { transform: rotate(90deg); }
 .navegacion [aria-pressed="true"] { background: var(--mint); font-weight: 600; }
+.informacion_menu { margin-top: .75rem; padding-top: .5rem; border-top: 1px solid var(--line); }
 
 /* Administración */
 .envoltura_admin {
@@ -731,6 +755,10 @@ body:has(.ficha_producto[open]) { overflow: hidden; }
 }
 
 .ficha_datos h2 { color: var(--thread); }
+.ficha_categorias { margin-top: .5rem; color: var(--muted); font-size: .875rem; }
+.ficha_contenido .imagen_producto img { object-fit: contain; }
+.fotos_ficha { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
+.fotos_ficha .boton { padding-inline: .65rem; font-size: .8rem; }
 .ficha_datos .acciones_compra { margin-top: 1.25rem; }
 .ficha_precio { margin-block: .65rem; font-weight: 700; }
 

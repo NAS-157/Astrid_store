@@ -39,24 +39,19 @@
       </div>
       <nav class="navegacion" aria-label="Filtrar por categoría">
         <a class="elemento_menu" href="index.html">Inicio</a>
-        <div class="grupo_menu">
+        <div class="grupo_menu" id="grupo_encuadernado" hidden>
           <button class="elemento_menu boton_submenu" id="alternar_encuadernado" type="button" aria-expanded="false" aria-controls="submenu_encuadernado">
             <span>Encuadernado</span>
             <svg class="icono flecha_submenu" aria-hidden="true"><use href="assets/papeleria.svg#chevron"></use></svg>
           </button>
-          <div class="submenu" id="submenu_encuadernado" hidden>
-            <button type="button" data-filtro="Cuadernos">Cuaderno</button>
-            <button type="button" data-filtro="Mini cuadernos">Mini cuaderno</button>
-            <button type="button" data-filtro="Libretas">Libreta</button>
-            <button type="button" data-filtro="Agendas">Agenda</button>
-            <button class="ver_todo_submenu" type="button" data-filtro="Encuadernado">Ver todo Encuadernado</button>
-          </div>
+          <div class="submenu" id="submenu_encuadernado" hidden></div>
         </div>
-        <button class="elemento_menu" type="button" data-filtro="Lápices">Lápices</button>
-        <button class="elemento_menu" type="button" data-filtro="Tazas">Tazas</button>
-        <button class="elemento_menu" type="button" data-filtro="Botellas y vasos">Botellas y vasos</button>
-        <button class="elemento_menu" type="button" data-filtro="Encendedores">Encendedores</button>
-        <button class="elemento_menu" type="button" data-filtro="Todos">Ver todo</button>
+        <button class="elemento_menu" id="ver_todo_catalogo" type="button" data-filtro="">Ver todo</button>
+      </nav>
+      <nav class="navegacion informacion_menu" aria-label="Información de la tienda">
+        <a class="elemento_menu" href="index.html#sobre_la_tienda">Sobre la tienda</a>
+        <a class="elemento_menu" href="index.html#contacto">Contacto</a>
+        <a class="elemento_menu" href="index.html#formas_de_entrega">Formas de entrega</a>
       </nav>
     </aside>
     <main>
@@ -66,9 +61,13 @@
             <h1 id="titulo_catalogo">Catálogo</h1>
             <p>Elige qué objeto quieres personalizar.</p>
           </div>
-          <p class="contador_productos" id="contador_productos" aria-live="polite">
-            Todos · 8 productos
-          </p>
+          <div class="controles_catalogo">
+            <label class="buscador_catalogo" for="buscar_catalogo">
+              Buscar por nombre
+              <input type="search" id="buscar_catalogo" name="q" maxlength="100" placeholder="Ej. cuaderno" autocomplete="off">
+            </label>
+            <p class="contador_productos" id="contador_productos" aria-live="polite"></p>
+          </div>
         </div>
         <div class="productos" id="productos">
           <article class="producto" data-categoria="Encuadernado" data-nombre="Cuadernos">

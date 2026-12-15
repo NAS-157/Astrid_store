@@ -1,10 +1,15 @@
 <?php
+use Transbank\Webpay\WebpayPlus;
+use Transbank\Webpay\WebpayPlus\Transaction;
+
 // Capa delgada sobre el SDK oficial de Transbank (transbank/transbank-sdk 5.x, Webpay Plus).
 // Los endpoints solo hablan con webpay_servicio(); así el resto del código no depende del SDK
 // y las pruebas automáticas pueden usar un simulador en vez de llamar a Transbank.
 
 class WebpayReal
 {
+    private Transaction $transaccion;
+
     public function __construct(array $env)
     {
         $autoload = __DIR__ . '/../vendor/autoload.php';
@@ -19,25 +24,28 @@ class WebpayReal
             if ($codigo === '' || $clave === '') {
                 throw new RuntimeException('Webpay en producción necesita WEBPAY_COMMERCE_CODE y WEBPAY_API_KEY en el .env.');
             }
-            \Transbank\Webpay\WebpayPlus::configureForProduction($codigo, $clave);
+            $this->transaccion = Transaction::buildForProduction($clave, $codigo);
         } else {
             // Credenciales públicas de prueba de Transbank: no se mueve dinero real.
-            \Transbank\Webpay\WebpayPlus::configureForTesting();
+            $this->transaccion = Transaction::buildForIntegration(
+                WebpayPlus::INTEGRATION_API_KEY,
+                WebpayPlus::INTEGRATION_COMMERCE_CODE
+            );
         }
     }
 
     /** Crea la transacción. Devuelve ['token' => ..., 'url' => ...]. */
     public function crear(string $ordenCompra, string $idSesion, int $monto, string $urlRetorno): array
     {
-        $r = (new \Transbank\Webpay\WebpayPlus\Transaction())->create($ordenCompra, $idSesion, $monto, $urlRetorno);
+        $r = $this->transaccion->create($ordenCompra, $idSesion, $monto, $urlRetorno);
         return ['token' => $r->getToken(), 'url' => $r->getUrl()];
     }
 
     /** Confirma la transacción con Transbank y devuelve los datos que nos interesan. */
     public function confirmar(string $token): array
     {
-        $r = (new \Transbank\Webpay\WebpayPlus\Transaction())->commit($token);
-        $codigoRespuesta = (int)$r->getResponseCode();
+        $r = $this->transaccion->commit($token);
+        $codigoRespuesta = $r->getResponseCode();
         return [
             'aprobada'     => $r->getStatus() === 'AUTHORIZED' && $codigoRespuesta === 0,
             'estado'       => (string)$r->getStatus(),

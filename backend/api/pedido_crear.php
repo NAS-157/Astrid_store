@@ -81,6 +81,7 @@ $pago = $pdo->prepare('SELECT id, es_pasarela FROM metodo_pago WHERE id = ? AND 
 $pago->execute([$pagoId]);
 $pago = $pago->fetch();
 if (!$pago) responder(['error' => 'Elige una forma de pago.'], 422);
+if ($pago['es_pasarela']) iniciar_sesion_segura();
 
 $estado = $pdo->query("SELECT id FROM estado_pedido WHERE nombre = 'pendiente_pago'")->fetchColumn();
 
@@ -120,6 +121,8 @@ try {
 
 $conf = $pdo->query("SELECT clave, valor FROM configuracion WHERE clave IN ('whatsapp_url')")
             ->fetchAll(PDO::FETCH_KEY_PAIR);
+
+if ($pago['es_pasarela']) $_SESSION['pedidos_webpay'][$codigo] = true;
 
 responder([
     'ok' => true,

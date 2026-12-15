@@ -7,10 +7,7 @@ try {
     require __DIR__ . '/../config.php';
 
     $sql = "SELECT p.id, p.nombre, p.slug, p.descripcion, p.precio, p.modalidad, p.destacado,
-                   MIN(c.nombre) AS categoria,
-                   (SELECT i.url FROM imagen_producto i
-                     WHERE i.producto_id = p.id
-                     ORDER BY i.es_principal DESC, i.orden ASC LIMIT 1) AS imagen
+                   MIN(c.nombre) AS categoria
               FROM producto p
               LEFT JOIN producto_categoria pc ON pc.producto_id = p.id
               LEFT JOIN categoria c ON c.id = pc.categoria_id AND c.activa = 1
@@ -22,6 +19,18 @@ try {
     $sql .= " GROUP BY p.id ORDER BY p.id";
 
     $filas = $pdo->query($sql)->fetchAll();
+    $imagenes = [];
+    if ($filas) {
+        $ids = array_column($filas, 'id');
+        $marcadores = implode(', ', array_fill(0, count($ids), '?'));
+        $consulta = $pdo->prepare("SELECT producto_id, url FROM imagen_producto
+            WHERE producto_id IN ($marcadores)
+            ORDER BY producto_id, es_principal DESC, orden, id");
+        $consulta->execute($ids);
+        foreach ($consulta->fetchAll() as $imagen) {
+            $imagenes[(int)$imagen['producto_id']][] = url_publica($imagen['url']);
+        }
+    }
     // Todas las categorías activas de cada producto (un producto puede estar en varias)
     $cats = [];
     foreach ($pdo->query(
@@ -30,7 +39,8 @@ try {
         $cats[(int)$c['producto_id']][] = $c['nombre'];
     }
     foreach ($filas as &$f) {
-        $f['imagen'] = url_publica($f['imagen']);
+        $f['imagenes'] = $imagenes[(int)$f['id']] ?? [];
+        $f['imagen'] = $f['imagenes'][0] ?? null;
         $f['categorias'] = $cats[(int)$f['id']] ?? [];
     }
     unset($f);

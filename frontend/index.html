@@ -41,30 +41,25 @@
 
       <nav class="navegacion" aria-label="Categorías">
         <a class="elemento_menu" href="index.html">Inicio</a>
-        <div class="grupo_menu">
+        <div class="grupo_menu" id="grupo_encuadernado" hidden>
           <button class="elemento_menu boton_submenu" id="alternar_encuadernado" type="button" aria-expanded="false" aria-controls="submenu_encuadernado">
             <span>Encuadernado</span>
             <svg class="icono flecha_submenu" aria-hidden="true"><use href="assets/papeleria.svg#chevron"></use></svg>
           </button>
-          <div class="submenu" id="submenu_encuadernado" hidden>
-            <a href="catalogo.html?categoria=Cuadernos">Cuaderno</a>
-            <a href="catalogo.html?categoria=Mini%20cuadernos">Mini cuaderno</a>
-            <a href="catalogo.html?categoria=Libretas">Libreta</a>
-            <a href="catalogo.html?categoria=Agendas">Agenda</a>
-            <a class="ver_todo_submenu" href="catalogo.html?categoria=Encuadernado">Ver todo Encuadernado</a>
-          </div>
+          <div class="submenu" id="submenu_encuadernado" hidden></div>
         </div>
-        <a class="elemento_menu" href="catalogo.html?categoria=Lápices">Lápices</a>
-        <a class="elemento_menu" href="catalogo.html?categoria=Tazas">Tazas</a>
-        <a class="elemento_menu" href="catalogo.html?categoria=Botellas%20y%20vasos">Botellas y vasos</a>
-        <a class="elemento_menu" href="catalogo.html?categoria=Encendedores">Encendedores</a>
-        <a class="elemento_menu ver_todo_menu" href="catalogo.html">Ver todo</a>
+        <a class="elemento_menu ver_todo_menu" id="ver_todo_catalogo" href="catalogo.html">Ver todo</a>
+      </nav>
+      <nav class="navegacion informacion_menu" aria-label="Información de la tienda">
+        <a class="elemento_menu" href="#sobre_la_tienda">Sobre la tienda</a>
+        <a class="elemento_menu" href="#contacto">Contacto</a>
+        <a class="elemento_menu" href="#formas_de_entrega">Formas de entrega</a>
       </nav>
 
     </aside>
 
     <main id="inicio" tabindex="-1">
-      <section class="portada" id="sobre_la_tienda" aria-labelledby="titulo_inicio">
+      <section class="portada" id="sobre_la_tienda" aria-labelledby="titulo_inicio" tabindex="-1">
         <div class="introduccion_portada">
           <h1 id="titulo_inicio">Papelería y regalos <em>a tu manera.</em></h1>
           <p class="texto_portada">
@@ -105,19 +100,37 @@
       <section class="pedido_personalizado" id="personaliza_pedido" aria-labelledby="titulo_personaliza">
         <div>
           <h2 id="titulo_personaliza">Personaliza tu pedido</h2>
-          <p>Cuéntanos por WhatsApp qué objeto elegiste y qué quieres imprimir.</p>
+          <p>Cuéntale a Astrid qué producto quieres, el nombre, frase o diseño que te gustaría y cuántas unidades necesitas. Si tienes una imagen de referencia, adjúntala en el chat.</p>
         </div>
-        <a class="boton" data-whatsapp href="catalogo.html" target="_blank" rel="noopener" hidden>
-          Escribir por WhatsApp <svg class="icono" aria-hidden="true"><use href="assets/papeleria.svg#externo"></use></svg>
-        </a>
+        <div class="acciones_compra">
+          <a class="boton" data-whatsapp target="_blank" rel="noopener" hidden>
+            Empezar por WhatsApp <svg class="icono" aria-hidden="true"><use href="assets/papeleria.svg#externo"></use></svg>
+          </a>
+          <a class="enlace_compra" data-instagram target="_blank" rel="noopener" hidden>Escribir por Instagram</a>
+        </div>
       </section>
+      <div class="informacion_tienda">
+        <section id="contacto" aria-labelledby="titulo_contacto" tabindex="-1">
+          <h2 id="titulo_contacto">Contacto</h2>
+          <p id="estado_contacto">Los enlaces de contacto no están disponibles por ahora.</p>
+          <div class="enlaces_pie">
+            <a data-whatsapp-contacto target="_blank" rel="noopener" hidden>WhatsApp</a>
+            <a data-instagram target="_blank" rel="noopener" hidden>Instagram</a>
+          </div>
+        </section>
+        <section id="formas_de_entrega" aria-labelledby="titulo_entrega" tabindex="-1">
+          <h2 id="titulo_entrega">Formas de entrega</h2>
+          <p id="estado_entrega">Las opciones disponibles se muestran en el carrito.</p>
+          <ul id="lista_entrega" hidden></ul>
+        </section>
+      </div>
     </main>
     <footer class="pie_pagina">
       <a class="marca" href="index.html" translate="no">Store Astrid</a>
       <div class="enlaces_pie">
         <a href="#sobre_la_tienda">Sobre la tienda</a>
-        <a href="#personaliza_pedido">Contacto</a>
-        <a data-instagram target="_blank" rel="noopener" hidden>Instagram</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#formas_de_entrega">Formas de entrega</a>
         <a href="admin.html">Administración</a>
       </div>
     </footer>

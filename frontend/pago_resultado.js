@@ -1,6 +1,4 @@
-// Página a la que vuelve la clienta después de Webpay. El backend (pago_retorno.php) ya confirmó
-// el pago con Transbank y la manda aquí con ?codigo=SA-AAAA-NNNN&resultado=aprobado|rechazado|cancelado|error.
-// Esta página solo informa: el estado real del pedido lo decide el servidor, no la dirección.
+// El código identifica el pedido; el estado se consulta en el servidor.
 const $ = (selector) => document.querySelector(selector);
 
 const MENSAJES = {
@@ -11,14 +9,20 @@ const MENSAJES = {
   },
   rechazado: {
     rotulo: "El pago no se realizó",
-    titulo: "Pago rechazado",
-    texto: "Tu banco no aprobó el pago y no se te cobró. Puedes intentarlo con otra tarjeta o coordinar el pago con Astrid por WhatsApp.",
+    titulo: "Pago rechazado o cancelado",
+    texto: "Tu pedido sigue registrado. Puedes volver a intentar el pago con tarjeta.",
     ayuda: true
   },
-  cancelado: {
-    rotulo: "El pago no se realizó",
-    titulo: "Cancelaste el pago",
-    texto: "No se hizo ningún cobro. Tu pedido quedó registrado: si quieres pagarlo, escríbele a Astrid por WhatsApp.",
+  pendiente: {
+    rotulo: "Tu pedido está registrado",
+    titulo: "Pago pendiente de confirmación",
+    texto: "Si acabas de pagar, recarga esta página para consultar el estado. Si sigue pendiente, escríbele a Astrid.",
+    ayuda: true
+  },
+  por_iniciar: {
+    rotulo: "Tu pedido está registrado",
+    titulo: "Pago pendiente",
+    texto: "Puedes abrir Webpay para pagar este mismo pedido.",
     ayuda: true
   },
   error: {
@@ -31,9 +35,34 @@ const MENSAJES = {
 
 (async function iniciar() {
   const params = new URLSearchParams(location.search);
-  const resultado = MENSAJES[params.get("resultado")] ? params.get("resultado") : "error";
   const codigo = /^SA-\d{4}-\d{4,}$/.test(params.get("codigo") || "") ? params.get("codigo") : "";
-  const m = MENSAJES[resultado];
+  let m = MENSAJES.error;
+  if (codigo) {
+    try {
+      const respuesta = await fetch(API + `pago_iniciar.php?${new URLSearchParams({ codigo })}`);
+      if (respuesta.ok) {
+        const { estado, puede_reintentar } = await respuesta.json();
+        if (estado === "aprobado") m = MENSAJES.aprobado;
+        if (estado === "rechazado") m = MENSAJES.rechazado;
+        if (estado === "pendiente") m = puede_reintentar ? MENSAJES.por_iniciar : MENSAJES.pendiente;
+        $("#resultado_reintentar").hidden = !puede_reintentar;
+      }
+    } catch { /* se muestra el mensaje de confirmación no disponible */ }
+  }
+
+  $("#resultado_reintentar").addEventListener("click", async (evento) => {
+    const boton = evento.currentTarget;
+    const aviso = $("#resultado_aviso");
+    boton.disabled = true;
+    aviso.hidden = true;
+    try {
+      await irAWebpay(codigo);
+    } catch (error) {
+      aviso.textContent = error.message;
+      aviso.hidden = false;
+      boton.disabled = false;
+    }
+  });
 
   $("#resultado_rotulo").textContent = m.rotulo;
   $("#resultado_titulo").textContent = m.titulo;

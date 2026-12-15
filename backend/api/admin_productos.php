@@ -112,15 +112,25 @@ if ($accion === 'editar') {
 
 if ($accion === 'estado') {
     $id = (int)($d['id'] ?? 0);
-    if (!producto_existe($pdo, $id)) responder(['error' => 'Producto no encontrado.'], 404);
+    $pdo->beginTransaction();
+    $producto = $pdo->prepare('SELECT id FROM producto WHERE id = ? AND deleted_at IS NULL FOR UPDATE');
+    $producto->execute([$id]);
+    if (!$producto->fetchColumn()) {
+        $pdo->rollBack();
+        responder(['error' => 'Producto no encontrado.'], 404);
+    }
     $publicar = !empty($d['activo']);
     if ($publicar) {
         // E-05: un producto necesita al menos una imagen para mostrarse en la tienda
         $imgs = $pdo->prepare('SELECT COUNT(*) FROM imagen_producto WHERE producto_id = ?');
         $imgs->execute([$id]);
-        if ($imgs->fetchColumn() == 0) responder(['error' => 'Para publicar el producto sube al menos una imagen.'], 422);
+        if ((int)$imgs->fetchColumn() === 0) {
+            $pdo->rollBack();
+            responder(['error' => 'Para publicar el producto sube al menos una imagen.'], 422);
+        }
     }
     $pdo->prepare('UPDATE producto SET activo = ? WHERE id = ?')->execute([$publicar ? 1 : 0, $id]);
+    $pdo->commit();
     responder(['ok' => true]);
 }
 

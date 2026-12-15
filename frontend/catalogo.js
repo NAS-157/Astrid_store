@@ -10,11 +10,19 @@ document.body.insertAdjacentHTML("beforeend", `
       <div id="ficha_imagen"></div>
       <div class="ficha_datos">
         <h2 id="ficha_nombre"></h2>
+        <p class="ficha_categorias" id="ficha_categorias" hidden></p>
         <p class="ficha_precio" id="ficha_precio"></p>
         <p id="ficha_descripcion"></p>
+        <div class="fotos_ficha" id="ficha_galeria" role="group" aria-label="Fotos del producto" hidden>
+          <button class="boton boton_suave" id="ficha_anterior" type="button" aria-label="Foto anterior">Anterior</button>
+          <span class="texto_auxiliar" id="ficha_numero_foto" aria-live="polite" aria-atomic="true"></span>
+          <button class="boton boton_suave" id="ficha_siguiente" type="button" aria-label="Foto siguiente">Siguiente</button>
+        </div>
+        <p class="introduccion_compra" id="ficha_personalizacion" hidden>Cuéntale a Astrid si quieres agregar un nombre, una frase o un diseño, y cuántas unidades necesitas. Si tienes una imagen de referencia, adjúntala en el chat. Las opciones y el precio se confirman con Astrid.</p>
         <div class="acciones_compra">
           <button class="boton" id="agregar_carrito" type="button" hidden>Agregar al carrito</button>
           <a class="boton boton_suave" id="ficha_whatsapp" target="_blank" rel="noopener" hidden>Consultar por WhatsApp</a>
+          <a class="enlace_compra" id="ficha_instagram" target="_blank" rel="noopener" hidden>Escribir por Instagram</a>
           <a class="enlace_compra" id="ficha_carrito" href="carrito.html" hidden>Ver carrito <span data-contador-carrito></span></a>
         </div>
         <p class="aviso_compra" id="ficha_aviso" role="status"></p>
@@ -23,20 +31,28 @@ document.body.insertAdjacentHTML("beforeend", `
   </dialog>`);
 
 const ficha = document.getElementById("ficha_producto");
+const fichaImagen = document.getElementById("ficha_imagen");
+const fichaCategorias = document.getElementById("ficha_categorias");
+const galeria = document.getElementById("ficha_galeria");
+const numeroFoto = document.getElementById("ficha_numero_foto");
 const avisoCatalogo = document.getElementById("aviso_catalogo");
 const avisoFicha = document.getElementById("ficha_aviso");
 const agregar = document.getElementById("agregar_carrito");
 const consultar = document.getElementById("ficha_whatsapp");
+const consultarInstagram = document.getElementById("ficha_instagram");
+const indicaciones = document.getElementById("ficha_personalizacion");
 const verCarrito = document.getElementById("ficha_carrito");
-const categoriasEncuadernado = ["Cuadernos", "Mini cuadernos", "Libretas", "Agendas"];
 const dibujos = {
   Cuadernos: "cuaderno", "Mini cuadernos": "mini", Libretas: "libreta", Agendas: "agenda",
   Lápices: "lapiz", Tazas: "taza", "Botellas y vasos": "botella", Encendedores: "encendedor"
 };
 const dinero = new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP" });
 let whatsapp = "";
+let instagramUrl = "";
 let productoAbierto;
 let disparadorFicha;
+let fotosFicha = [];
+let indiceFoto = 0;
 
 function precioCompra(producto) {
   const precio = Number(producto.precio);
@@ -47,13 +63,24 @@ function enlaceWhatsApp(mensaje) {
   return whatsapp ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensaje)}` : "";
 }
 
-function visual(producto, imagen) {
-  if (producto.imagen) {
+function mensajePersonalizado(nombre = "") {
+  return `Hola Astrid, quiero cotizar un pedido personalizado.
+
+Producto: ${nombre}
+Nombre, frase o diseño:
+Cantidad:
+Fecha en que lo necesito (si aplica):
+
+Si tengo una imagen de referencia, te la adjunto en el chat.`;
+}
+
+function visual(producto, imagen, url = producto.imagen, alt = "") {
+  if (url) {
     const foto = new Image(320, 320);
-    foto.src = producto.imagen;
-    foto.alt = "";
+    foto.alt = alt;
     foto.loading = "lazy";
     foto.addEventListener("error", () => foto.replaceWith(icono(producto.categoria)), { once: true });
+    foto.src = url;
     imagen.append(foto);
   } else {
     imagen.append(icono(producto.categoria));
@@ -70,20 +97,40 @@ function icono(categoria) {
   return svg;
 }
 
+function mostrarFotoFicha() {
+  const imagen = fichaImagen.firstElementChild;
+  imagen.replaceChildren();
+  visual(productoAbierto, imagen, fotosFicha[indiceFoto] || null, `${productoAbierto.nombre}, foto ${indiceFoto + 1}`);
+  numeroFoto.textContent = `${indiceFoto + 1} de ${fotosFicha.length}`;
+}
+
+galeria.addEventListener("click", (evento) => {
+  const control = evento.target.closest("button");
+  if (!control || fotosFicha.length < 2) return;
+  const avance = control.id === "ficha_siguiente" ? 1 : -1;
+  indiceFoto = (indiceFoto + avance + fotosFicha.length) % fotosFicha.length;
+  mostrarFotoFicha();
+});
+
 function abrirFicha(producto, tarjeta) {
   productoAbierto = producto;
   const precio = precioCompra(producto);
   const imagen = tarjeta.querySelector(".imagen_producto, .imagen_recomendado").cloneNode(false);
   imagen.classList.replace("imagen_recomendado", "imagen_producto");
-  visual(producto, imagen);
-  document.getElementById("ficha_imagen").replaceChildren(imagen);
+  fichaImagen.replaceChildren(imagen);
+  fotosFicha = producto.imagenes?.length ? producto.imagenes : [producto.imagen].filter(Boolean);
+  indiceFoto = 0;
+  galeria.hidden = fotosFicha.length < 2;
+  mostrarFotoFicha();
   document.getElementById("ficha_nombre").textContent = producto.nombre;
+  fichaCategorias.textContent = (producto.categorias || []).join(" · ");
+  fichaCategorias.hidden = !fichaCategorias.textContent;
   document.getElementById("ficha_descripcion").textContent = producto.descripcion || "Consulta por los detalles de este producto.";
   document.getElementById("ficha_precio").textContent = precio ? dinero.format(precio) : "Precio por consultar";
   agregar.hidden = !precio;
   verCarrito.hidden = true;
+  avisoFicha.textContent = "";
   actualizarConsulta();
-  avisoFicha.textContent = !precio && consultar.hidden ? "Este producto no está disponible para compra en línea." : "";
   disparadorFicha = tarjeta.querySelector(".abrir_ficha");
   ficha.showModal();
 }
@@ -91,11 +138,21 @@ function abrirFicha(producto, tarjeta) {
 function actualizarConsulta() {
   const producto = productoAbierto;
   const personalizable = ["cotizacion", "ambas"].includes(producto.modalidad);
-  const enlace = enlaceWhatsApp(`Hola Astrid, quiero ${personalizable ? "personalizar" : "consultar por"}: ${producto.nombre}`);
-  consultar.hidden = !enlace || (!personalizable && precioCompra(producto) > 0);
+  const precio = precioCompra(producto);
+  const mensaje = personalizable ? mensajePersonalizado(producto.nombre) : `Hola Astrid, quiero consultar por: ${producto.nombre}`;
+  const enlace = enlaceWhatsApp(mensaje);
+  indicaciones.hidden = !personalizable;
+  consultar.hidden = !enlace || (!personalizable && precio > 0);
   if (!consultar.hidden) {
     consultar.href = enlace;
     consultar.textContent = personalizable ? "Personalizar por WhatsApp" : "Consultar por WhatsApp";
+  }
+  consultarInstagram.hidden = !personalizable || !instagramUrl;
+  if (!consultarInstagram.hidden) consultarInstagram.href = instagramUrl;
+  if (!precio) {
+    avisoFicha.textContent = consultar.hidden && consultarInstagram.hidden
+      ? "Este producto no está disponible para compra en línea."
+      : "";
   }
 }
 
@@ -111,9 +168,8 @@ function activarFicha(tarjeta, producto) {
 }
 
 function crearTarjeta(producto, indice) {
-  const categorias = producto.categorias?.length ? producto.categorias : [producto.categoria || "Otros"];
-  producto.categoria = categorias[0];
-  const grupos = categorias.some((categoria) => categoriasEncuadernado.includes(categoria)) ? ["Encuadernado"] : [];
+  const categorias = producto.categorias || [producto.categoria].filter(Boolean);
+  const grupos = categorias.some((categoria) => categoriasEncuadernado.includes(categoria)) ? [grupoEncuadernado] : [];
   const tarjeta = document.createElement("article");
   tarjeta.className = recomendados ? "producto_recomendado" : "producto";
   tarjeta.dataset.categorias = JSON.stringify([...categorias, ...grupos]);
@@ -160,21 +216,6 @@ async function cargarCatalogo() {
     if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
     const visibles = await respuesta.json();
     lista.replaceChildren(...visibles.map(crearTarjeta));
-    const navegacion = document.querySelector("#panel_menu .navegacion");
-    if (!recomendados && navegacion) {
-      navegacion.querySelectorAll("[data-categoria-extra]").forEach((control) => control.remove());
-      const existentes = new Set([...navegacion.querySelectorAll("[data-filtro]")].map((control) => control.dataset.filtro));
-      for (const categoria of new Set(visibles.flatMap((producto) => producto.categorias?.length ? producto.categorias : [producto.categoria]))) {
-        if (existentes.has(categoria)) continue;
-        const control = document.createElement("button");
-        control.type = "button";
-        control.className = "elemento_menu";
-        control.dataset.filtro = categoria;
-        control.dataset.categoriaExtra = "";
-        control.textContent = categoria;
-        navegacion.querySelector('[data-filtro="Todos"]').before(control);
-      }
-    }
     avisoCatalogo.textContent = recomendados && !visibles.length ? "No hay productos recomendados por ahora." : "";
     avisoCatalogo.hidden = !avisoCatalogo.textContent;
   } catch {
@@ -186,21 +227,45 @@ async function cargarCatalogo() {
 
 obtenerInfoPublica().then((datos) => {
   whatsapp = String(datos.whatsapp || "").replace(/\D/g, "");
-  const enlace = enlaceWhatsApp("Hola Astrid, quiero personalizar un pedido.");
+  const enlace = enlaceWhatsApp(mensajePersonalizado());
   document.querySelectorAll("[data-whatsapp]").forEach((contacto) => {
     if (!enlace) return;
     contacto.href = enlace;
     contacto.hidden = false;
   });
-  const instagram = document.querySelector("[data-instagram]");
-  if (instagram && /^https:\/\/(?:www\.)?instagram\.com\//i.test(datos.instagram_url)) {
-    instagram.href = datos.instagram_url;
-    instagram.hidden = false;
+  if (/^https:\/\/(?:www\.)?instagram\.com\//i.test(datos.instagram_url)) {
+    instagramUrl = datos.instagram_url;
+    document.querySelectorAll("[data-instagram]").forEach((contacto) => {
+      contacto.href = instagramUrl;
+      contacto.hidden = false;
+    });
   }
-  if (ficha.open) {
-    actualizarConsulta();
-    if (!precioCompra(productoAbierto) && !consultar.hidden) avisoFicha.textContent = "";
+  const contacto = document.querySelector("[data-whatsapp-contacto]");
+  if (contacto) {
+    const enlaceContacto = enlaceWhatsApp("Hola Astrid, tengo una consulta sobre Store Astrid.");
+    if (enlaceContacto) {
+      contacto.href = enlaceContacto;
+      contacto.hidden = false;
+    }
+    if (enlaceContacto || instagramUrl) {
+      document.getElementById("estado_contacto").textContent = "Escríbele a Astrid para resolver dudas sobre productos, pedidos o entregas.";
+    }
+
+    const entrega = document.getElementById("lista_entrega");
+    const estado = document.getElementById("estado_entrega");
+    if (datos.envios.length) {
+      entrega.replaceChildren(...datos.envios.map(({ nombre }) => {
+        const opcion = document.createElement("li");
+        opcion.textContent = nombre;
+        return opcion;
+      }));
+      entrega.hidden = false;
+      estado.textContent = "Elige cómo recibir tu pedido al finalizar la compra.";
+    } else {
+      estado.textContent = "Por ahora no hay opciones de entrega disponibles en el carrito.";
+    }
   }
+  if (ficha.open) actualizarConsulta();
 }).catch(() => {});
 
 cargarCatalogo();

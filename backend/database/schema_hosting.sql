@@ -144,6 +144,7 @@ CREATE TABLE pago (
   monto INT UNSIGNED NOT NULL,
   estado ENUM('pendiente','aprobado','rechazado') NOT NULL DEFAULT 'pendiente',
   id_externo VARCHAR(100) NULL,                    -- token / orden de Webpay
+  orden_webpay VARCHAR(26) NULL UNIQUE,
   fecha_pago TIMESTAMP NULL DEFAULT NULL,
   codigo_autorizacion VARCHAR(20) NULL,            -- Webpay: código de autorización
   tarjeta_ultimos CHAR(4) NULL,                    -- Webpay: últimos 4 dígitos (nunca el número completo)

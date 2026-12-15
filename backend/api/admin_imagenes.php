@@ -154,39 +154,56 @@ $d = cuerpo_json();
 $accion = $d['action'] ?? '';
 $id = (int)($d['id'] ?? 0);
 
-$img = $pdo->prepare('SELECT id, producto_id, url, es_principal FROM imagen_producto WHERE id = ?');
-$img->execute([$id]);
-$img = $img->fetch();
+if (!in_array($accion, ['principal', 'eliminar'], true)) responder(['error' => 'Acción no válida.'], 400);
+
+$buscarImagen = $pdo->prepare('SELECT producto_id, url, es_principal FROM imagen_producto WHERE id = ?');
+$buscarImagen->execute([$id]);
+$img = $buscarImagen->fetch();
 if (!$img) responder(['error' => 'Imagen no encontrada.'], 404);
 $productoId = (int)$img['producto_id'];
 
+// La publicación y los cambios de fotos se serializan por producto.
+$pdo->beginTransaction();
+$buscarProducto = $pdo->prepare('SELECT activo FROM producto WHERE id = ? FOR UPDATE');
+$buscarProducto->execute([$productoId]);
+$activo = $buscarProducto->fetchColumn();
+$buscarImagen->execute([$id]);
+$img = $buscarImagen->fetch();
+if (!$img) {
+    $pdo->rollBack();
+    responder(['error' => 'Imagen no encontrada.'], 404);
+}
+
 if ($accion === 'principal') {
-    $pdo->beginTransaction();
     $pdo->prepare('UPDATE imagen_producto SET es_principal = 0 WHERE producto_id = ?')->execute([$productoId]);
     $pdo->prepare('UPDATE imagen_producto SET es_principal = 1 WHERE id = ?')->execute([$id]);
     $pdo->commit();
     responder(['ok' => true]);
 }
 
-if ($accion === 'eliminar') {
-    $pdo->beginTransaction();
-    $pdo->prepare('DELETE FROM imagen_producto WHERE id = ?')->execute([$id]);
-    if ($img['es_principal']) {
-        // Si se borró la principal, la siguiente pasa a serlo
-        $pdo->prepare(
-            'UPDATE imagen_producto SET es_principal = 1
-              WHERE id = (SELECT id FROM (SELECT id FROM imagen_producto WHERE producto_id = ? ORDER BY orden, id LIMIT 1) AS t)'
-        )->execute([$productoId]);
+if ($activo) {
+    $cuenta = $pdo->prepare('SELECT COUNT(*) FROM imagen_producto WHERE producto_id = ?');
+    $cuenta->execute([$productoId]);
+    if ((int)$cuenta->fetchColumn() === 1) {
+        $pdo->rollBack();
+        responder(['error' => 'No puedes quitar la última foto de un producto publicado. Sube otra foto o despublica el producto primero.'], 409);
     }
-    $pdo->commit();
-
-    // Borra el archivo solo si está dentro de la carpeta de imágenes (nunca fuera de ella)
-    $ruta = realpath(__DIR__ . '/../' . $img['url']);
-    $base = realpath($carpeta);
-    if ($ruta && $base && str_starts_with($ruta, $base . DIRECTORY_SEPARATOR) && is_file($ruta)) {
-        @unlink($ruta);
-    }
-    responder(['ok' => true]);
 }
 
-responder(['error' => 'Acción no válida.'], 400);
+$pdo->prepare('DELETE FROM imagen_producto WHERE id = ?')->execute([$id]);
+if ($img['es_principal']) {
+    // Si se borró la principal, la siguiente pasa a serlo
+    $pdo->prepare(
+        'UPDATE imagen_producto SET es_principal = 1
+          WHERE id = (SELECT id FROM (SELECT id FROM imagen_producto WHERE producto_id = ? ORDER BY orden, id LIMIT 1) AS t)'
+    )->execute([$productoId]);
+}
+$pdo->commit();
+
+// Borra el archivo solo si está dentro de la carpeta de imágenes (nunca fuera de ella)
+$ruta = realpath(__DIR__ . '/../' . $img['url']);
+$base = realpath($carpeta);
+if ($ruta && $base && str_starts_with($ruta, $base . DIRECTORY_SEPARATOR) && is_file($ruta)) {
+    @unlink($ruta);
+}
+responder(['ok' => true]);
