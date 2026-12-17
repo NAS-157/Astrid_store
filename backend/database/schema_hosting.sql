@@ -113,7 +113,8 @@ CREATE TABLE pedido (
   email_contacto VARCHAR(150) NOT NULL,
   telefono_contacto VARCHAR(20) NOT NULL,
   direccion_envio VARCHAR(255) NULL,
-  comuna VARCHAR(80) NULL,
+   comuna VARCHAR(80) NULL,
+   rut_despacho VARCHAR(10) NULL,
   total INT UNSIGNED NOT NULL,                     -- lo calcula el servidor
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

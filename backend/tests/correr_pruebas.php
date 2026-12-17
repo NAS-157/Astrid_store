@@ -202,11 +202,19 @@ $r = admin('POST', '/api/admin_imagenes.php', ['action' => 'eliminar', 'id' => $
 ok(is_file(__DIR__ . '/../config.php'), 'una ruta manipulada (../config.php) NO borra archivos fuera de uploads');
 
 seccion('Pedido por transferencia');
-$carrito = ['items' => [['id' => $prodId, 'cantidad' => 2]], 'nombre' => 'Camila Prueba', 'email' => 'cami@test.cl', 'telefono' => '+56 9 1234 5678', 'metodo_envio_id' => 2, 'direccion' => 'Calle 1 #23', 'comuna' => 'Providencia', 'metodo_pago_id' => 2];
+$carrito = ['items' => [['id' => $prodId, 'cantidad' => 2]], 'nombre' => 'Camila Prueba', 'email' => 'cami@test.cl', 'telefono' => '+56 9 1234 5678', 'metodo_envio_id' => 2, 'direccion' => 'Calle 1 #23', 'comuna' => 'Providencia', 'rut_despacho' => '12.345.678-5', 'metodo_pago_id' => 2];
 $r = pedir('POST', '/api/pedido_crear.php', $carrito, [], false);
 ok($r['codigo'] === 201 && $r['json']['total'] === 6000, 'crear pedido: el total lo calcula el servidor (2 x 3000)', $r['texto']);
 $codTransf = $r['json']['codigo'] ?? '';
 ok(preg_match('/^SA-\d{4}-0001$/', $codTransf) === 1, 'código de pedido correlativo', $codTransf);
+$pedidoDespacho = $pdo->prepare('SELECT id FROM pedido WHERE codigo = ?');
+$pedidoDespacho->execute([$codTransf]);
+$detalleDespacho = admin('GET', '/api/admin_pedidos.php?id=' . $pedidoDespacho->fetchColumn())['json'];
+ok(($detalleDespacho['rut_despacho'] ?? null) === '12345678-5', 'el panel recibe el RUT de despacho normalizado');
+foreach (['', '12.345.678-9'] as $rutInvalido) {
+    $r = pedir('POST', '/api/pedido_crear.php', array_replace($carrito, ['rut_despacho' => $rutInvalido]), [], false);
+    ok($r['codigo'] === 422, 'despacho con RUT ausente o inválido → 422');
+}
 $trampa = $carrito; $trampa['precio'] = 1; $trampa['total'] = 1; $trampa['items'][0]['precio'] = 1;
 $r = pedir('POST', '/api/pedido_crear.php', $trampa, [], false);
 ok($r['codigo'] === 201 && $r['json']['total'] === 6000, 'precios enviados por el navegador se ignoran');
@@ -299,6 +307,9 @@ $webpay = $carrito; $webpay['metodo_pago_id'] = 1; $webpay['metodo_envio_id'] = 
 $r = pedir('POST', '/api/pedido_crear.php', $webpay);
 $codW = $r['json']['codigo'] ?? ''; $esPas = $r['json']['es_pasarela'] ?? false;
 ok($r['codigo'] === 201 && $esPas === true, 'pedido con Webpay: la API indica es_pasarela', $r['texto']);
+$rutRetiro = $pdo->prepare('SELECT rut_despacho FROM pedido WHERE codigo = ?');
+$rutRetiro->execute([$codW]);
+ok($rutRetiro->fetchColumn() === null, 'retiro no guarda el RUT aunque el cliente lo envíe');
 $r = pedir('GET', '/api/pago_iniciar.php?codigo=' . $codW, null, [], false);
 ok($r['codigo'] === 403, 'el código del pedido no permite consultar el pago desde otra sesión');
 $r = pedir('POST', '/api/pago_iniciar.php', ['codigo' => $codW], [], false);

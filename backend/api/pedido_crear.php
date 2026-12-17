@@ -77,6 +77,25 @@ if ($envio['requiere_direccion'] && ($direccion === '' || $comuna === '')) {
     responder(['error' => 'Para el despacho necesitamos tu dirección y comuna.'], 422);
 }
 
+$rutDespacho = null;
+if ($envio['requiere_direccion']) {
+    $rut = $d['rut_despacho'] ?? '';
+    if (!is_string($rut) || strlen($rut) > 14) responder(['error' => 'Ingresa un RUT válido para el despacho.'], 422);
+    $rut = strtoupper(str_replace(['.', '-', ' '], '', $rut));
+    if (!preg_match('/^([1-9][0-9]{0,7})([0-9K])$/D', $rut, $partes)) {
+        responder(['error' => 'Ingresa un RUT válido para el despacho.'], 422);
+    }
+    $suma = 0;
+    foreach (str_split(strrev($partes[1])) as $i => $digito) {
+        $suma += (int)$digito * (2 + $i % 6);
+    }
+    $verificador = (string)((11 - $suma % 11) % 11);
+    if ($partes[2] !== ($verificador === '10' ? 'K' : $verificador)) {
+        responder(['error' => 'Revisa el dígito verificador del RUT de despacho.'], 422);
+    }
+    $rutDespacho = $partes[1] . '-' . $partes[2];
+}
+
 $pago = $pdo->prepare('SELECT id, es_pasarela FROM metodo_pago WHERE id = ? AND activo = 1');
 $pago->execute([$pagoId]);
 $pago = $pago->fetch();
@@ -95,12 +114,13 @@ try {
 
     $pdo->prepare(
         'INSERT INTO pedido (codigo, usuario_id, estado_pedido_id, metodo_envio_id, nombre_contacto,
-                             email_contacto, telefono_contacto, direccion_envio, comuna, total)
-         VALUES (?, NULL, ?, ?, ?, ?, ?, ?, ?, ?)'
+                             email_contacto, telefono_contacto, direccion_envio, comuna, rut_despacho, total)
+         VALUES (?, NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
     )->execute([
         $codigo, $estado, $envioId, $nombre, $email, $telefono,
         $envio['requiere_direccion'] ? $direccion : null,
         $envio['requiere_direccion'] ? $comuna : null,
+        $rutDespacho,
         $total,
     ]);
     $pedidoId = (int)$pdo->lastInsertId();

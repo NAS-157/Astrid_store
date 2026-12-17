@@ -67,6 +67,25 @@ async function intentar(accion) {
 
 /* ---------- sesión ---------- */
 
+const enlacesAdmin = [...document.querySelectorAll(".navegacion_admin a")];
+
+function mostrarSeccionAdmin() {
+  const actual = enlacesAdmin.find((enlace) => enlace.hash === location.hash) || enlacesAdmin[0];
+  for (const enlace of enlacesAdmin) {
+    const visible = enlace === actual;
+    document.getElementById(enlace.hash.slice(1)).hidden = !visible;
+    enlace.classList.toggle("activo", visible);
+    if (visible) enlace.setAttribute("aria-current", "page");
+    else enlace.removeAttribute("aria-current");
+  }
+  $("#abrir_formulario").hidden = !["#resumen", "#productos_admin"].includes(actual.hash);
+  document.title = `${actual.textContent} — Administración · Store Astrid`;
+  return document.getElementById(actual.hash.slice(1));
+}
+
+mostrarSeccionAdmin();
+window.addEventListener("hashchange", () => mostrarSeccionAdmin().focus());
+
 function mostrarLogin() {
   if (!dialogoLogin.open) dialogoLogin.showModal();
 }
@@ -468,6 +487,7 @@ async function abrirPedido(id) {
       <p>${esc(p.nombre_contacto)}</p>
       <p>${esc(p.email_contacto)} · ${esc(p.telefono_contacto)}</p>
       <p>${esc(p.envio)}${p.direccion_envio ? ": " + esc(p.direccion_envio) + (p.comuna ? ", " + esc(p.comuna) : "") : ""}</p>
+      ${p.rut_despacho ? `<p>RUT de despacho: ${esc(p.rut_despacho)}</p>` : ""}
     </div>
     <div class="detalle_bloque"><h3>Productos</h3>
       <table class="tabla_detalle"><thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Subtotal</th></tr></thead><tbody>

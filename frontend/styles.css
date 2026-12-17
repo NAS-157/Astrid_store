@@ -912,7 +912,7 @@ body:has(.ficha_producto[open]) { overflow: hidden; }
   .portada h1 { font-size: clamp(4.5rem, 4.2vw + 1rem, 6rem); }
   .productos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .distribucion_compra { grid-template-columns: minmax(0, 1fr) clamp(19rem, 28%, 33rem); }
-  #formulario_pago fieldset:first-child, #campos_direccion { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #formulario_pago fieldset:first-child { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #formulario_pago fieldset:first-child label:first-of-type { grid-column: 1 / -1; }
 }
 

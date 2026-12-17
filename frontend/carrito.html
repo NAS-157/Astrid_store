@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="carrito.css">
+    <link rel="stylesheet" href="carrito.css?v=despacho">
   </head>
   <body>
     <header class="barra_superior barra_compra">
@@ -33,7 +33,7 @@
         <div id="zona_carrito" hidden>
           <div class="detalle_carrito">
             <ul class="lista_carrito" id="lista_carrito"></ul>
-            <p class="total_carrito"><span>Total</span> <strong id="total_carrito">$0</strong></p>
+            <p class="total_carrito"><span>Total de productos</span> <strong id="total_carrito">$0</strong></p>
             <p class="nota_carrito">
               Aquí solo se compran productos de compra directa.
               <a id="enlace_whatsapp_general" target="_blank" rel="noopener" hidden>Personaliza tu pedido por WhatsApp</a>
@@ -55,10 +55,20 @@
             <select id="metodo_envio" name="metodo_envio" required></select>
 
             <div id="campos_direccion" hidden>
-              <label for="direccion">Dirección</label>
-              <input id="direccion" name="direccion" type="text" autocomplete="street-address" maxlength="255">
-              <label for="comuna">Comuna</label>
-              <input id="comuna" name="comuna" type="text" autocomplete="address-level2" maxlength="80">
+              <p class="nota_carrito" id="aviso_despacho">Envío por pagar: el despacho no está incluido en el total. Pagas el envío a la empresa de transporte al recibir el pedido. El costo varía según la comuna, el peso y el tamaño del paquete.</p>
+              <div class="campo_despacho">
+                <label for="rut_despacho">RUT de quien recibe</label>
+                <input id="rut_despacho" name="rut_despacho" type="text" maxlength="14" aria-describedby="ayuda_rut_despacho" disabled>
+                <small class="nota_carrito" id="ayuda_rut_despacho">Ej. 12.345.678-5. Se usa para gestionar el despacho.</small>
+              </div>
+              <div class="campo_despacho">
+                <label for="direccion">Dirección</label>
+                <input id="direccion" name="direccion" type="text" autocomplete="street-address" maxlength="255">
+              </div>
+              <div class="campo_despacho">
+                <label for="comuna">Comuna</label>
+                <input id="comuna" name="comuna" type="text" autocomplete="address-level2" maxlength="80">
+              </div>
             </div>
 
             <label for="metodo_pago">Forma de pago</label>
@@ -83,7 +93,8 @@
         <div class="tarjeta_exito">
           <p>Tu código de pedido es</p>
           <p class="codigo_pedido" id="exito_codigo"></p>
-          <p>Total a pagar: <strong id="exito_total"></strong></p>
+          <p>Total de productos: <strong id="exito_total"></strong></p>
+          <p class="nota_carrito" id="exito_envio_por_pagar" hidden>El despacho se paga por separado a la empresa de transporte al recibir.</p>
           <p id="exito_aviso" class="instrucciones_pago"></p>
           <a class="boton boton_rosa" id="exito_whatsapp" href="#" target="_blank" rel="noopener" hidden>Escribir a Astrid por WhatsApp</a>
           <a class="boton boton_suave" href="catalogo.html">Seguir comprando</a>

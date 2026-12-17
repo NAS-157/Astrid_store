@@ -105,6 +105,10 @@ function actualizarDireccion() {
   $("#campos_direccion").hidden = !pide;
   $("#direccion").required = pide;
   $("#comuna").required = pide;
+  $("#rut_despacho").required = pide;
+  $("#rut_despacho").disabled = !pide;
+  if (pide) selectorEnvio.setAttribute("aria-describedby", "aviso_despacho");
+  else selectorEnvio.removeAttribute("aria-describedby");
 }
 selectorEnvio.addEventListener("change", actualizarDireccion);
 
@@ -132,6 +136,7 @@ formulario.addEventListener("submit", async (evento) => {
     metodo_envio_id: Number(campos.metodo_envio.value),
     direccion: campos.direccion.value,
     comuna: campos.comuna.value,
+    rut_despacho: campos.rut_despacho.disabled ? undefined : campos.rut_despacho.value,
     metodo_pago_id: Number(campos.metodo_pago.value),
     sitio_web: campos.sitio_web.value
   };
@@ -156,7 +161,7 @@ formulario.addEventListener("submit", async (evento) => {
         return;
       }
     }
-    mostrarExito(datos);
+    mostrarExito(datos, Boolean(cuerpo.rut_despacho));
   } catch (error) {
     mostrarError(error.message);
     boton.disabled = false;
@@ -164,11 +169,12 @@ formulario.addEventListener("submit", async (evento) => {
   }
 });
 
-function mostrarExito(datos) {
+function mostrarExito(datos, envioPorPagar) {
   $("#vista_carrito").hidden = true;
   $("#vista_exito").hidden = false;
   $("#exito_codigo").textContent = datos.codigo;
   $("#exito_total").textContent = dinero(datos.total);
+  $("#exito_envio_por_pagar").hidden = !envioPorPagar;
   // Transferencia: la dueña envía los datos bancarios por WhatsApp y confirma cuando llega el pago.
   $("#exito_aviso").textContent = "Astrid te enviará por WhatsApp los datos para hacer la transferencia y, cuando llegue tu pago, confirmará tu pedido.";
   const enlace = $("#exito_whatsapp");

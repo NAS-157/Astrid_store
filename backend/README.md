@@ -17,7 +17,7 @@ Todo el backend está en esta carpeta; el front vive en `../frontend`.
 
 1. **Carpetas.** Pon el proyecto en `htdocs/store_astrid/` de modo que queden `htdocs/store_astrid/backend` y `htdocs/store_astrid/frontend`.
 2. **Base de datos.** Enciende Apache y MySQL → `http://localhost/phpmyadmin` → pestaña **Importar** (sin elegir base) → `backend/database/schema.sql`. Deben aparecer 13 tablas.
-   Si actualizas una base existente, aplica solo las migraciones que le falten, en orden: `database/migracion_02_webpay.sql`, `database/migracion_03_alinear_informe.sql` y `database/migracion_rf04.sql`. Aplica la de RF04 antes de sustituir los archivos PHP.
+   Si actualizas una base existente, aplica solo las migraciones que le falten, en orden: `database/migracion_02_webpay.sql`, `database/migracion_03_alinear_informe.sql`, `database/migracion_rf04.sql` y `database/migracion_rut_despacho.sql`. Aplica las migraciones antes de sustituir los archivos PHP.
 3. **Configuración.** Copia `.env.example` como `.env` y revisa los datos (en XAMPP: usuario `root`, sin contraseña). **No subas `.env` a GitHub.**
 4. **Dependencias** (necesarias para Webpay). En una terminal dentro de `backend`:
    ```
@@ -42,7 +42,7 @@ Todas las respuestas son JSON. Las rutas del panel exigen sesión y, en POST, la
 | `GET api/productos.php[?destacados=1]` | — | lista de productos: `id, nombre, slug, descripcion, precio, modalidad, destacado, categoria, imagen` |
 | `GET api/info_publica.php` | — | `whatsapp` (solo dígitos), `whatsapp_url`, `instagram_url`, `envios[]`, `pagos[]` |
 | `GET api/categorias.php` | — | categorías activas: `id, nombre, slug` |
-| `POST api/pedido_crear.php` | `items:[{id,cantidad}], nombre, email, telefono, metodo_envio_id, direccion, comuna, metodo_pago_id` | `201 {codigo, total, es_pasarela, whatsapp}` |
+| `POST api/pedido_crear.php` | `items:[{id,cantidad}], nombre, email, telefono, metodo_envio_id, metodo_pago_id`; para despacho: `direccion, comuna, rut_despacho` | `201 {codigo, total, es_pasarela, whatsapp}` |
 | `POST api/pago_iniciar.php` | `{codigo}` | `{url, token}` → el front debe enviar a la clienta a `url` con un **formulario POST** con el campo oculto `token_ws = token` |
 | `GET/POST api/pago_retorno.php` | lo envía Transbank | redirige (303) a `frontend/pago_resultado.html?codigo=SA-…&resultado=aprobado\|rechazado\|cancelado\|error` |
 

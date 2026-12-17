@@ -254,9 +254,9 @@ obtenerInfoPublica().then((datos) => {
     const entrega = document.getElementById("lista_entrega");
     const estado = document.getElementById("estado_entrega");
     if (datos.envios.length) {
-      entrega.replaceChildren(...datos.envios.map(({ nombre }) => {
+      entrega.replaceChildren(...datos.envios.map(({ nombre, requiere_direccion }) => {
         const opcion = document.createElement("li");
-        opcion.textContent = nombre;
+        opcion.textContent = requiere_direccion ? `${nombre} (envío por pagar al recibir)` : nombre;
         return opcion;
       }));
       entrega.hidden = false;

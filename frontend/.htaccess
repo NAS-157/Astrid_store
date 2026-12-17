@@ -1,0 +1,5 @@
+<IfModule mod_headers.c>
+  <Files "admin.html">
+    Header always set Cache-Control "no-cache"
+  </Files>
+</IfModule>

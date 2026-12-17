@@ -31,7 +31,7 @@ function id_estado(PDO $pdo, string $nombre): int {
 function cargar_pedido(PDO $pdo, int $id): ?array {
     $c = $pdo->prepare(
         'SELECT p.id, p.codigo, p.total, p.nombre_contacto, p.email_contacto, p.telefono_contacto,
-                p.direccion_envio, p.comuna, p.created_at, p.updated_at,
+                p.direccion_envio, p.comuna, p.rut_despacho, p.created_at, p.updated_at,
                 e.nombre AS estado, me.nombre AS envio
            FROM pedido p
            JOIN estado_pedido e ON e.id = p.estado_pedido_id

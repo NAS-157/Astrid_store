@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="admin.css?v=login">
   </head>
   <body class="cuerpo_admin">
     <div class="envoltura_admin">
@@ -18,7 +18,7 @@
         <a class="marca marca_admin" href="index.html">Store Astrid</a>
         <p class="rotulo_admin">Panel de administración</p>
         <nav class="navegacion_admin" aria-label="Administración">
-          <a class="enlace_admin activo" href="#resumen">Resumen</a>
+          <a class="enlace_admin activo" href="#resumen" aria-current="page">Resumen</a>
           <a class="enlace_admin" href="#pedidos_admin">Pedidos</a>
           <a class="enlace_admin" href="#productos_admin">Productos</a>
           <a class="enlace_admin" href="#categorias_admin">Categorías</a>
@@ -47,7 +47,7 @@
 
         <p class="texto_auxiliar" id="mensaje_admin" role="status" aria-live="polite" hidden></p>
 
-        <section class="resumen_admin" id="resumen" aria-label="Resumen de la tienda">
+        <section class="resumen_admin" id="resumen" aria-label="Resumen de la tienda" tabindex="-1">
           <article class="dato_admin dato_rosa">
             <span class="etiqueta_admin">Productos publicados</span>
             <strong id="total_publicados">0</strong>
@@ -70,7 +70,7 @@
           </article>
         </section>
 
-        <section class="panel_admin" id="pedidos_admin">
+        <section class="panel_admin" id="pedidos_admin" tabindex="-1" hidden>
           <div class="cabecera_panel_admin">
             <div>
               <p class="texto_auxiliar">Ventas</p>
@@ -90,7 +90,7 @@
           </div>
         </section>
 
-        <section class="panel_admin" id="productos_admin">
+        <section class="panel_admin" id="productos_admin" tabindex="-1" hidden>
           <div class="cabecera_panel_admin">
             <div>
               <p class="texto_auxiliar">Catálogo</p>
@@ -109,7 +109,7 @@
           <div class="tabla_productos" id="lista_productos"></div>
         </section>
 
-        <section class="panel_admin panel_doble" id="categorias_admin">
+        <section class="panel_admin panel_doble" id="categorias_admin" tabindex="-1" hidden>
           <div>
             <p class="texto_auxiliar">Organización</p>
             <h2>Categorías</h2>
@@ -125,7 +125,7 @@
           </div>
         </section>
 
-        <section class="panel_admin panel_doble" id="sitio_admin">
+        <section class="panel_admin panel_doble" id="sitio_admin" tabindex="-1" hidden>
           <div>
             <p class="texto_auxiliar">Contacto</p>
             <h2>Datos del sitio</h2>
@@ -243,6 +243,6 @@
       </form>
     </dialog>
     <script src="config.js"></script>
-    <script src="admin.js"></script>
+    <script src="admin.js?v=secciones"></script>
   </body>
 </html>

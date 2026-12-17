@@ -69,7 +69,8 @@
   border-radius: var(--radio-superficie);
   background: var(--leaf);
 }
-#campos_direccion { display: grid; gap: 8px; }
+#campos_direccion { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.campo_despacho { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .formulario_checkout label { margin-top: 6px; font-size: .85rem; font-weight: 600; }
 .formulario_checkout input,
 .formulario_checkout select {
