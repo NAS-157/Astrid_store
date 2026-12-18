@@ -87,6 +87,7 @@ mostrarSeccionAdmin();
 window.addEventListener("hashchange", () => mostrarSeccionAdmin().focus());
 
 function mostrarLogin() {
+  document.body.classList.add("sin_sesion"); // oculta el panel mientras no haya sesión
   if (!dialogoLogin.open) dialogoLogin.showModal();
 }
 dialogoLogin.addEventListener("cancel", (e) => e.preventDefault()); // no se cierra con Escape
@@ -104,6 +105,7 @@ $("#formulario_login_admin").addEventListener("submit", async (evento) => {
     const cuerpo = await respuesta.json();
     if (!respuesta.ok) throw new Error(cuerpo.error || "No se pudo iniciar sesión.");
     $("#clave_admin").value = "";
+    document.body.classList.remove("sin_sesion");
     dialogoLogin.close();
     await entrar(cuerpo);
   } catch (e) {
@@ -559,9 +561,12 @@ $("#formulario_sitio").addEventListener("submit", (evento) => {
 (async function iniciar() {
   try {
     const sesion = await (await fetch(API + "sesion.php")).json();
-    if (sesion.autenticado) await entrar(sesion);
-    else mostrarLogin();
+    if (sesion.autenticado) {
+      document.body.classList.remove("sin_sesion");
+      await entrar(sesion);
+    } else mostrarLogin();
   } catch {
+    document.body.classList.remove("sin_sesion");
     aviso("No se pudo conectar con el servidor.", true);
   }
 })();

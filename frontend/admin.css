@@ -2,7 +2,9 @@
 .dialogo_ancho { width: min(720px, calc(100vw - 24px)); }
 .dialogo_ancho .cabecera_dialogo { margin-bottom: 14px; }
 
-#dialogo_login::backdrop { backdrop-filter: blur(6px); }
+/* Sin sesión: el panel no se ve detrás del inicio de sesión. */
+.sin_sesion .envoltura_admin { visibility: hidden; }
+#dialogo_login::backdrop { background: var(--paper); }
 
 .filtros_admin { flex-wrap: wrap; }
 .filtro_admin small { margin-left: 6px; opacity: .7; }
