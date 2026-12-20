@@ -5,7 +5,10 @@ const MENSAJES = {
   aprobado: {
     rotulo: "¡Gracias por tu compra!",
     titulo: "Pago aprobado",
-    texto: "Recibimos tu pago. Astrid ya puede preparar tu pedido y te avisará cuando esté en camino."
+    texto: "Recibimos tu pago. Guarda tu código de pedido y escríbele a Astrid por WhatsApp para coordinar la entrega o el retiro.",
+    ayuda: true,
+    botonWhatsapp: "Avisar a Astrid por WhatsApp",
+    mensajeWhatsapp: (codigo) => `Hola Astrid, pagué con tarjeta${codigo ? " el pedido " + codigo : " mi pedido"}. ¿Coordinamos la entrega o el retiro?`
   },
   rechazado: {
     rotulo: "El pago no se realizó",
@@ -78,7 +81,10 @@ const MENSAJES = {
     try {
       const info = await obtenerInfoPublica();
       if (info.whatsapp) {
-        const mensaje = `Hola Astrid, tuve un problema con el pago${codigo ? " del pedido " + codigo : ""}. ¿Me ayudas?`;
+        const mensaje = m.mensajeWhatsapp
+          ? m.mensajeWhatsapp(codigo)
+          : `Hola Astrid, tuve un problema con el pago${codigo ? " del pedido " + codigo : ""}. ¿Me ayudas?`;
+        $("#resultado_whatsapp").textContent = m.botonWhatsapp || "Escribir a Astrid por WhatsApp";
         $("#resultado_whatsapp").href = `https://wa.me/${info.whatsapp}?text=${encodeURIComponent(mensaje)}`;
         $("#resultado_whatsapp").hidden = false;
       }
