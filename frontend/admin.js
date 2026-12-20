@@ -488,7 +488,7 @@ async function abrirPedido(id) {
     <div class="detalle_bloque"><h3>Cliente</h3>
       <p>${esc(p.nombre_contacto)}</p>
       <p>${esc(p.email_contacto)} · ${esc(p.telefono_contacto)}</p>
-      <p>${esc(p.envio)}${p.direccion_envio ? ": " + esc(p.direccion_envio) + (p.comuna ? ", " + esc(p.comuna) : "") : ""}</p>
+      <p>${esc(p.envio)}${p.direccion_envio ? ": " + esc(p.direccion_envio) + (p.comuna ? ", " + esc(p.comuna) : "") + (p.region ? ", Región " + esc(p.region) : "") : ""}</p>
       ${p.rut_despacho ? `<p>RUT de despacho: ${esc(p.rut_despacho)}</p>` : ""}
     </div>
     <div class="detalle_bloque"><h3>Productos</h3>

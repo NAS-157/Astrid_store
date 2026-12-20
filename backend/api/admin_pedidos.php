@@ -7,6 +7,7 @@
 // POST api/admin_pedidos.php {action:"rechazar_pago", id}             -> la transferencia no llegó (el pedido sigue pendiente)
 // POST api/admin_pedidos.php {action:"cambiar_estado", id, estado}    -> avanza o cancela el pedido
 require __DIR__ . '/_auth.php';
+require __DIR__ . '/../lib/comunas.php';
 $usuario = requerir_admin();
 
 // Estados a los que se puede pasar desde cada estado. "pagado" NO está en la lista de
@@ -40,7 +41,10 @@ function cargar_pedido(PDO $pdo, int $id): ?array {
     );
     $c->execute([$id]);
     $p = $c->fetch();
-    return $p ?: null;
+    if (!$p) return null;
+    // La región no se guarda: se deduce de la comuna con la lista oficial.
+    $p['region'] = !empty($p['comuna']) ? region_de_comuna($p['comuna']) : null;
+    return $p;
 }
 
 function pagos_del_pedido(PDO $pdo, int $pedidoId): array {

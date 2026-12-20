@@ -3,6 +3,7 @@
 // Recibe el carrito y los datos de contacto. El navegador solo manda ids y cantidades:
 // los precios, el total y qué productos se pueden comprar los decide ESTE archivo.
 require __DIR__ . '/_auth.php';
+require __DIR__ . '/../lib/comunas.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') responder(['error' => 'Método no permitido.'], 405);
 $d = cuerpo_json();
@@ -75,6 +76,12 @@ $envio = $envio->fetch();
 if (!$envio) responder(['error' => 'Elige una forma de entrega.'], 422);
 if ($envio['requiere_direccion'] && ($direccion === '' || $comuna === '')) {
     responder(['error' => 'Para el despacho necesitamos tu dirección y comuna.'], 422);
+}
+if ($envio['requiere_direccion']) {
+    // La comuna debe existir en la lista oficial; se guarda con su nombre oficial.
+    $comunaOficial = buscar_comuna($comuna);
+    if ($comunaOficial === null) responder(['error' => 'Elige una comuna de la lista.'], 422);
+    $comuna = $comunaOficial;
 }
 
 $rutDespacho = null;

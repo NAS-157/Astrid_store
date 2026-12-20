@@ -62,12 +62,20 @@
                 <small class="nota_carrito" id="ayuda_rut_despacho">Ej. 12.345.678-5. Se usa para gestionar el despacho.</small>
               </div>
               <div class="campo_despacho">
-                <label for="direccion">Dirección</label>
-                <input id="direccion" name="direccion" type="text" autocomplete="street-address" maxlength="255">
+                <label for="region">Región</label>
+                <select id="region" name="region" autocomplete="address-level1">
+                  <option value="">Cargando regiones...</option>
+                </select>
               </div>
               <div class="campo_despacho">
                 <label for="comuna">Comuna</label>
-                <input id="comuna" name="comuna" type="text" autocomplete="address-level2" maxlength="80">
+                <select id="comuna" name="comuna" autocomplete="address-level2" disabled>
+                  <option value="">Primero elige tu región</option>
+                </select>
+              </div>
+              <div class="campo_despacho">
+                <label for="direccion">Dirección</label>
+                <input id="direccion" name="direccion" type="text" autocomplete="street-address" maxlength="255" placeholder="Calle, número, depto. o casa">
               </div>
             </div>
 
@@ -109,6 +117,6 @@
 
     <script src="config.js"></script>
     <script src="carrito.js"></script>
-    <script src="checkout.js"></script>
+    <script src="checkout.js?v=comunas"></script>
   </body>
 </html>

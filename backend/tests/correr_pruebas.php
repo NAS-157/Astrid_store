@@ -211,6 +211,7 @@ $pedidoDespacho = $pdo->prepare('SELECT id FROM pedido WHERE codigo = ?');
 $pedidoDespacho->execute([$codTransf]);
 $detalleDespacho = admin('GET', '/api/admin_pedidos.php?id=' . $pedidoDespacho->fetchColumn())['json'];
 ok(($detalleDespacho['rut_despacho'] ?? null) === '12345678-5', 'el panel recibe el RUT de despacho normalizado');
+ok(($detalleDespacho['region'] ?? null) === 'Metropolitana de Santiago', 'el panel recibe la región de la comuna (Providencia)', $detalleDespacho['region'] ?? null);
 foreach (['', '12.345.678-9'] as $rutInvalido) {
     $r = pedir('POST', '/api/pedido_crear.php', array_replace($carrito, ['rut_despacho' => $rutInvalido]), [], false);
     ok($r['codigo'] === 422, 'despacho con RUT ausente o inválido → 422');
@@ -237,6 +238,30 @@ ok($tel === '+56987654321', 'el teléfono se guarda normalizado (+569XXXXXXXX)',
 $pdo->exec("DELETE FROM pago WHERE pedido_id = (SELECT id FROM pedido WHERE codigo='" . $r['json']['codigo'] . "')");
 $pdo->exec("DELETE FROM detalle_pedido WHERE pedido_id = (SELECT id FROM pedido WHERE codigo='" . $r['json']['codigo'] . "')");
 $pdo->exec("DELETE FROM pedido WHERE codigo='" . $r['json']['codigo'] . "'");
+
+// Comuna del despacho: debe existir en la lista oficial (lib/comunas.json)
+$borrarPedido = function (string $cod) use ($pdo) {
+    $pdo->exec("DELETE FROM pago WHERE pedido_id = (SELECT id FROM pedido WHERE codigo='$cod')");
+    $pdo->exec("DELETE FROM detalle_pedido WHERE pedido_id = (SELECT id FROM pedido WHERE codigo='$cod')");
+    $pdo->exec("DELETE FROM pedido WHERE codigo='$cod'");
+};
+$r = pedir('GET', '/api/comunas.php', null, [], false);
+$totalComunas = 0;
+foreach (($r['json'] ?? []) as $regionLista) $totalComunas += count($regionLista['comunas'] ?? []);
+ok($r['codigo'] === 200 && count($r['json'] ?? []) === 16 && $totalComunas === 346, 'la lista de comunas trae 16 regiones y 346 comunas', $r['codigo']);
+$r = pedir('POST', '/api/pedido_crear.php', array_replace($carrito, ['comuna' => 'Narnia']), [], false);
+ok($r['codigo'] === 422, 'despacho con una comuna que no existe → 422', $r['codigo']);
+$r = pedir('POST', '/api/pedido_crear.php', array_replace($carrito, ['comuna' => ' nunoa ']), [], false);
+ok($r['codigo'] === 201, 'la comuna se acepta sin tildes ni mayúsculas', $r['texto']);
+$codComuna = $r['json']['codigo'] ?? '';
+$comunaGuardada = $pdo->query("SELECT comuna FROM pedido WHERE codigo='$codComuna'")->fetchColumn();
+ok($comunaGuardada === 'Ñuñoa', 'la comuna se guarda con su nombre oficial', $comunaGuardada);
+$borrarPedido($codComuna);
+$r = pedir('POST', '/api/pedido_crear.php', array_replace($carrito, ['metodo_envio_id' => 1, 'comuna' => 'Narnia']), [], false);
+ok($r['codigo'] === 201, 'con retiro no se valida la comuna', $r['texto']);
+$codRetiro = $r['json']['codigo'] ?? '';
+ok($pdo->query("SELECT comuna FROM pedido WHERE codigo='$codRetiro'")->fetchColumn() === null, 'con retiro no se guarda comuna');
+$borrarPedido($codRetiro);
 $r = pedir('POST', '/api/pedido_crear.php', array_merge($carrito, ['sitio_web' => 'http://spam']), [], false);
 ok($r['codigo'] === 200 && empty($r['json']['codigo']), 'bot (campo trampa) no crea pedido');
 $pdo->exec("UPDATE producto SET modalidad='cotizacion' WHERE id=$prodId");

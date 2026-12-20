@@ -99,11 +99,41 @@ function llenarOpciones() {
   actualizarDireccion();
 }
 
+/* Región y comuna: la lista oficial viene del servidor (api/comunas.php). */
+let regionesComunas = [];
+
+async function cargarComunas() {
+  const selectorRegion = $("#region");
+  try {
+    const respuesta = await fetch(API + "comunas.php");
+    if (!respuesta.ok) throw new Error("lista de comunas no disponible");
+    regionesComunas = await respuesta.json();
+    selectorRegion.replaceChildren(
+      new Option("Elige tu región", ""),
+      ...regionesComunas.map((r) => new Option(r.region, r.region))
+    );
+  } catch (error) {
+    console.error(error);
+    selectorRegion.replaceChildren(new Option("No se pudo cargar la lista. Recarga la página.", ""));
+  }
+}
+
+$("#region").addEventListener("change", () => {
+  const selectorComuna = $("#comuna");
+  const region = regionesComunas.find((r) => r.region === $("#region").value);
+  selectorComuna.replaceChildren(
+    new Option(region ? "Elige tu comuna" : "Primero elige tu región", ""),
+    ...(region ? region.comunas : []).map((c) => new Option(c, c))
+  );
+  selectorComuna.disabled = !region;
+});
+
 function actualizarDireccion() {
   const envio = info.envios.find((e) => e.id === Number(selectorEnvio.value));
   const pide = Boolean(envio && envio.requiere_direccion);
   $("#campos_direccion").hidden = !pide;
   $("#direccion").required = pide;
+  $("#region").required = pide;
   $("#comuna").required = pide;
   $("#rut_despacho").required = pide;
   $("#rut_despacho").disabled = !pide;
@@ -192,6 +222,7 @@ function mostrarExito(datos, envioPorPagar) {
   try {
     info = await obtenerInfoPublica();
     llenarOpciones();
+    cargarComunas();
     if (info.whatsapp) {
       const enlace = $("#enlace_whatsapp_general");
       enlace.href = `https://wa.me/${info.whatsapp}?text=${encodeURIComponent("Hola Astrid, quiero personalizar un pedido.")}`;
